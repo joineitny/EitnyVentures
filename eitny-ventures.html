@@ -1,0 +1,900 @@
+<title>Eitny Ventures</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;600;700;800&family=Funnel+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: the mark's own cuts. Red field, black disc, one vertical chord, one lens arc.
+   Full-width bands of red, black and paper; D-shaped controls (straight left edge, arc on the right). */
+:root{
+  --red:#ff0000; --ink:#0b0505; --paper:#f4f0f0; --white:#fffafa;
+  --mute:#6a5c5c; --line:#dacfcf; --mute-d:#b5a6a6; --line-d:#352828;
+  --display:"Funnel Display","Arial Black",Arial,sans-serif;
+  --text:"Funnel Sans",Arial,Helvetica,sans-serif;
+  --gl:max(clamp(16px,4vw,64px),env(safe-area-inset-left,0px));
+  --gr:max(clamp(16px,4vw,64px),env(safe-area-inset-right,0px));
+  --band:clamp(56px,9vw,128px);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--red);color:var(--ink);font:400 17px/1.5 var(--text);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--red)}
+.wrap{padding-left:var(--gl);padding-right:var(--gr);max-width:1440px;margin-inline:auto;width:100%}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1;letter-spacing:-.03em;font-weight:700}
+h1{font-size:clamp(46px,8.2vw,124px);line-height:.92;letter-spacing:-.045em;font-weight:800}
+h2{font-size:clamp(34px,5vw,72px);line-height:.98}
+h3{font-size:clamp(21px,1.9vw,27px);line-height:1.12;letter-spacing:-.02em}
+p{max-width:62ch}
+a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.lede{font-size:clamp(18px,1.7vw,23px);line-height:1.4;max-width:46ch}
+.stack{display:grid;gap:28px;align-content:start;justify-items:start;min-width:0}
+.band{padding-block:var(--band)}
+.red{background:var(--red);color:var(--ink)}
+.ink{background:var(--ink);color:var(--white)}
+.paper{background:var(--paper);color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:40px 32px}
+.two>:first-child{grid-column:span 5}.two>:last-child{grid-column:7/-1}
+.mark{display:block;fill:currentColor}
+
+/* Controls: the D shape of the mark's lens */
+.btn{appearance:none;border:0;cursor:pointer;font:600 16px/1 var(--text);text-decoration:none;display:inline-flex;align-items:center;gap:22px;
+  min-height:48px;padding:0 24px 0 20px;border-radius:0 24px 24px 0;background:var(--ink);color:var(--white);transition:padding .18s ease,background .18s ease}
+.btn::after{content:"";width:9px;height:9px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
+.btn:hover{padding-right:34px}
+.btn.r{background:var(--red);color:var(--ink)}
+.btn.o{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn.s{min-height:40px;font-size:15px;padding:0 18px 0 14px;gap:14px;border-radius:0 20px 20px 0}
+.btn[disabled]{opacity:.4;cursor:not-allowed;padding-right:24px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+
+/* Header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--red);color:var(--ink)}
+.top .wrap{display:flex;align-items:center;gap:28px;min-height:76px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:800 22px/1 var(--display);letter-spacing:-.03em;margin-right:auto;white-space:nowrap}
+.brand svg{width:38px;height:38px}
+.nav{display:flex;gap:4px}
+.nav a{text-decoration:none;font-weight:600;font-size:16px;padding:12px;border-bottom:3px solid transparent}
+.nav a:hover,.nav a[aria-current]{border-color:var(--ink)}
+.menu{display:none}
+
+/* Hero */
+.hero{overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:24px;align-items:center;padding-block:24px 64px}
+.hero canvas{width:100%;aspect-ratio:1;display:block;max-width:100%;touch-action:pan-y}
+
+/* Product rows */
+.prod a{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,5fr) 108px;gap:32px;align-items:center;text-decoration:none;padding-block:30px;border-top:1px solid var(--line-d)}
+.prod li:last-child a{border-bottom:1px solid var(--line-d)}
+.prod h2{font-size:clamp(34px,4.6vw,66px);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.prod p{color:var(--mute-d)}
+.prod svg{width:104px;height:104px;color:var(--red);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.prod a:hover h2{transform:translateX(18px);color:var(--red)}
+.prod a:hover svg{transform:rotate(90deg)}
+
+.pagehead .wrap{display:grid;grid-template-columns:minmax(0,1fr) clamp(140px,24vw,340px);gap:32px;align-items:end;padding-block:40px 72px}
+.pagehead svg{width:100%;height:auto;aspect-ratio:1}
+.defs{display:grid;border-top:2px solid currentColor}
+.defs>div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:8px 32px;padding-block:24px;border-bottom:1px solid var(--line)}
+.ink .defs>div{border-color:var(--line-d)}.red .defs>div{border-color:var(--ink)}
+.defs dd{min-width:0}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+.steps li{counter-increment:s;display:grid;gap:12px;align-content:start;border-top:2px solid currentColor;padding-top:16px}
+.steps li::before{content:counter(s);font:800 44px/1 var(--display)}
+.note{font-size:15px;color:var(--mute);max-width:70ch}
+.ink .note{color:var(--mute-d)}.red .note{color:var(--ink)}
+.arts{display:grid;border-top:2px solid var(--ink)}
+.arts a{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr) 24px;gap:8px 32px;padding-block:28px;border-bottom:1px solid var(--line);text-decoration:none;align-items:baseline}
+.arts a:hover h3{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.arts h3{font-size:clamp(24px,2.8vw,38px)}
+.arts span{color:var(--mute)}
+.prose{display:grid;gap:20px;max-width:64ch;font-size:19px;line-height:1.55}
+.prose h1{font-size:clamp(38px,5.6vw,76px);line-height:.98}
+.prose .eq{font:600 18px/1.4 var(--text);background:var(--ink);color:var(--white);padding:18px 22px;border-radius:0 32px 32px 0;font-variant-numeric:tabular-nums}
+
+/* Forms and tools */
+label,.lab{font-weight:600;font-size:15px}
+.f{display:grid;gap:7px;min-width:0}
+input,select,textarea{font:400 17px/1.3 var(--text);color:var(--ink);background:var(--white);border:2px solid var(--ink);border-radius:0;padding:11px 12px;width:100%;min-width:0}
+input[type=range]{padding:0;border:0;background:transparent;accent-color:var(--red);height:28px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--red);flex:none;margin:2px 0 0}
+.chk{display:flex;gap:12px;font-weight:400;font-size:16px;align-items:flex-start;max-width:62ch}
+.num{font-variant-numeric:tabular-nums}
+.tool{background:var(--white);color:var(--ink);border:2px solid var(--ink);padding:clamp(18px,2.4vw,32px);display:grid;gap:22px;width:100%;min-width:0}
+.tool header{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;align-items:baseline}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.quote{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.quote button{appearance:none;border:0;cursor:pointer;text-align:left;padding:18px;display:grid;gap:6px;font:600 15px/1.2 var(--text);background:var(--ink);color:var(--white)}
+.quote button+button{background:var(--red);color:var(--ink);border-radius:0 52px 52px 0}
+.quote b{font:700 clamp(22px,2.6vw,36px)/1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.quote button[disabled]{opacity:.35;cursor:not-allowed}
+.timer{height:6px;background:var(--line)}.timer i{display:block;height:100%;background:var(--ink);width:0}
+.status{min-height:1.5em;font-weight:600}
+.scroll{overflow-x:auto;width:100%;min-width:0}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:11px 14px 11px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:600;color:var(--mute)}
+.ar{text-align:right}
+pre{margin:0;overflow-x:auto;background:var(--ink);color:var(--white);padding:24px;font:15px/1.6 ui-monospace,Consolas,monospace;max-width:100%;border-radius:0 40px 40px 0}
+svg text{font-family:var(--text)}
+
+footer{background:var(--ink);color:var(--white)}
+footer .wrap{display:grid;gap:48px;padding-block:72px 40px}
+.fcols{display:flex;flex-wrap:wrap;gap:32px 72px;justify-content:space-between}
+.fcols ul{display:grid;grid-template-columns:repeat(3,auto);gap:10px 40px}
+.fcols a{text-decoration:none}.fcols a:hover{color:var(--red)}
+
+/* Login */
+.login{min-height:560px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.login>.l{background:var(--red);display:grid;place-items:center;padding:40px}
+.login>.l svg{width:min(78%,460px)}
+.login>.rr{background:var(--paper);padding:clamp(40px,7vw,96px) var(--gr) clamp(40px,7vw,96px) clamp(16px,5vw,80px);display:grid;gap:24px;align-content:center;justify-items:start}
+.login .f{width:min(100%,420px)}
+
+/* Portal */
+.portal{background:var(--paper);display:grid;grid-template-columns:232px minmax(0,1fr);min-height:760px;font-size:16px}
+.rail{background:var(--ink);color:var(--white);padding:24px 0 24px var(--gl);display:flex;flex-direction:column;gap:32px}
+.rail .brand{margin:0;font-size:20px}.rail .brand svg{color:var(--red)}
+.tabs{display:grid;gap:2px}
+.tabs button{appearance:none;border:0;background:none;color:var(--mute-d);font:600 16px/1 var(--text);padding:14px 16px;text-align:left;cursor:pointer;border-radius:0 22px 22px 0;margin-left:-12px}
+.tabs button:hover{color:var(--white)}
+.tabs button[aria-selected=true]{background:var(--red);color:var(--ink)}
+.rail .out{margin-top:auto;font-size:15px;color:var(--mute-d)}
+.pmain{min-width:0;display:grid;align-content:start}
+.demo{background:var(--ink);color:var(--white);border-left:1px solid var(--line-d);font-size:15px;padding:12px var(--gr) 12px clamp(16px,3vw,40px)}
+.pbody{padding:clamp(24px,3vw,44px) var(--gr) 72px clamp(16px,3vw,40px);display:grid;gap:40px;min-width:0}
+.pbody>*{min-width:0}
+.pbody h2{font-size:clamp(28px,3vw,40px)}
+.pos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start}
+.pos div:first-child{grid-column:1/-1}
+.pos dt{font-weight:600;font-size:15px;color:var(--mute)}
+.pos dd{font:700 clamp(21px,2vw,28px)/1.1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.pos div:first-child dd{font-size:clamp(38px,4.6vw,64px);font-weight:800;letter-spacing:-.04em}
+.pos small{font:400 15px/1.4 var(--text);letter-spacing:0;color:var(--mute);display:block;margin-top:4px}
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:0 20px 20px 0;overflow:hidden}
+.seg button{appearance:none;border:0;background:none;font:600 15px/1 var(--text);padding:9px 15px;cursor:pointer;color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--white)}
+.sec{display:grid;gap:18px;min-width:0}
+.sec>header{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:var(--white);padding:9px 12px;font-size:14px;line-height:1.4;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cols{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px}
+.pill{display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:14px}
+.pill::before{content:"";width:11px;height:11px;border-radius:50%;border:2px solid currentColor}
+.pill.done::before{background:currentColor}
+.pill.half::before{background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+.order{display:grid;gap:22px;max-width:640px}
+.sum{display:grid;border-top:2px solid var(--ink)}
+.sum div{display:flex;justify-content:space-between;gap:16px;padding-block:11px;border-bottom:1px solid var(--line)}
+.sum dd{font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+.alloc{display:grid;gap:18px}
+.alloc li{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 52px;gap:6px 18px;align-items:center}
+.alloc .bar{height:18px;background:var(--line);border-radius:0 9px 9px 0}.alloc .bar i{display:block;height:100%;background:var(--ink);border-radius:0 9px 9px 0}
+.alloc p{grid-column:1/-1;color:var(--mute);font-size:15px}
+
+/* Home: links strip, sliced numerals, ticker */
+.strip{border-bottom:1px solid var(--line-d)}
+.strip ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.strip a{display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:76px;padding:12px 28px 12px 0;text-decoration:none;font-weight:600}
+.strip a::after{content:"→";color:var(--red);transition:transform .2s ease}
+.strip a:hover::after{transform:translateX(8px)}
+.stats{display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;gap:40px 32px}
+.stats div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:14px}
+.stats dd{font:800 clamp(48px,6.1vw,96px)/1 var(--display);letter-spacing:-.04em;color:var(--red);white-space:nowrap;padding-right:.05em}
+.stats dt{font-weight:600;font-size:16px;line-height:1.25;max-width:15ch}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .stats dd{background:repeating-linear-gradient(180deg,var(--red) 0 5px,#5c0000 5px 7px);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+}
+.ticker{overflow:hidden;background:var(--red);color:var(--ink)}
+.ticker>div{display:flex;width:max-content;animation:tick 48s linear infinite}
+.ticker:hover>div{animation-play-state:paused}
+.ticker ul{display:flex}
+.ticker li{display:flex;gap:18px;align-items:baseline;padding:22px 36px;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.ticker b{font:800 28px/1 var(--display);letter-spacing:-.02em}
+@keyframes tick{to{transform:translateX(-50%)}}
+/* Node modules */
+.mods{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px}
+.mods [role=tablist]{display:grid;align-content:start;border-top:1px solid var(--line-d)}
+.mods [role=tab]{appearance:none;background:none;border:0;border-bottom:1px solid var(--line-d);color:var(--mute-d);cursor:pointer;text-align:left;font:700 clamp(21px,2.1vw,30px)/1 var(--display);letter-spacing:-.02em;padding:20px 0}
+.mods [role=tab]:hover{color:var(--white)}
+.mods [role=tab][aria-selected=true]{color:var(--ink);background:var(--red);padding-left:18px;border-radius:0 34px 34px 0}
+.mods [role=tabpanel]{display:grid;gap:22px;align-content:start;min-width:0}
+.ink table th,.ink table td{border-color:var(--line-d)}.ink table th{color:var(--mute-d)}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 32px}
+.why li{display:grid;gap:10px;align-content:start;border-top:2px solid var(--ink);padding-top:16px}
+/* Governance vote model */
+.vote{display:grid;gap:26px}
+.vote .bar{position:relative;height:56px;background:var(--line);border-radius:0 28px 28px 0}
+.vote .bar i{display:block;height:100%;background:var(--ink);border-radius:0 28px 28px 0}
+.vote .bar.ok i{background:var(--red)}
+.vote .bar b{position:absolute;top:-6px;bottom:-6px;width:3px;background:var(--ink);box-shadow:0 0 0 2px var(--white)}
+.vote .cap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 32px}
+@media (max-width:860px){.mods{grid-template-columns:minmax(0,1fr)}.why{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.strip ul{grid-template-columns:minmax(0,1fr)}.strip a{min-height:56px}}
+@media (max-width:560px){.why,.g2{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.ticker>div{animation:none}.ticker{overflow-x:auto}}
+
+/* Disclosures, shown on every page including the investor panel */
+.disc{background:var(--paper);color:var(--ink);border-top:8px solid var(--red)}
+.disc .wrap{padding-block:0 72px}
+.legal{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;padding-block:24px;border-bottom:2px solid var(--ink);font-size:15px}
+.legal nav{display:flex;flex-wrap:wrap;gap:8px 28px;font-weight:600}
+.legal a{text-decoration:none}.legal a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.dcols{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px;padding-top:48px}
+.dhead{display:grid;gap:20px;align-content:start}
+.dhead svg{width:72px;height:72px;color:var(--red)}
+.dhead h2{font-size:clamp(28px,3vw,42px)}
+.dtext{display:grid;gap:18px;font-size:15px;line-height:1.55}
+.dtext p{max-width:78ch}
+.dtext b{font-weight:700}
+.lic{border:2px solid var(--ink);border-radius:0 48px 48px 0;padding:20px 40px 20px 20px;display:grid;gap:10px;max-width:78ch}
+.lic ul{display:grid;gap:14px}
+@media (max-width:860px){.dcols{grid-template-columns:minmax(0,1fr)}}
+/* Application */
+.auth{display:grid;gap:20px;width:min(100%,640px);justify-items:stretch}
+.login .auth .f{width:100%}
+.ints{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 24px}.ints legend{font-weight:600;font-size:15px;padding:0;margin-bottom:8px}
+/* Investor panel additions */
+.sw{display:flex;justify-content:space-between;gap:20px;align-items:center;padding-block:16px;border-bottom:1px solid var(--line)}
+.sw p{color:var(--mute);font-size:15px}
+.list{border-top:2px solid var(--ink)}
+.tog{appearance:none;flex:none;width:58px;height:32px;border:2px solid var(--ink);border-radius:0 16px 16px 0;background:var(--white);cursor:pointer;position:relative;padding:0}
+.tog::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;background:var(--ink);transition:transform .15s ease}
+.tog[aria-checked=true]{background:var(--red)}.tog[aria-checked=true]::after{transform:translateX(25px);border-radius:0 11px 11px 0}
+.pbody pre{white-space:pre-wrap;font-size:14px}
+.nav.open{max-height:calc(100dvh - 64px);overflow-y:auto}
+/* Menu groups */
+.nav a{display:block}
+.grp{position:relative}
+.grp>div{position:absolute;top:100%;left:0;background:var(--ink);color:var(--white);display:grid;padding:10px 0;min-width:220px;border-radius:0 0 36px 0;visibility:hidden}
+.grp:last-child>div{left:auto;right:0;border-radius:0 0 0 36px}
+.grp:hover>div,.grp:focus-within>div{visibility:visible}
+.grp>div a{padding:11px 20px;border:0}
+.grp>div a:hover,.grp>div a[aria-current]{color:var(--red)}
+.nav a.in{border-color:var(--ink)}
+/* Who we serve */
+.flt{display:flex;flex-wrap:wrap;gap:8px}
+.flt button{appearance:none;background:none;color:inherit;border:2px solid currentColor;border-radius:0 20px 20px 0;font:600 15px/1 var(--text);padding:10px 16px 10px 13px;cursor:pointer}
+.flt button[aria-pressed=true]{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.serve{border-top:2px solid var(--ink);display:grid}
+.serve li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr);gap:10px 32px;padding-block:28px;border-bottom:1px solid var(--line)}
+.serve h3{font-size:clamp(24px,2.5vw,36px)}
+.serve .links{display:flex;flex-wrap:wrap;gap:4px 18px;align-content:start;font-weight:600}
+@media (max-width:860px){.serve li{grid-template-columns:minmax(0,1fr)}.stats div:first-child{grid-column:1/-1}}
+
+@media (max-width:1180px){
+  .grp>div{position:static;visibility:visible;background:none;color:inherit;padding:0 0 8px 20px;min-width:0}
+  .grp>div a:hover,.grp>div a[aria-current]{color:inherit;text-decoration:underline}
+  .nav>a,.grp>a{justify-self:start;width:max-content}
+  .nav .grp>div a{font:600 18px/1 var(--text);padding:9px 0}
+  .menu{display:inline-flex}
+  .nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--red);flex-direction:column;padding:8px var(--gr) 24px var(--gl)}
+  .nav.open{display:flex}
+  .nav a{font:700 28px/1 var(--display);padding:12px 0}
+}
+@media (max-width:860px){
+  .hero .wrap,.two,.cols,.login{grid-template-columns:minmax(0,1fr)}
+  .two>:first-child,.two>:last-child{grid-column:1/-1}
+  .hero .wrap{padding-block:16px 40px}
+  .hero canvas{width:88%;margin-inline:auto}
+  .login>.l{padding:24px}.login>.l svg{width:170px}.login>.rr{padding-left:var(--gl)}
+  .prod a{grid-template-columns:minmax(0,1fr) 72px}.prod a p{grid-row:2;grid-column:1/-1}.prod svg{width:72px;height:72px}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pos{grid-template-columns:repeat(2,minmax(0,1fr))}.pos div:first-child{grid-column:1/-1}
+  .portal{grid-template-columns:minmax(0,1fr)}
+  .rail{padding:16px var(--gr) 10px var(--gl);gap:12px}
+  .rail .out{position:absolute;right:var(--gr);margin:0;padding-top:8px}
+  .tabs{display:flex;overflow-x:auto;gap:4px}.tabs button{margin:0;white-space:nowrap;padding:12px 16px}
+  .demo,.pbody{padding-left:var(--gl)}
+}
+@media (max-width:560px){
+  .top .wrap{gap:10px;min-height:64px}.brand{font-size:18px}.brand svg{width:32px;height:32px}
+  .btn.s{padding:0 14px 0 12px;gap:10px}
+  .top .btn::after{display:none}
+  .defs>div,.arts a,.steps,.g3{grid-template-columns:minmax(0,1fr)}
+  .arts a i{display:none}
+  .pagehead .wrap{grid-template-columns:minmax(0,1fr)}.pagehead svg{width:120px;grid-row:1}
+  .fcols ul{grid-template-columns:repeat(2,auto)}
+  .alloc li{grid-template-columns:minmax(0,1fr) 52px}.alloc .bar{grid-column:1/-1;grid-row:2}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="208 208 584 584"><path d="M473 213V580L474 633C476 693 504 747 553 782Q525 786 497 786A287.5 287.5 0 0 1 473 213Z"/><path d="M476 213H520A287.5 287.5 0 0 1 788 500V537L476 535A193.7 193.7 0 0 0 476 213Z"/></symbol>
+  <clipPath id="disc"><circle cx="50" cy="50" r="47"/></clipPath>
+  <symbol id="g-otc" viewBox="0 0 100 100"><path d="M49 4A40 40 0 0 0 49 84ZM51 16A40 40 0 0 1 51 96Z"/></symbol>
+  <symbol id="g-liquidity" viewBox="0 0 100 100"><g clip-path="url(#disc)"><path d="M0 3H48V15H0ZM0 18H48V30H0ZM0 33H48V45H0ZM52 55H100V67H52ZM52 70H100V82H52ZM52 85H100V97H52ZM0 48H48V52H0ZM52 48H100V52H52ZM60 3H100V45H60ZM0 55H40V97H0Z"/></g></symbol>
+  <symbol id="g-algo" viewBox="0 0 100 100"><g clip-path="url(#disc)"><path id="arc" d="M-20 -5A78 78 0 0 1 -20 105H-4A78 78 0 0 0 -4 -5Z"/><use href="#arc" x="24"/><use href="#arc" x="48"/><use href="#arc" x="72"/><use href="#arc" x="96"/></g></symbol>
+  <symbol id="g-node" viewBox="0 0 100 100"><path d="M48 48V4A44 44 0 0 0 4 48ZM52 4H96V48A44 44 0 0 1 52 4ZM4 52A44 44 0 0 0 48 96V52ZM52 52V96A44 44 0 0 0 96 52Z"/></symbol>
+  <symbol id="g-ventures" viewBox="0 0 100 100"><path d="M60 4A47.3 47.3 0 1 0 96 62A40 40 0 1 1 60 4Z"/><circle cx="72" cy="36" r="17"/></symbol>
+  <symbol id="g-defi" viewBox="0 0 100 100"><path fill-rule="evenodd" d="M3 50A31 31 0 0 1 65 50A31 31 0 0 1 3 50ZM35 50A31 31 0 0 1 97 50A31 31 0 0 1 35 50Z"/></symbol>
+  <symbol id="g-gov" viewBox="0 0 100 100"><path d="M4.3 40A44 44 0 1 0 87.7 40ZM12.3 35A44 44 0 0 1 95.7 35Z"/></symbol>
+  <symbol id="g-insights" viewBox="0 0 100 100"><path fill-rule="evenodd" d="M2 50A56 56 0 0 1 98 50A56 56 0 0 1 2 50ZM50 24A26 26 0 0 0 50 76Z"/></symbol>
+</svg>
+
+<header class="top" id="top"><div class="wrap">
+  <a class="brand" href="#home" aria-label="Eitny Ventures, home"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg>Eitny Ventures</a>
+  <nav class="nav" id="nav" aria-label="Main">
+    <div class="grp"><a href="#otc">OTC</a><div><a href="#otc">Overview</a><a href="#otc-spot">Spot</a><a href="#otc-options">Options</a><a href="#otc-forwards">Forwards</a><a href="#otc-cfds">CFDs</a><a href="#otc-tailored">Tailored products</a></div></div>
+    <div class="grp"><a href="#liquidity">Liquidity</a><div><a href="#liquidity">Liquidity provision</a><a href="#defi">DeFi</a><a href="#governance">Governance</a><a href="#algo">Algo trading</a><a href="#transparency">Transparency</a></div></div>
+    <div class="grp"><a href="#node">Node</a><div><a href="#node">Platform</a><a href="#api">API</a></div></div>
+    <div class="grp"><a href="#ventures">Ventures</a><div><a href="#ventures">About</a><a href="#portfolio">Portfolio</a></div></div><a href="#insights">Insights</a>
+    <div class="grp"><a href="#company">Company</a><div><a href="#company">About</a><a href="#who-we-serve">Who we serve</a><a href="#careers">Careers</a><a href="#events">Events</a><a href="#contact">Contact</a></div></div>
+  </nav>
+  <a class="btn s" href="#login">Log-In</a>
+  <button class="btn s o menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+</div></header>
+
+<main id="main">
+<section data-view="home">
+  <div class="hero red"><div class="wrap">
+    <div class="stack"><h1>The other side of your trade</h1>
+      <p class="lede">Eitny Ventures quotes, makes markets in and invests in digital assets. One book stands behind every price we show.</p>
+      <div class="row"><a class="btn" href="#contact">Talk to the desk</a><a class="btn o" href="#algo">Join the algo portfolio</a></div></div>
+    <canvas id="hero" role="img" aria-label="The Eitny mark cut into horizontal price levels that shift as the pointer moves"></canvas>
+  </div></div>
+  <div class="ink strip"><div class="wrap"><ul><li><a href="#node">Eitny Node</a></li><li><a href="#governance">DeFi governance</a></li><li><a href="#insights-depth">Depth matters more than spread</a></li></ul></div></div>
+  <div class="ink band" id="stats-band"><div class="wrap stack" style="justify-items:stretch;gap:40px"><dl class="stats" id="stats"></dl><p class="note" id="stats-note"></p></div></div>
+  <div class="ticker" id="ticker" aria-label="Sample prices" tabindex="0"></div>
+  <div class="ink band"><div class="wrap"><ul class="prod">
+    <li><a href="#otc"><h2>OTC</h2><p>Two-way prices in size for spot, options and forwards, with settlement agreed before you trade.</p><svg class="mark" aria-hidden="true"><use href="#g-otc"/></svg></a></li>
+    <li><a href="#liquidity"><h2>Liquidity</h2><p>Continuous quotes on both sides of your token's book, against depth and spread targets you can measure.</p><svg class="mark" aria-hidden="true"><use href="#g-liquidity"/></svg></a></li>
+    <li><a href="#algo"><h2>Algo trading</h2><p>An algorithm on public accounts. Planned: 25% of weekly profit shared between ETN holders once earlier losses are recovered.</p><svg class="mark" aria-hidden="true"><use href="#g-algo"/></svg></a></li>
+    <li><a href="#defi"><h2>DeFi</h2><p>On-chain liquidity, solving and liquidations, run by the desk that hedges them off-chain.</p><svg class="mark" aria-hidden="true"><use href="#g-defi"/></svg></a></li>
+    <li><a href="#governance"><h2>Governance</h2><p>Proposals, votes and parameter design for DAOs, with our reasoning published alongside each vote.</p><svg class="mark" aria-hidden="true"><use href="#g-gov"/></svg></a></li>
+    <li><a href="#node"><h2>Node</h2><p>Our client platform. Request a price, trade it and see the fill in one window or over the API.</p><svg class="mark" aria-hidden="true"><use href="#g-node"/></svg></a></li>
+    <li><a href="#ventures"><h2>Ventures</h2><p>Early capital for teams building market structure, plus a trading desk that uses what they ship.</p><svg class="mark" aria-hidden="true"><use href="#g-ventures"/></svg></a></li>
+  </ul></div></div>
+  <div class="paper band"><div class="wrap two">
+    <div class="stack"><h2>Ask for a price</h2><p class="lede">Choose a pair and a size. You see both sides at once, so the spread is never hidden in the direction you want to trade.</p><a class="btn" href="#otc">How OTC works</a></div>
+    <div data-rfq="home"></div>
+  </div></div>
+  <div class="red band"><div class="wrap stack" style="gap:56px">
+    <div class="stack"><h2>Share in the algo's profit</h2><p class="lede">ETN is planned and has not been issued. Under the plan, each week 25% of the profit from our public Hyperliquid accounts buys ETN for its holders, after earlier losses are recovered. A losing week pays nothing, and the ETN price can fall.</p></div>
+    <ol class="steps"><li><h3>Apply</h3><p>Send an application. We review it and issue an account.</p></li><li><h3>Add addresses</h3><p>Paste the public addresses that hold your ETN. No wallet connection.</p></li><li><h3>Hold for a week</h3><p>Tokens count after seven days in your wallet. You can sell at any time.</p></li><li><h3>Receive ETN</h3><p>Payouts go on-chain to the wallets that hold the tokens.</p></li></ol>
+    <div class="row"><a class="btn" href="#login">Apply for an account</a><a class="btn o" href="#algo">Read the terms outline</a></div>
+  </div></div>
+  <div class="paper band"><div class="wrap stack" style="justify-items:stretch"><h2>Insights</h2><div class="arts" data-arts></div></div></div>
+</section>
+
+<section data-view="otc" hidden>
+  <div class="pagehead red"><div class="wrap"><div class="stack"><h1>OTC</h1><p class="lede">Move size without showing your hand to the order book. You deal with us directly, at a price agreed before settlement.</p></div><svg class="mark" aria-hidden="true"><use href="#g-otc"/></svg></div></div>
+  <div class="paper band"><div class="wrap two"><div class="stack"><h2>Try a quote</h2><p>Prices widen with size and hold for ten seconds. Larger trades cost more because the risk we take on is larger.</p></div><div data-rfq="otc"></div></div></div>
+  <div class="ink band"><div class="wrap two"><div class="stack"><h2>What we trade</h2><p class="lede">Every product is quoted on both sides by the same desk.</p><a class="btn r" href="#contact">Open an account</a></div>
+    <dl class="defs"><div><dt><h3>Spot</h3></dt><dd>Principal trades in major and long-tail tokens against USD, EUR and stablecoins.</dd></div><div><dt><h3>Options</h3></dt><dd>Calls, puts and structures with strikes and expiries set to your exposure.</dd></div><div><dt><h3>Forwards</h3></dt><dd>Fix a price today for delivery later, deliverable or settled in cash.</dd></div><div><dt><h3>CFDs</h3></dt><dd>Price exposure without moving the underlying asset, where permitted.</dd></div><div><dt><h3>Tailored</h3></dt><dd>Baskets, accumulators and treasury programmes for holders of concentrated positions.</dd></div></dl></div></div>
+</section>
+
+<section data-view="liquidity" hidden>
+  <div class="pagehead red"><div class="wrap"><div class="stack"><h1>Liquidity</h1><p class="lede">A token is only as tradable as the thinnest side of its book. We keep both sides filled.</p></div><svg class="mark" aria-hidden="true"><use href="#g-liquidity"/></svg></div></div>
+  <div class="paper band"><div class="wrap stack" style="justify-items:stretch"><div class="stack"><h2>See what depth is worth</h2><p>Set the spread and the capital on each side, then send a market buy through the book. Model output, for illustration.</p></div><div class="tool" id="depth"></div></div></div>
+  <div class="ink band"><div class="wrap two"><div class="stack"><h2>How we work with token teams</h2><a class="btn r" href="#contact">Discuss your token</a></div>
+    <dl class="defs"><div><dt><h3>Agreed targets</h3></dt><dd>Maximum spread, minimum depth within 2% of mid and uptime, written into the agreement for each venue.</dd></div><div><dt><h3>Both venue types</h3></dt><dd>Quotes on centralised order books and managed ranges in on-chain pools.</dd></div><div><dt><h3>Daily reporting</h3></dt><dd>Spread, depth and uptime against target, with a record of every inventory change.</dd></div><div><dt><h3>No manufactured volume</h3></dt><dd>We quote against real flow. We do not trade with ourselves to raise reported turnover.</dd></div></dl></div></div>
+</section>
+
+<section data-view="algo" hidden>
+  <div class="pagehead red"><div class="wrap"><div class="stack"><h1>Algo trading</h1><p class="lede">An algorithm that trades from public Hyperliquid accounts. Planned: a quarter of the weekly profit, after earlier losses are recovered, goes to holders of the future ETN token.</p><div class="row"><a class="btn" href="#login">Apply for an account</a></div></div><svg class="mark" aria-hidden="true"><use href="#g-algo"/></svg></div></div>
+  <div class="paper band"><div class="wrap two"><div class="stack"><h2>How a quote leans</h2><p>A market maker holding too much of an asset lowers both prices, so the next trade is more likely to reduce the position. Volatility widens the distance between them.</p><p class="note">Simplified inventory model, for illustration.</p></div><div class="tool" id="skew"></div></div></div>
+  <div class="ink band"><div class="wrap two"><div class="stack"><h2>What drives the engine</h2><p>Four teams work on one book, and they share signals and limits.</p></div>
+    <dl class="defs"><div><dt><h3>Exchange trading</h3></dt><dd>Quotes and hedges on centralised venues, kept close to market-neutral across spot and perpetuals.</dd></div><div><dt><h3>On-chain trading</h3></dt><dd>Pools, solvers and order books across chains, with gas and inclusion priced into every trade.</dd></div><div><dt><h3>Quant research</h3></dt><dd>Statistical and machine-learning models, tested on data they have not seen before they get capital.</dd></div><div><dt><h3>Technology</h3></dt><dd>Market data, pricing and risk checks on one path, so no order leaves without passing its limits.</dd></div></dl></div></div>
+  <div class="red band"><div class="wrap stack" style="gap:56px"><h2>From signal to hedge</h2><ol class="steps"><li><h3>Read</h3><p>Normalise order books, trades, funding and on-chain flow.</p></li><li><h3>Price</h3><p>Estimate fair value and how uncertain it is.</p></li><li><h3>Quote</h3><p>Post both sides, leaning on inventory.</p></li><li><h3>Hedge</h3><p>Offset what was filled, or hold it inside the limit.</p></li></ol></div></div>
+  <div class="paper band"><div class="wrap two"><div class="stack"><h2>What you can check</h2><p>All account addresses will be published before the programme starts.</p><a class="btn" href="#transparency">See Transparency</a></div><dl class="defs"><div><dt><h3>Trading account</h3></dt><dd>Positions, trades and results on every account the algorithm uses, including hedges.</dd></div><div><dt><h3>Weekly result</h3></dt><dd>Profit after trading fees and funding, between two published times.</dd></div><div><dt><h3>Buyback</h3></dt><dd>The transaction in which the holder share is converted into ETN.</dd></div><div><dt><h3>Payout</h3></dt><dd>The on-chain transfers to holders and the snapshot they are based on.</dd></div></dl></div></div>
+  <div class="ink band"><div class="wrap two"><div class="stack"><h2>How ETN payouts work</h2><p class="note">Planned, not live. ETN has not been created. The offering document will set the final terms, the issuer and the countries where ETN is available.</p></div><dl class="defs"><div><dt><h3>25% of profit</h3></dt><dd>Earlier losses are recovered first. A quarter of the profit that remains is set aside for holders. If nothing remains, nothing is paid.</dd></div><div><dt><h3>In proportion</h3></dt><dd>Your share is your counted ETN divided by all counted ETN. Treasury, team and liquidity-pool tokens are listed separately.</dd></div><div><dt><h3>Seven days</h3></dt><dd>The lowest balance in the seven days before the snapshot counts. Tokens bought later wait for the next one.</dd></div><div><dt><h3>Paid in ETN</h3></dt><dd>The holder share is converted into ETN and sent to the addresses that hold the tokens.</dd></div><div><dt><h3>No lock-up</h3></dt><dd>You can sell at any time, also before a payout, if there is a buyer. Tokens you sold do not count.</dd></div></dl></div></div>
+  <div class="red band"><div class="wrap stack"><h2>You can lose money</h2><p class="lede">The ETN price can fall, and you may lose everything you paid. Holders share in weekly profit, do not own the trading account and have no claim on its capital. The algorithm can lose money, Hyperliquid or a smart contract can fail, and there may be no buyer when you want to sell. Payouts are never guaranteed.</p></div></div>
+</section>
+
+<section data-view="node" hidden>
+  <div class="pagehead red"><div class="wrap"><div class="stack"><h1>Node</h1><p class="lede">The desk in a window. Price, trade, settle, borrow and report from a single account.</p><div class="row"><a class="btn" href="#login">Log in</a><a class="btn o" href="#contact">Request access</a></div></div><svg class="mark" aria-hidden="true"><use href="#g-node"/></svg></div></div>
+  <div class="ink band"><div class="wrap stack" style="justify-items:stretch;gap:48px"><h2>Before, during and after the trade</h2><div class="mods"><div role="tablist" id="mod-tabs" aria-label="Node modules" aria-orientation="vertical"></div><div role="tabpanel" id="mod-panel" aria-labelledby="mod-0" tabindex="0"></div></div></div></div>
+  <div class="paper band"><div class="wrap stack" style="justify-items:stretch;gap:40px"><h2>Trade it here</h2><div class="cols"><div data-rfq="node"></div><div class="sec"><h3>Blotter</h3><div class="scroll"><table id="blotter"></table></div><p class="note">Trades you make in any quote window on this site appear here. Simulated.</p></div></div></div></div>
+  <div class="ink band"><div class="wrap two"><div class="stack"><h2>The same prices over the API</h2><p>Request quotes over REST or stream them over WebSocket. Draft shape shown; final reference comes with your keys.</p></div><pre><code>POST /v1/quotes
+{
+  "pair": "BTC-USDC",
+  "size": "25",
+  "sides": ["bid", "ask"]
+}
+
+200 OK
+{
+  "quote_id": "q_...",
+  "bid": "...",
+  "ask": "...",
+  "valid_ms": 10000
+}</code></pre></div></div>
+  <div class="paper band"><div class="wrap stack" style="justify-items:stretch;gap:48px"><h2>Why clients move to Node</h2><ul class="why"><li><h3>You see both sides</h3><p>Every request returns a bid and an ask, so you can judge the spread before you reveal a direction.</p></li><li><h3>One balance</h3><p>Collateral posted once backs spot, forwards and options instead of sitting in separate accounts.</p></li><li><h3>Margin that follows risk</h3><p>Offsetting positions lower the requirement. You see the effect before you trade.</p></li><li><h3>Two people per withdrawal</h3><p>Addresses are whitelisted and each withdrawal needs a second approver.</p></li><li><h3>Run it yourself</h3><p>Add users, entities and limits without writing to support.</p></li><li><h3>Same engine as the desk</h3><p>Screen, API and voice trades are priced by the same system.</p></li></ul></div></div>
+  <div class="red band"><div class="wrap stack"><h2>Get on Node</h2><p class="lede">Company documents, a short call and your first API key.</p><div class="row"><a class="btn" href="#contact">Request access</a><a class="btn o" href="#insights">Read Insights</a></div></div></div>
+</section>
+
+<section data-view="governance" hidden>
+  <div class="pagehead red"><div class="wrap"><div class="stack"><h1>Gover&shy;nance</h1><p class="lede">A protocol is run by the rules it votes on. We help write them, then vote in the open.</p><a class="btn" href="#contact">Delegate to us</a></div><svg class="mark" aria-hidden="true"><use href="#g-gov"/></svg></div></div>
+  <div class="paper band"><div class="wrap two"><div class="stack"><h2>Would it pass?</h2><p>Support alone does not pass a proposal. Turnout has to reach quorum too. Move the sliders to see how the rules decide the result. Model for illustration.</p><p class="note">Quorum here counts all votes cast. Some DAOs count only votes in favour, so check the contract.</p></div><div class="tool vote" id="vote"></div></div></div>
+  <div class="ink band"><div class="wrap two"><div class="stack"><h2>What guides our vote</h2></div><dl class="defs"><div><dt><h3>Value that lasts</h3></dt><dd>We support changes that still make sense once the incentive programme ends.</dd></div><div><dt><h3>Reasons in public</h3></dt><dd>Each vote comes with a written rationale, including when we lose.</dd></div><div><dt><h3>Evidence first</h3></dt><dd>A proposal should name the metric it will move and the date we can check it.</dd></div><div><dt><h3>Conflicts disclosed</h3></dt><dd>If we trade, hold or invest in the token, we say so in the rationale and abstain where the conflict is direct.</dd></div></dl></div></div>
+  <div class="paper band"><div class="wrap two"><div class="stack"><h2>Where we help</h2><a class="btn" href="#contact">Bring us a protocol</a></div><dl class="defs"><div><dt><h3>Protocol design</h3></dt><dd>Emission schedules, rewards and token utility, stress-tested before they are put to a vote.</dd></div><div><dt><h3>Voting structure</h3></dt><dd>Quorum, thresholds, timelocks and delegation for on-chain governors and off-chain polls.</dd></div><div><dt><h3>Councils and multisigs</h3></dt><dd>Signers and committee members for treasuries, grants, risk and upgrades.</dd></div><div><dt><h3>Delegate work</h3></dt><dd>Writing proposals, voting on schedule and reporting back to the people who delegated.</dd></div></dl></div></div>
+  <div class="red band"><div class="wrap stack" style="gap:56px"><h2>From idea to execution</h2><ol class="steps"><li><h3>Discuss</h3><p>Post the problem and the data. Collect objections before drafting.</p></li><li><h3>Draft</h3><p>Fix parameters, costs, a success metric and a way to undo it.</p></li><li><h3>Vote</h3><p>Publish the rationale, cast the vote, reach holders who have not voted.</p></li><li><h3>Execute</h3><p>Verify the payload in the timelock, then measure the result.</p></li></ol><div class="row"><a class="btn" href="#contact">Delegate to us</a><a class="btn o" href="#insights">Read Insights</a></div></div></div>
+</section>
+
+<section data-view="ventures" hidden>
+  <div class="pagehead red"><div class="wrap"><div class="stack"><h1>Ventures</h1><p class="lede">We invest early in the systems we would want to trade on.</p><a class="btn" href="#contact">Send us your project</a></div><svg class="mark" aria-hidden="true"><use href="#g-ventures"/></svg></div></div>
+  <div class="paper band"><div class="wrap two"><div class="stack"><h2>What we look for</h2></div><dl class="defs"><div><dt><h3>Execution</h3></dt><dd>Exchanges, auctions, intent networks and anything that decides who fills an order.</dd></div><div><dt><h3>Credit and collateral</h3></dt><dd>Lending, margin and tokenised assets that can be valued and liquidated under stress.</dd></div><div><dt><h3>Infrastructure</h3></dt><dd>Data, custody, oracles and settlement used by trading firms every day.</dd></div></dl></div></div>
+  <div class="ink band"><div class="wrap two"><div class="stack"><h2>What you get besides capital</h2></div><dl class="defs"><div><dt><h3>A first user</h3></dt><dd>Our desk integrates early and sends back specific, technical feedback.</dd></div><div><dt><h3>Launch liquidity</h3></dt><dd>Advice on venues, float and market-maker terms, kept separate from the investment decision.</dd></div><div><dt><h3>Mechanism review</h3></dt><dd>Traders and quants test your design the way an adversary would.</dd></div></dl></div></div>
+  <div class="paper band"><div class="wrap two"><div class="stack"><h2>Sectors</h2><p>The question we ask first in each one.</p></div><dl class="defs"><div><dt><h3>DeFi applications</h3></dt><dd>Who pays when a position goes bad?</dd></div><div><dt><h3>Trading platforms</h3></dt><dd>Why would a market maker quote here first?</dd></div><div><dt><h3>Infrastructure</h3></dt><dd>What breaks for users if you go offline for an hour?</dd></div><div><dt><h3>Blockchains</h3></dt><dd>Which application could not be built elsewhere?</dd></div><div><dt><h3>Data and analytics</h3></dt><dd>Which decision changes because of this number?</dd></div><div><dt><h3>Stablecoins, RWA and payments</h3></dt><dd>How fast can a holder get cash, and from whom?</dd></div><div><dt><h3>Institutional</h3></dt><dd>Which control does this replace, and will an auditor accept it?</dd></div></dl></div></div>
+  <div class="red band"><div class="wrap stack" style="gap:56px"><h2>How a deal goes</h2><ol class="steps"><li><h3>First call</h3><p>You explain the mechanism. We ask what would break it.</p></li><li><h3>Working session</h3><p>Our traders and engineers test the product with you.</p></li><li><h3>Terms</h3><p>Amount, instrument and vesting in one page, with no market-making condition attached.</p></li><li><h3>After closing</h3><p>One contact, product feedback and introductions on request.</p></li></ol><a class="btn" href="#contact">Send us your project</a></div></div>
+</section>
+
+<section data-view="defi" hidden>
+  <div class="pagehead red"><div class="wrap"><div class="stack"><h1>DeFi</h1><p class="lede">On-chain markets need someone willing to hold the other side. We do it across pools, solvers and order books.</p><div class="row"><a class="btn" href="#contact">Work with us</a><a class="btn o" href="#governance">See governance</a></div></div><svg class="mark" aria-hidden="true"><use href="#g-defi"/></svg></div></div>
+  <div class="paper band"><div class="wrap two"><div class="stack"><h2>Move a pool</h2><p>In a constant-product pool every buy pushes the price along the curve. An arbitrageur then trades it back to the market, and liquidity providers pay for the difference.</p><p class="note">Constant-product maths, no fee and no concentrated ranges. For illustration.</p></div><div class="tool" id="amm"></div></div></div>
+  <div class="ink band"><div class="wrap two"><div class="stack"><h2>Where we trade on-chain</h2></div><dl class="defs"><div><dt><h3>Automated market makers</h3></dt><dd>Keeping pool prices in line with the wider market and managing ranges for token teams.</dd></div><div><dt><h3>RFQ and intents</h3></dt><dd>Firm prices for aggregators and solvers, filled from inventory instead of routed through a pool.</dd></div><div><dt><h3>Liquidations</h3></dt><dd>Taking collateral from unsafe loans before they become bad debt.</dd></div><div><dt><h3>DEX order books</h3></dt><dd>Two-sided quotes on on-chain and hybrid books, spot and perpetual.</dd></div></dl></div></div>
+  <div class="paper band"><div class="wrap two"><div class="stack"><h2>Problems we work on</h2></div><dl class="defs"><div><dt><h3>Split liquidity</h3></dt><dd>The same asset trades in many pools on many chains. Inventory held on several of them shortens the gap.</dd></div><div><dt><h3>MEV</h3></dt><dd>Users lose when order flow is exposed before inclusion. Firm quotes and private routing reduce what can be taken.</dd></div><div><dt><h3>Concentration</h3></dt><dd>A few builders and solvers fill most orders. Open access rules matter more than another front end.</dd></div><div><dt><h3>Adoption</h3></dt><dd>Institutions need known counterparties, reporting and settlement they can explain to a risk committee.</dd></div></dl></div></div>
+  <div class="red band"><div class="wrap stack"><h2>Building something on-chain?</h2><p class="lede">Bring us the mechanism. We can trade it, vote on it or invest in it.</p><div class="row"><a class="btn" href="#contact">Talk to the desk</a><a class="btn o" href="#ventures">Ventures</a></div></div></div>
+</section>
+
+<section data-view="who-we-serve" hidden>
+  <div class="pagehead red"><div class="wrap"><div class="stack"><h1>Who we serve</h1><p class="lede">Find your kind of business and the parts of Eitny that fit it.</p></div><svg class="mark" aria-hidden="true"><use href="#mark"/></svg></div></div>
+  <div class="paper band"><div class="wrap stack" style="justify-items:stretch;gap:32px"><div class="flt" id="flt" role="group" aria-label="Filter by product"></div><ul class="serve" id="serve"></ul><p class="note" id="serve-n" role="status"></p></div></div>
+  <div class="ink band"><div class="wrap stack"><h2>Not on the list?</h2><p class="lede">Tell us what you need to trade, hedge or launch.</p><a class="btn r" href="#contact">Talk to the desk</a></div></div>
+</section>
+
+<section data-view="insights" hidden>
+  <div class="pagehead red"><div class="wrap"><div class="stack"><h1>Insights</h1><p class="lede">How markets work, from the side that makes the price.</p></div><svg class="mark" aria-hidden="true"><use href="#g-insights"/></svg></div></div>
+  <div class="paper band"><div class="wrap"><div class="arts" data-arts></div></div></div>
+</section>
+<section data-view="insights-quote" hidden><div class="paper band"><div class="wrap"><article class="prose"><h1>What is inside a two-way quote</h1><p>A dealer's quote has a mid price and a width. The mid is an estimate of fair value taken from several venues. The width pays for three things: hedging the trade, holding the risk until it is hedged, and the chance that the client knows something the dealer does not.</p><p class="eq">ask = mid × (1 + half-spread)<br>bid = mid × (1 − half-spread)</p><p>Size affects the last two most. Hedging 25 BTC takes longer than hedging one, and prices move while it happens. A common approximation is that market impact grows with the square root of size: four times the trade costs about twice as much per unit.</p><p>This is why a two-way request is useful. When you reveal only the direction, the dealer can move the mid against you and still show a narrow spread. When both sides are quoted, moving the mid makes the other side attractive.</p><a class="btn" href="#otc">Try the quote window</a></article></div></div></section>
+<section data-view="insights-depth" hidden><div class="paper band"><div class="wrap"><article class="prose"><h1>Depth matters more than spread</h1><p>The spread at the top of the book is the easiest number to advertise. It describes the cost of a very small trade. Anyone buying more than the first level pays a different price, set by depth.</p><p class="eq">slippage = average fill price ÷ mid − 1</p><p>Two books can show the same 20 basis point spread. If one holds $5,000 on each level and the other $100,000, a $250,000 buyer sees two different markets. In the first, the order runs through the book and lifts the price. In the second it hardly moves.</p><p>Token teams should therefore write depth within 2% of mid into a market-making agreement, for each venue, and check it at random times instead of relying on a daily average.</p><a class="btn" href="#liquidity">Test it on a model book</a></article></div></div></section>
+<section data-view="insights-hwm" hidden><div class="paper band"><div class="wrap"><article class="prose"><h1>How a high-water mark protects you</h1><p>Suppose a unit rises from 100 to 120, falls to 108, then returns to 120. A fee charged on every gain would be paid twice on the move from 108 to 120. You would have paid for the same profit two times.</p><p class="eq">fee = rate × max(0, unit price − high-water mark)</p><p>A high-water mark records the highest unit price on which a fee was already charged. Until the price passes it, no performance fee is due.</p><p>It has limits. It does not prevent losses, and a manager far below the mark has a reason to take more risk to get back. Look for position and loss limits as well.</p><a class="btn" href="#algo">About algo trading</a></article></div></div></section>
+
+<section data-view="company" hidden>
+  <div class="pagehead red"><div class="wrap"><div class="stack"><h1>Company</h1><p class="lede">A trading firm and an investor under one roof, with a wall between them.</p></div><svg class="mark" aria-hidden="true"><use href="#mark"/></svg></div></div>
+  <div class="paper band"><div class="wrap two"><div class="stack"><h2>Who we serve</h2><a class="btn" href="#who-we-serve">See all client types</a></div><dl class="defs"><div><dt><h3>Funds and family offices</h3></dt><dd>Execution in size, hedging and exposure through options and forwards.</dd></div><div><dt><h3>Token teams</h3></dt><dd>Market making, launch planning and treasury sales that do not disturb the book.</dd></div><div><dt><h3>Exchanges and brokers</h3></dt><dd>Streaming prices and a reliable counterparty for client flow.</dd></div><div><dt><h3>Investors</h3></dt><dd>Verified access to the algorithmic portfolio through the ETN token.</dd></div></dl></div></div>
+  <div class="ink band"><div class="wrap two"><div class="stack"><h2>How we operate</h2><a class="btn r" href="#contact">Work with us</a></div><dl class="defs"><div><dt><h3>Principal, not agent</h3></dt><dd>When you trade with us, we are your counterparty. We say so on every confirmation.</dd></div><div><dt><h3>Separate desks</h3></dt><dd>Ventures cannot see client orders. Trading cannot see confidential deal material.</dd></div><div><dt><h3>Limits first</h3></dt><dd>Each strategy has a maximum loss before it starts, and stops when it gets there.</dd></div></dl></div></div>
+</section>
+
+<section data-view="privacy" hidden><div class="paper band"><div class="wrap"><article class="prose"><h1>Privacy Policy</h1><p class="note">Draft for legal review.</p><p>This version of the site has no server. What you type into the contact and log-in forms is not sent or stored, and the site sets no cookies of its own. Fonts are loaded from Google, which receives your IP address when it delivers them.</p><p>Before launch this page must name the company responsible for your data and list what is collected for accounts, identity checks and wallet screening, the legal basis, how long records are kept, who receives them and how to ask for access or deletion.</p></article></div></div></section>
+<section data-view="terms" hidden><div class="paper band"><div class="wrap"><article class="prose"><h1>Terms of Service</h1><p class="note">Draft for legal review.</p><p>You may read this site and use its tools for your own information. The tools show simulated prices and results. No order placed here is executed and no contract is formed.</p><p>Trading, Node access and ETN token subscriptions will be governed by separate signed agreements. If one of them conflicts with this site, the agreement applies.</p><p>Before launch this page must add the contracting company, governing law, excluded countries, liability terms and a complaints contact.</p></article></div></div></section>
+<section data-view="social-media" hidden><div class="paper band"><div class="wrap"><article class="prose"><h1>Social Media Disclosure</h1><p class="note">Draft for legal review.</p><p>Posts from Eitny accounts are for information. They are not advice, an offer or a recommendation. A like, repost or follow does not mean that we endorse the author or the content.</p><p>Eitny and its staff may hold or trade the assets mentioned. Paid partnerships will be labelled in the post.</p><p>We will never ask for a seed phrase, a password or a transfer in a direct message. Treat any account not listed on this site as an impersonator.</p></article></div></div></section>
+
+<section data-view="contact" hidden><div class="red band"><div class="wrap two">
+  <div class="stack"><h1>Talk to the desk</h1><p class="lede">Tell us what you want to trade, launch or build.</p><div id="c-info"></div></div>
+  <form class="tool" id="cform"><div class="f"><label for="c-name">Name</label><input id="c-name" autocomplete="name" required></div><div class="f"><label for="c-mail">Work email</label><input id="c-mail" type="email" autocomplete="email" required></div><div class="f"><label for="c-topic">Topic</label><select id="c-topic"><option>OTC trading</option><option>Liquidity for a token</option><option>Node access</option><option>Governance and delegation</option><option>Ventures</option><option>Investing in the algo portfolio</option><option>Careers</option></select></div><div class="f"><label for="c-msg">Message</label><textarea id="c-msg" rows="4" required></textarea></div><div class="row"><button class="btn r">Send message</button></div><p class="status" id="c-st" role="status"></p></form>
+</div></div></section>
+
+<section data-view="login" hidden><div class="login"><div class="l"><svg class="mark" viewBox="0 0 584 584" aria-hidden="true"><use href="#mark"/></svg></div>
+  <div class="rr"><div class="seg" role="group" aria-label="Application or log-in"><button id="au-a" aria-pressed="true">Apply</button><button id="au-l" aria-pressed="false">Log in</button></div>
+  <form id="aform" class="auth"><h2>Apply for an account</h2><p>ETN is planned and not available yet. Applications join the waiting list, and we review each one before sending an invitation.</p>
+  <div class="g2"><div class="f"><label for="f-fn">First name</label><input id="f-fn" autocomplete="given-name" required></div><div class="f"><label for="f-ln">Last name</label><input id="f-ln" autocomplete="family-name" required></div><div class="f"><label for="f-em">Email</label><input id="f-em" type="email" autocomplete="email" required></div><div class="f"><label for="f-tg">Telegram, optional</label><input id="f-tg" placeholder="@name"></div><div class="f"><label for="f-co">Country of residence</label><input id="f-co" autocomplete="country-name" required></div><div class="f"><label for="f-ty">Applying as</label><select id="f-ty" required><option value="">Choose</option><option>Individual</option><option>Company</option><option>Fund</option><option>Family office</option><option>Token project</option></select></div></div>
+  <fieldset class="ints"><legend>Interested in</legend><label class="chk" for="f-i0"><input type="checkbox" id="f-i0" checked>ETN account</label><label class="chk" for="f-i1"><input type="checkbox" id="f-i1">OTC</label><label class="chk" for="f-i2"><input type="checkbox" id="f-i2">Liquidity</label><label class="chk" for="f-i3"><input type="checkbox" id="f-i3">Node</label><label class="chk" for="f-i4"><input type="checkbox" id="f-i4">Ventures</label></fieldset>
+  <div class="f"><label for="f-w">Wallet addresses you plan to use for ETN, optional</label><textarea id="f-w" rows="2" spellcheck="false" placeholder="One per line, 0x…"></textarea></div><div class="f"><label for="f-ms">Message, optional</label><textarea id="f-ms" rows="2"></textarea></div>
+  <label class="chk" for="f-c1"><input type="checkbox" id="f-c1" required>I am applying for myself or for a company I may represent, and the details are correct.</label><label class="chk" for="f-c2"><input type="checkbox" id="f-c2" required>I understand that I can lose money and that payouts are not guaranteed.</label><label class="chk" for="f-c3"><input type="checkbox" id="f-c3" required>I have read the Privacy Policy and the Terms of Service.</label>
+  <div class="row"><button class="btn r">Send application</button></div><p class="status" id="f-st" role="status"></p></form>
+  <form id="lform" class="auth" hidden><h2>Log in</h2><p>For approved accounts. We send a one-time link, so there is no password.</p><div class="f"><label for="l-mail">Email</label><input id="l-mail" type="email" autocomplete="email" placeholder="you@example.com"></div><div class="row"><button class="btn">Send sign-in link</button></div><p class="status" id="l-st" role="status"></p></form>
+  <p class="note">Preview build: nothing is sent or stored. <a href="#portal">Open the sample account</a>.</p></div></div></section>
+</main>
+
+<section class="portal" data-view="portal" hidden>
+  <aside class="rail"><a class="brand" href="#home"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg>Eitny</a><div class="tabs" role="tablist" id="tabs" aria-label="Investor panel"></div><a class="out" href="#home">Log out</a></aside>
+  <div class="pmain"><p class="demo" style="max-width:none">Preview. Trading results come from a test account on Hyperliquid. ETN has not been created yet: balances, supply and price are invented, and nothing is paid.</p><div class="pbody" id="pbody"></div></div>
+</section>
+
+<footer id="foot"><div class="wrap"><div class="fcols"><svg class="mark" style="width:120px;height:120px;color:var(--red)" aria-hidden="true"><use href="#mark"/></svg>
+  <ul><li><a href="#otc">OTC</a></li><li><a href="#liquidity">Liquidity</a></li><li><a href="#algo">Algo trading</a></li><li><a href="#defi">DeFi</a></li><li><a href="#governance">Governance</a></li><li><a href="#who-we-serve">Who we serve</a></li><li><a href="#node">Node</a></li><li><a href="#ventures">Ventures</a></li><li><a href="#insights">Insights</a></li><li><a href="#company">Company</a></li><li><a href="#transparency">Transparency</a></li><li><a href="#api">API</a></li><li><a href="#portfolio">Portfolio</a></li><li><a href="#careers">Careers</a></li><li><a href="#events">Events</a></li><li><a href="#contact">Contact</a></li><li><a href="#login">Log-In</a></li></ul></div>
+  </div></footer>
+<section class="disc" id="disclosures" aria-labelledby="disc-h"><div class="wrap">
+  <div class="legal"><nav id="social" aria-label="Social media"></nav><span>© 2026 Eitny Ventures, LLC. All rights reserved</span><nav aria-label="Legal"><a href="#privacy">Privacy Policy</a><a href="#terms">Terms of Service</a><a href="#social-media">Social Media Disclosure</a></nav></div>
+  <div class="dcols"><div class="dhead"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><h2 id="disc-h">Important disclosures</h2></div>
+  <div class="dtext">
+    <p>Eitny Ventures, LLC (“EV”), Eitny Investments, LLC (“EI”) and Eitny Capital, LLC (“EC”) are together referred to as “Eitny”. Company registration is not a licence to offer securities or to provide investment services. Place of formation and registration numbers: <span data-legal="entity"></span>. Role of each company, including which of them issues the ETN token and which manages the portfolio: <span data-legal="roles"></span>.</p>
+    <div class="lic" id="lic"></div>
+    <p><b>Read this site together with the offering document for the ETN token. The ETN token has not been created. No token is offered for sale through this site, and no offering document has been published yet. Offering document: <span data-legal="doc"></span>.</b></p>
+    <p><b>Digital assets carry a high degree of risk and their prices can move sharply. You may lose all of the money you put in. Eitny products are speculative, are not suitable for everyone and should not make up your whole investment plan. Holding an Eitny product, including the ETN token, is not the same as holding the underlying digital assets.</b></p>
+    <p><b>Before investing, consider the objectives, risks, fees and expenses of the product. The offering document explains them. Read it carefully.</b></p>
+    <p>This site is for information and education. It is not research, investment, legal or tax advice, an offer, or a recommendation of any product, strategy or asset, and it may change without notice. Prices, returns and balances in interactive tools and in the sample investor panel are simulated. Simulated and past results do not predict future results.</p>
+    <p>Tokens that give a share of trading profit may be treated as securities or fund interests. They can be hard to sell and may become worthless. APR and APY figures describe past weeks and are not a forecast. They are not bank deposits and are not protected by SIPC, FDIC or any other deposit or investor compensation scheme. They are available only where the law allows and only to eligible persons.</p>
+    <p>Eitny trades as principal and may hold, quote, finance or invest in the assets discussed on this site. Its interests may differ from yours.</p>
+    <p>Names and marks of other companies, protocols and assets belong to their owners. Their mention does not mean that they are affiliated with Eitny or endorse, review or recommend its products. Data from third parties may be late, incomplete or wrong, and no warranty is given for it.</p>
+    <p>The text, software, code, designs, graphics, animations, interactive tools and other material on this site belong to Eitny or its licensors and are protected by copyright and other laws. All rights not expressly granted are reserved.</p>
+    <p>© 2026 Eitny Ventures, LLC. Trademarks, service marks and trade names, including <span data-legal="marks"></span>, belong to Eitny.</p>
+  </div></div>
+</div></section>
+
+<script>
+/* ===== Replace these with your real terms before launch ===== */
+const CONFIG={
+  /* Real content goes here. Each row: [title, text, label, link]. For portfolio the label is the sector. */
+  portfolio:[], jobs:[], events:[],
+  contact:{email:'',address:'',social:{X:'',LinkedIn:'',Telegram:''}},
+  /* Add a licence only after checking it in the regulator's public register. An entry is shown only when
+     holder, regulator, type, number and an https link to the register record are all filled in.
+     Example shape: {holder:'',regulator:'',type:'',number:'',services:'',register:'https://…'} */
+  licences:[],
+  /* Use ® only for marks that are registered in the countries you target. Otherwise use ™. */
+  legal:{entity:'[to be completed for EV, EI and EC]',roles:'[to be completed]',doc:'[link]',marks:'E™, EitnyVentures™, EITNY CRYPTO SECTORS™ and EITNY INVESTMENTS™'},
+  /* Rows: [figure, label]. The band on the home page stays hidden while this is empty. Add only figures with a source and a date. */
+  stats:[],
+  /* Before launch replace with the source and date, e.g. "As of 31 Dec 2026, internal records." */
+  statsNote:'',
+  ticker:[['BTC','60,700.00',1.2],['ETH','1,690.00',.8],['SOL','73.00',-1.4],['DOGE','0.059',-.6],['OP','0.073',2.1],['AAVE','98.20',1.7],['UNI','4.94',-.9],['DYDX','0.073',.4]],
+  token:'ETN', share:.25, holdDays:7, snapshot:'2026-12-06',
+  /* true: earlier losses must be recovered before the next payout. false: every profitable week pays. */
+  carryLosses:true,
+  /* Fill these to read live data. Public, read-only. Keys never belong here. */
+  etn:{contract:'',rpc:'',decimals:18}, hl:{accounts:[],
+    /* Test accounts are shown on Transparency and never count towards payouts. snap = last reading, shown when live data cannot load. */
+    tests:[{label:'Test algorithm 1',address:'0x93edEf24A69AdC4BEBdfA2D2FDf78Bb141167C67',track:'https://app.coinmarketman.com/hypertracker/wallet/0x93edEf24A69AdC4BEBdfA2D2FDf78Bb141167C67',
+      snap:{value:1915.73,pnl:-101.45,vlm:94882.79,since:'2026-11-23',at:'2026-12-01',hist:[[1795468920031,0,0],[1795472520031,670.7,16.82],[1795534920038,705.97,52.09],[1795551720020,706.63,52.75],[1795558920024,703.8,49.92],[1795574520029,702.55,48.67],[1795581720053,701.23,47.35],[1795596120067,703.02,49.14],[1795604520028,706.52,52.64],[1795612920023,709.41,55.53],[1795628520042,687.83,33.95],[1795635720060,672.82,18.94],[1795644120048,672.09,18.21],[1795659720024,637.53,-16.35],[1795668120014,643.94,-9.94],[1795676520055,670.77,16.89],[1795693320058,665.12,11.24],[1795701720008,662.65,8.77],[1795708920009,701.5,47.62],[1795723320060,697.46,43.58],[1795730520067,697.86,43.98],[1795747320000,676.19,22.31],[1795754520031,667.92,14.04],[1795762920016,669,15.12],[1795777320066,665.15,11.27],[1795785720030,668.2,14.32],[1795800120046,713.41,59.53],[1795812489408,2078,60.82],[1795820520047,2090,72.82],[1795827720050,2083.77,66.59],[1795843320029,2093.52,76.34],[1795850520042,2097.76,80.58],[1795866120023,2113.19,96.01],[1795874520034,2125.67,108.49],[1795881720057,2118.51,101.33],[1795897320023,2124.83,107.65],[1795904520062,2129.09,111.91],[1795912920071,2126.63,109.45],[1795929720028,2116.02,98.84],[1795938120014,2111.82,94.64],[1795946520058,2165.47,148.29],[1795962120011,2103.66,86.48],[1795969320012,2066.07,48.89],[1795984920050,2054.59,37.41],[1795993320043,2125.94,108.76],[1796001720060,2056.4,39.22],[1796010120051,2042.59,25.41],[1796025720057,2046.98,29.8],[1796032920077,2061.03,43.85],[1796049720064,2067.45,50.27],[1796058120054,2079.57,62.39],[1796065320059,2101.95,84.77],[1796073720036,2080.24,63.06],[1796082120036,1965,-52.18],[1796090520050,1994.5,-22.68],[1796098920007,1916.79,-100.39],[1796106120027,1919.09,-98.09],[1796113320056,1918.49,-98.69],[1796121720015,1896.03,-121.15],[1796128920016,1880.17,-137.01],[1796137320027,1923.01,-94.17],[1796144520043,1937.24,-79.94],[1796151606580,1915.73,-101.45]]}}]},  /* every account the algorithm trades or hedges from: {label:'',address:'0x…'} */
+  tokenWallets:[],   /* treasury, team, liquidity, buyback and payout wallets: {label:'',address:'0x…',note:''} */
+  /* One row per week, oldest first. result = sum over all accounts after fees and funding, without deposits and withdrawals.
+     {week:'2026-12-06',result:0,flows:0,pool:0,buyback:'https://…',payout:'https://…',snapshot:'https://…'} */
+  reports:[],
+  mids:{'BTC-USDC':60700,'ETH-USDC':1690,'SOL-USDC':73},
+};
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const fmt=(n,d=2)=>n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const usd=(n,d=2)=>(n<0?'−':'')+'$'+fmt(Math.abs(n),d);
+const pct=(n,d=1)=>(n<0?'−':'+')+fmt(Math.abs(n)*100,d)+'%';
+const day=s=>new Date(s+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- Articles ---------- */
+const ARTS=[['insights-quote','What is inside a two-way quote','OTC'],['insights-depth','Depth matters more than spread','Liquidity'],['insights-hwm','How a high-water mark protects you','Algo trading']];
+$$('[data-arts]').forEach(el=>el.innerHTML=ARTS.map(a=>`<a href="#${a[0]}"><h3>${a[1]}</h3><span>${a[2]}</span><i aria-hidden="true">→</i></a>`).join(''));
+
+/* ---------- Generated pages ---------- */
+const defs=a=>`<dl class="defs">${a.map(x=>`<div><dt><h3>${x[0]}</h3></dt><dd>${x[1]}</dd></div>`).join('')}</dl>`;
+const band=(c,h,body,extra='')=>`<div class="${c} band"><div class="wrap two"><div class="stack"><h2>${h}</h2>${extra}</div>${body}</div></div>`;
+const steps=(h,a)=>`<div class="red band"><div class="wrap stack" style="gap:56px"><h2>${h}</h2><ol class="steps">${a.map(x=>`<li><h3>${x[0]}</h3><p>${x[1]}</p></li>`).join('')}</ol><a class="btn" href="#contact">Talk to the desk</a></div></div>`;
+const toolBox=id=>`<div class="tool" data-tool="${id}"></div>`;
+const PAGES=[
+ ['otc-spot','Spot','Buy or sell digital assets in one trade, at one agreed price, against USD, EUR or stablecoins.','otc',
+  band('paper','Price a trade','<div data-rfq="spot"></div>','<p>Both sides are shown for every request. The price holds for ten seconds.</p>')+
+  band('ink','What you can trade',defs([['Majors','Large, liquid assets for immediate settlement or a date you choose.'],['Long tail','Smaller tokens, priced after we check the depth available to hedge them.'],['Stablecoins','Conversions between stablecoins and fiat, priced in basis points.'],['Baskets','Several assets quoted together as one price.']]))+
+  steps('From request to settlement',[['Ask','Send pair and size by screen, API or chat.'],['Agree','Accept the bid or the ask. The price is fixed.'],['Confirm','Receive a confirmation with settlement instructions.'],['Settle','Assets move against payment in the agreed order.']])],
+ ['otc-options','Options','Set a floor, a ceiling or a view on volatility, with strikes and expiries made to fit your position.','otc',
+  band('paper','See the payoff',toolBox('opt'),'<p>The buyer of an option can lose the premium and no more. Move the strike and premium to see where the trade breaks even.</p><p class="note">Result at expiry, per 100 of spot. Illustration.</p>')+
+  band('ink','Common structures',defs([['Protective put','Keeps the asset and limits the loss below the strike.'],['Covered call','Earns premium on an asset you hold and gives up gains above the strike.'],['Collar','Pays for a floor by selling a ceiling.'],['Spread','Lowers the premium by capping the result.']]))+
+  band('paper','Before you trade',defs([['Sellers carry more risk','An uncovered option seller can lose far more than the premium received.'],['Value decays','An option can lose value even when the price moves your way.'],['Early exit','Closing before expiry depends on the price we can quote at that time.']]))],
+ ['otc-forwards','Forwards','Agree a price today for delivery on a later date, deliverable or settled in cash.','otc',
+  band('paper','Build a forward price',toolBox('fwd'),'<p>A forward price is spot adjusted for the cost of holding the position until delivery.</p><p class="note">Sample spot price. Simple carry, actual/365.</p>')+
+  band('ink','Where it helps',defs([['Locked or vesting tokens','Fix a sale price for tokens you will receive later, where your agreement allows it.'],['Treasuries','Match future costs with a known conversion rate.'],['Miners and validators','Sell part of future production in advance.'],['Cash-settled forwards','Exchange only the difference at maturity when delivery is impractical.']]))+
+  band('paper','Before you trade',defs([['Both sides are bound','You must settle at the agreed price even if the market has moved against you.'],['Collateral','Margin may be called during the life of the trade.'],['Counterparty risk','The result depends on both parties being able to perform.']]))],
+ ['otc-cfds','CFDs','Exposure to a price without moving the underlying asset. Offered only where permitted and to eligible clients.','otc',
+  band('paper','What leverage does',toolBox('cfd'),'<p>Margin is the amount you post. Profit and loss come from the full position, so small moves have a large effect.</p><p class="note">Excludes financing and spread. Illustration.</p>')+
+  band('ink','How it works',defs([['Open','You agree a size and a price. No asset is delivered.'],['Hold','Financing is charged or paid while the position is open.'],['Close','The difference between opening and closing price is settled in cash.']]))+
+  '<div class="red band"><div class="wrap stack"><h2>High risk</h2><p class="lede">CFDs are complex and leveraged. Losses can be fast and can use up all of your margin. Many countries restrict or prohibit them, especially for retail clients.</p></div></div>'],
+ ['otc-tailored','Tailored products','Several trades designed as one: baskets, accumulators, yield structures and treasury programmes.','otc',
+  band('paper','Compose a basket',toolBox('bsk'),'<p>Choose a size and weights. The basket is split into legs at the sample prices.</p>')+
+  band('ink','What we build',defs([['Custom baskets','A fixed set of assets and weights, traded and rebalanced as a single position.'],['Accumulators','Scheduled buying or selling at preset terms, with conditions that can end the programme early.'],['Yield structures','Coupons paid in return for taking a defined price risk.'],['Treasury programmes','Gradual diversification for holders of a concentrated position.']]))+
+  steps('How a product is made',[['Goal','You describe the exposure, the horizon and the loss you can accept.'],['Terms','We return a term sheet with scenarios, including the bad ones.'],['Review','Your team and advisers check it.'],['Trade','The structure is booked and reported in Node.']])],
+ ['api','API','The Node price stream, orders and settlement records for your own systems. Draft reference.','node',
+  band('paper','First request','<pre><code>POST /v1/quotes\nAuthorization: Bearer &lt;key&gt;\nX-Signature: &lt;hmac-sha256&gt;\nX-Timestamp: 1796083200000\n\n{\n  "pair": "BTC-USDC",\n  "size": "25",\n  "sides": ["bid", "ask"],\n  "client_id": "req-001"\n}</code></pre>','<p>Every request is signed and carries a timestamp. A repeated client_id returns the first result, so a retry cannot create a second trade.</p>')+
+  `<div class="ink band"><div class="wrap stack" style="justify-items:stretch;gap:32px"><h2>Endpoints</h2><div class="scroll"><table><thead><tr><th>Method</th><th>Path</th><th>Purpose</th><th>Permission</th></tr></thead><tbody>${[['POST','/v1/quotes','Request a two-way price','read'],['POST','/v1/orders','Trade on a valid quote','trade'],['GET','/v1/orders/{id}','Read an order and its fills','read'],['GET','/v1/balances','Balances and margin','read'],['GET','/v1/settlements','Settlement instructions and status','read'],['POST','/v1/withdrawals','Request a withdrawal to a whitelisted address','approve'],['WS','/v1/stream','Prices, fills and settlement events','read']].map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div></div>`+
+  band('paper','Errors',defs([['quote_expired','The quote is past valid_ms. Request a new one.'],['insufficient_margin','The trade would exceed available margin. The response includes the shortfall.'],['limit_exceeded','Size or rate is above the limit for this key.'],['bad_signature','Check the signed string, the timestamp and the key.']]))+
+  '<div class="red band"><div class="wrap stack"><h2>Request a key</h2><p class="lede">Keys have separate read, trade and approve permissions and can be tied to IP addresses.</p><a class="btn" href="#contact">Request access</a></div></div>'],
+ ['transparency','Transparency','Everything needed to check a payout yourself: accounts, results, buybacks and snapshots.','liquidity',
+  '<div class="paper band"><div class="wrap stack" style="justify-items:stretch;gap:32px"><h2>Trading accounts</h2><p>Every account the algorithm trades or hedges from will be listed here before the programme starts. An account that is added or closed stays on the list with its date.</p><ul class="serve" id="tr-a"></ul></div></div><div class="ink band"><div class="wrap stack" style="justify-items:stretch;gap:32px"><h2>Test accounts</h2><p>Algorithms under test, shown with their losses. They are not part of the programme and nothing is paid from them.</p><div id="tr-t"></div></div></div><div class="paper band"><div class="wrap stack" style="justify-items:stretch;gap:32px"><h2>Weekly reports</h2><p>This page recalculates each payout from the published results and marks any week that does not follow the rule.</p><div id="tr-r"></div></div></div><div class="paper band"><div class="wrap stack" style="justify-items:stretch;gap:32px"><h2>Token wallets</h2><p>Tokens in these wallets are not counted as holders.</p><ul class="serve" id="tr-w"></ul></div></div>'+
+  band('ink','The rules',defs([['Result','The sum over all listed accounts, after trading fees and funding. Deposits and withdrawals are shown separately and never count as profit.'],['Losses first','A loss is carried forward until later profit has covered it.'],['25%','A quarter of the profit that remains goes to holders. Nothing is paid from token sales or deposits.'],['Snapshot','The holder list, with the lowest balance of each address over seven days, is published as a file.'],['Corrections','A published report is not edited. A correction is added as a new row.']]))],
+ ['portfolio','Portfolio','The companies and protocols backed by Eitny Ventures.','ventures',
+  '<div class="paper band"><div class="wrap stack" style="justify-items:stretch;gap:32px"><div class="flt" id="pf-flt" role="group" aria-label="Filter by sector"></div><ul class="serve" id="pf"></ul></div></div><div class="ink band"><div class="wrap stack"><h2>Building something we should see?</h2><a class="btn r" href="#contact">Send us your project</a></div></div>'],
+ ['careers','Careers','We look for people who can explain why a model is wrong as clearly as why it works.','insights',
+  '<div class="paper band"><div class="wrap stack" style="justify-items:stretch;gap:32px"><h2>Open positions</h2><ul class="serve" id="jobs"></ul></div></div>'+
+  band('ink','Teams',defs([['Trading','Price, hedge and manage inventory on centralised and on-chain venues.'],['Quant research','Build and test signals, pricing and risk models.'],['Engineering','Market data, execution, settlement and the Node platform.'],['Ventures','Find, assess and support early teams.'],['Operations and risk','Settlement, treasury, compliance and limits.']]))+
+  steps('How we hire',[['Introduction','A short call about your work and ours.'],['Exercise','A problem close to the job, with a time limit we state in advance.'],['Conversation','You defend your solution with the people you would work with.'],['Decision','A clear answer and feedback.']])],
+ ['events','Events','Where to meet the Eitny team.','insights',
+  '<div class="paper band"><div class="wrap stack" style="justify-items:stretch;gap:32px"><h2>Upcoming</h2><ul class="serve" id="ev"></ul></div></div><div class="ink band"><div class="wrap stack"><h2>Invite us to speak</h2><p class="lede">Market structure, on-chain liquidity, governance and risk.</p><a class="btn r" href="#contact">Send an invitation</a></div></div>']
+];
+$('[data-view=contact]').insertAdjacentHTML('beforebegin',PAGES.map(p=>`<section data-view="${p[0]}" hidden><div class="pagehead red"><div class="wrap"><div class="stack"><h1>${p[1]}</h1><p class="lede">${p[2]}</p></div><svg class="mark" aria-hidden="true"><use href="#g-${p[3]}"/></svg></div></div>${p[4]}</section>`).join(''));
+$$('[data-view=otc] .defs h3').forEach(h=>{const t={Spot:'otc-spot',Options:'otc-options',Forwards:'otc-forwards',CFDs:'otc-cfds',Tailored:'otc-tailored'}[h.textContent];if(t)h.innerHTML=`<a href="#${t}">${h.textContent}</a>`});
+/* Lists below are filled from CONFIG. Nothing is shown as real until you add it there. */
+function fillList(el,items,empty){el.replaceChildren(...(items.length?items:[empty]).map(r=>{const li=document.createElement('li');['h3','p'].forEach((t,i)=>{const e=document.createElement(t);e.textContent=r[i]||'';li.append(e)});const d=document.createElement('div');d.className='links';if(/^(https:\/\/|#)/.test(r[3]||'')){const a=document.createElement('a');a.href=r[3];a.textContent=r[2];d.append(a)}else d.textContent=r[2]||'';li.append(d);return li}))}
+fillList($('#jobs'),CONFIG.jobs,['No open positions listed','You can still introduce yourself. Tell us which team and why.','Write to us','#contact']);
+fillList($('#ev'),CONFIG.events,['No events announced','Dates will appear here when they are confirmed.','','']);
+let pfs='All';
+function drawPf(){const secs=['All',...new Set(CONFIG.portfolio.map(p=>p[2]))];$('#pf-flt').replaceChildren(...(secs.length>1?secs:[]).map((s,i)=>{const b=document.createElement('button');b.id='pf-'+i;b.textContent=s;b.setAttribute('aria-pressed',s===pfs);b.onclick=()=>{pfs=s;drawPf();$('#pf-'+i).focus()};return b}));fillList($('#pf'),CONFIG.portfolio.filter(p=>pfs==='All'||p[2]===pfs),['Portfolio list in preparation','Companies will be listed here with their consent.','About Ventures','#ventures'])}
+drawPf();
+(function(){const c=CONFIG.contact,rows=[];if(c.email)rows.push(['Email',c.email]);if(c.address)rows.push(['Office',c.address]);const box=$('#c-info');rows.forEach(r=>{const p=document.createElement('p'),b=document.createElement('b');b.textContent=r[0]+': ';p.append(b,r[1]);box.append(p)});const s=$('#social');Object.entries(c.social).filter(x=>/^https:\/\//.test(x[1])).forEach(x=>{const a=document.createElement('a');a.href=x[1];a.textContent=x[0];s.append(a)});if(!s.children.length)s.remove();if(!rows.length)box.remove()})();
+
+/* ---------- Routing ---------- */
+const views=$$('[data-view]');
+function route(){
+  let h=location.hash.slice(1); if(!views.some(v=>v.dataset.view===h))h='home';
+  views.forEach(v=>v.hidden=v.dataset.view!==h);
+  const p=h==='portal'; $('#top').hidden=p; $('#foot').hidden=p; $('#main').hidden=p;
+  const base=h.startsWith('insights-')?'insights':h;
+  $$('#nav a').forEach(a=>{const on=base===a.hash.slice(1); on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  $$('#nav .grp').forEach(g=>g.firstElementChild.classList.toggle('in',!!$('[aria-current]',g)));
+  if($('#nav').contains(document.activeElement))document.activeElement.blur();
+  $('#nav').classList.remove('open'); $('#menu').setAttribute('aria-expanded','false');
+  scrollTo(0,0); if(p){drawPortal();loadPortal()} if(h==='transparency')loadTests(); if(h==='home')startHero();
+}
+addEventListener('hashchange',route);
+$('#menu').onclick=()=>{const o=$('#nav').classList.toggle('open');$('#menu').setAttribute('aria-expanded',o)};
+
+/* ---------- Hero: the mark sliced into price levels ---------- */
+const cv=$('#hero'),cx=cv.getContext('2d'),LV=64; let off=new Float32Array(LV),vel=new Float32Array(LV),src=null,raf=0,lastX=null;
+const P1=new Path2D('M473 213V580L474 633C476 693 504 747 553 782Q525 786 497 786A287.5 287.5 0 0 1 473 213Z'),P2=new Path2D('M476 213H520A287.5 287.5 0 0 1 788 500V537L476 535A193.7 193.7 0 0 0 476 213Z');
+for(let i=0;i<LV;i++)off[i]=calm?0:Math.sin(i*.55)*(1-Math.abs(i/LV-.5))*.03;
+function sizeHero(){
+  const w=cv.clientWidth; if(!w)return; const d=Math.min(2,devicePixelRatio||1);
+  cv.width=cv.height=Math.round(w*d); src=document.createElement('canvas'); src.width=src.height=cv.width;
+  const c=src.getContext('2d'),k=cv.width/660; c.scale(k,k); c.translate(-170,-170); c.fillStyle='#0b0505'; c.fill(P1); c.fill(P2);
+}
+function frame(t){
+  if(!src)return; const W=cv.width,h=W/LV; cx.clearRect(0,0,W,W);
+  for(let i=0;i<LV;i++){
+    if(!calm){const l=off[i-1]??off[i],r=off[i+1]??off[i],flow=Math.sin(t/2600+i*.21)*Math.sin(t/4100-i*.09)*.00022;
+      vel[i]=(vel[i]+(l+r-2*off[i])*.07-off[i]*.016+flow)*.93;}
+  }
+  for(let i=0;i<LV;i++){off[i]+=vel[i];const y=Math.round(i*h),y2=Math.round((i+1)*h);cx.drawImage(src,0,y,W,y2-y,off[i]*W,y,W,y2-y);}
+  if(!calm&&!document.hidden&&cv.offsetParent)raf=requestAnimationFrame(frame); else raf=0;
+}
+function startHero(){sizeHero(); if(!raf)raf=requestAnimationFrame(frame)}
+cv.onpointermove=e=>{const b=cv.getBoundingClientRect(),i=(e.clientY-b.top)/b.height*LV; if(lastX!==null){const dx=Math.max(-40,Math.min(40,e.clientX-lastX))/b.width; for(let k=-5;k<=5;k++){const j=Math.round(i)+k; if(j>=0&&j<LV)vel[j]+=dx*.2*Math.exp(-k*k/9)}} lastX=e.clientX};
+cv.onpointerleave=()=>lastX=null;
+addEventListener('resize',()=>{if(cv.offsetParent)startHero()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cv.offsetParent)startHero()});
+
+/* ---------- Quote window ---------- */
+const trades=[];
+const BASE={'BTC-USDC':1.5,'ETH-USDC':2,'SOL-USDC':3.5};
+function quoteFor(pair,size){const mid=CONFIG.mids[pair],half=BASE[pair]+3*Math.sqrt(mid*size/1e6);return{mid,half,bid:mid*(1-half/1e4),ask:mid*(1+half/1e4)}}
+function drawBlotter(){$('#blotter').innerHTML='<thead><tr><th>Side</th><th>Pair</th><th class="ar">Size</th><th class="ar">Price</th><th class="ar">Notional</th></tr></thead><tbody>'+(trades.length?trades.map(t=>`<tr><td>${t.side}</td><td>${t.pair}</td><td class="ar">${fmt(t.size,2)}</td><td class="ar">${fmt(t.px)}</td><td class="ar">${usd(t.px*t.size,0)}</td></tr>`).join(''):'<tr><td colspan="5">No trades yet. Request a quote to make one.</td></tr>')+'</tbody>'}
+$$('[data-rfq]').forEach(el=>{
+  const id=el.dataset.rfq; let q=null,end=0,tm=0;
+  el.innerHTML=`<form class="tool"><header><h3>Quote window</h3><span class="note">Sample prices, simulated fills</span></header><div class="g3"><div class="f"><label for="p-${id}">Pair</label><select id="p-${id}">${Object.keys(CONFIG.mids).map(k=>`<option>${k}</option>`).join('')}</select></div><div class="f"><label for="s-${id}">Size</label><input id="s-${id}" class="num" type="number" min="0.1" step="any" value="25" required></div><div class="f" style="align-content:end"><button class="btn" style="justify-content:space-between;min-height:49px">Get quote</button></div></div><div class="quote"><button type="button" data-s="Sell">You sell at<b></b></button><button type="button" data-s="Buy">You buy at<b></b></button></div><div class="timer"><i></i></div><p class="status" role="status"></p></form>`;
+  const pair=$('select',el),size=$('input',el),b=$$('.quote button',el),bar=$('.timer i',el),st=$('.status',el);
+  const stop=(msg)=>{clearInterval(tm);b.forEach(x=>x.disabled=true);bar.style.width='0';st.textContent=msg};
+  const show=()=>{const n=+size.value;if(!(n>0))return false;q={...quoteFor(pair.value,n),size:n,pair:pair.value};$('b',b[0]).textContent=fmt(q.bid);$('b',b[1]).textContent=fmt(q.ask);return true};
+  show();stop('Press Get quote to make these prices tradable for ten seconds.');
+  $('form',el).onsubmit=e=>{e.preventDefault();clearInterval(tm);if(!show()){stop('Enter a size above zero.');return}
+    b.forEach(x=>x.disabled=false);end=Date.now()+10000;st.textContent=`Firm quote. Spread ${fmt(q.half*2,1)} bps on ${usd(q.mid*q.size,0)}.`;
+    tm=setInterval(()=>{const l=end-Date.now();bar.style.width=Math.max(0,l/100)+'%';if(l<=0)stop('Quote expired. Request a new one.')},100)};
+  [pair,size].forEach(x=>x.oninput=()=>{if(show())stop('Press Get quote to refresh.')});
+  b.forEach(x=>x.onclick=()=>{const px=x.dataset.s==='Buy'?q.ask:q.bid;trades.unshift({side:x.dataset.s,pair:q.pair,size:q.size,px});if(trades.length>8)trades.pop();drawBlotter();stop(`${x.dataset.s==='Buy'?'Bought':'Sold'} ${fmt(q.size,2)} ${q.pair.split('-')[0]} at ${fmt(px)}. Simulated, see Node blotter.`)});
+});
+drawBlotter();
+
+/* ---------- Depth model ---------- */
+function book(spread,capital){const w=Array.from({length:20},(_,k)=>1+k*.15),s=w.reduce((a,b)=>a+b);return w.map((x,k)=>({bps:spread/2+k*10,usd:capital*x/s}))}
+function walk(levels,size){let left=size,qty=0;for(const l of levels){const u=Math.min(left,l.usd);qty+=u/(1+l.bps/1e4);left-=u;if(left<=1e-6)break}return left>1e-6?null:(size/qty-1)*1e4}
+(function(){
+  const el=$('#depth');
+  el.innerHTML=`<div class="g3"><div class="f"><label for="d-s">Quoted spread: <span class="num"></span></label><input id="d-s" type="range" min="4" max="100" step="2" value="20"></div><div class="f"><label for="d-c">Capital per side: <span class="num"></span></label><input id="d-c" type="range" min="100000" max="2000000" step="50000" value="800000"></div><div class="f"><label for="d-o">Market buy: <span class="num"></span></label><input id="d-o" type="range" min="10000" max="500000" step="10000" value="200000"></div></div><div class="chart"></div><p class="status" role="status"></p>`;
+  const inp=$$('input',el),lab=$$('label span',el);
+  const b0=c=>book(0,c)[19].usd;
+  addEventListener('resize',()=>draw());
+  function draw(){
+    const[s,c,o]=inp.map(i=>+i.value);lab[0].textContent=s+' bps';lab[1].textContent=usd(c,0);lab[2].textContent=usd(o,0);
+    const sm=innerWidth<600,W=sm?480:1000,H=300,bw=sm?6:14,fs=sm?20:17,max=b0(c)*1.12,b=book(s,c),x=v=>W/2+v*(sm?.9:1.85),y=v=>250-v/max*225;let left=o,out='';
+    (sm?[-200,0,200]:[-200,-100,0,100,200]).forEach(t=>out+=`<line x1="${x(t)}" x2="${x(t)}" y1="20" y2="250" stroke="#dacfcf"/><text x="${x(t)}" y="278" text-anchor="middle" font-size="${fs}" fill="#6a5c5c">${t?(t>0?'+':'−')+Math.abs(t)+' bps':'mid'}</text>`);
+    b.forEach(l=>{const h=250-y(l.usd),hit=Math.min(left,l.usd)/l.usd;left-=Math.min(left,l.usd);
+      out+=`<rect x="${x(-l.bps)-bw}" y="${y(l.usd)}" width="${bw}" height="${h}" fill="#0b0505"><title>Bid ${fmt(l.bps,0)} bps below mid: ${usd(l.usd,0)}</title></rect><rect x="${x(l.bps)}" y="${y(l.usd)}" width="${bw}" height="${h}" fill="#b5a6a6"><title>Ask ${fmt(l.bps,0)} bps above mid: ${usd(l.usd,0)}</title></rect>`;
+      if(hit>0)out+=`<rect x="${x(l.bps)}" y="${250-h*hit}" width="${bw}" height="${h*hit}" fill="#ff0000" pointer-events="none"/>`});
+    $('.chart',el).innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Order book depth by distance from mid price"><text x="20" y="20" font-size="${fs}" fill="#0b0505">Bids</text><text x="${W-20}" y="20" font-size="${fs}" text-anchor="end" fill="#0b0505">Asks, red = filled${sm?'':' by the order'}</text>${out}<line x1="20" x2="${W-20}" y1="250" y2="250" stroke="#0b0505" stroke-width="2"/></svg>`;
+    const r=walk(b,o);$('.status',el).textContent=r===null?'The order is larger than the ask side. It cannot fill at these settings.':`Average fill ${fmt(r,1)} bps above mid. The buyer pays ${usd(o*r/1e4,0)} in slippage.`;
+  }
+  inp.forEach(i=>i.oninput=draw);draw();
+})();
+
+$$('[data-legal]').forEach(e=>e.textContent=CONFIG.legal[e.dataset.legal]);
+/* ---------- OTC product tools ---------- */
+const optPay=(put,k,p,s)=>(put?Math.max(0,k-s):Math.max(0,s-k))-p;
+const fwdPx=(s,r,d)=>s*(1+r/100*d/365);
+function mkTool(id,fields,draw){
+  const el=$(`[data-tool="${id}"]`);
+  el.innerHTML=`<div class="g2">${fields.map((f,i)=>f[1]?`<div class="f"><label for="t-${id}-${i}">${f[0]}: <span class="num"></span></label><input id="t-${id}-${i}" type="range" min="${f[1]}" max="${f[2]}" step="${f[3]}" value="${f[4]}"></div>`:`<div class="f"><label for="t-${id}-${i}">${f[0]}</label><select id="t-${id}-${i}">${f[2].map(o=>`<option>${o}</option>`).join('')}</select></div>`).join('')}</div><div class="chart"></div><p class="status" role="status"></p>`;
+  const inp=$$('input,select',el),go=()=>{const v=inp.map(x=>x.type==='range'?+x.value:x.value);inp.forEach((x,i)=>{if(x.type==='range')$(`label[for="${x.id}"] span`,el).textContent=fields[i][5](v[i])});const r=draw(v);$('.chart',el).innerHTML=r[0];$('.status',el).textContent=r[1]};
+  inp.forEach(x=>x.oninput=go);go();
+}
+const sumDl=a=>`<dl class="sum">${a.map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl>`,pc=v=>v+'%',d0=v=>usd(v,0);
+mkTool('opt',[['Type',null,['Call','Put']],['Strike','80',120,1,105,pc],['Premium','1',15,.5,4,pc],['Price at expiry','50',150,1,118,pc]],([t,k,p,s])=>{
+  const put=t==='Put',W=600,H=300,x=v=>20+(v-50)/100*560,y=v=>H-40-(v+20)/95*(H-60),be=put?k-p:k+p,now=optPay(put,k,p,s);let d='';for(let v=50;v<=150;v++)d+=(v>50?'L':'M')+x(v)+' '+y(optPay(put,k,p,v)).toFixed(1);
+  return[`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Option result at expiry"><line x1="20" x2="580" y1="${y(0)}" y2="${y(0)}" stroke="#0b0505"/>${[50,75,100,125,150].map(v=>`<text x="${x(v)}" y="${H-10}" font-size="16" text-anchor="${v===50?'start':v===150?'end':'middle'}" fill="#6a5c5c">${v}%</text>`).join('')}<path d="${d}" fill="none" stroke="#0b0505" stroke-width="3"/><circle cx="${x(s)}" cy="${y(now)}" r="8" fill="#ff0000" stroke="#fffafa" stroke-width="2"/></svg>`,`Buyer's result: ${now<0?'−':'+'}${fmt(Math.abs(now),1)} per 100. Breakeven at ${fmt(be,1)}% of spot.`]});
+mkTool('fwd',[['Carry rate','-5',20,.5,6,pc],['Days to delivery','1',180,1,90,v=>v]],([r,d])=>{const s=CONFIG.mids['BTC-USDC'],f=fwdPx(s,r,d);return[sumDl([['Spot, BTC-USDC',usd(s)],['Carry to delivery',(f<s?'−':'+')+usd(Math.abs(f-s))],['Forward price',usd(f)]]),f>=s?'The forward trades above spot because holding the position has a positive carry cost.':'The forward trades below spot because carry is negative.']});
+mkTool('cfd',[['Position','10000',500000,10000,100000,d0],['Margin','10',100,5,20,pc],['Price move','-30',30,1,-12,v=>(v>0?'+':v<0?'−':'')+Math.abs(v)+'%']],([n,m,v])=>{const mg=n*m/100,pl=n*v/100;return[sumDl([['Margin posted',usd(mg)],['Leverage',fmt(100/m,1)+'×'],['Profit or loss',(pl<0?'▼ ':pl>0?'▲ ':'')+usd(pl)],['Change on margin',pct(pl/mg,0)]]),-pl>=mg?'The loss uses up all the margin. The position would be closed before this point.':pl<0?`The loss takes ${fmt(-pl/mg*100,0)}% of the margin.`:'A move in the other direction would cost the same amount.']});
+mkTool('bsk',[['Basket size','50000',2000000,50000,500000,d0],['BTC weight','0',100,5,50,v=>v],['ETH weight','0',100,5,30,v=>v],['SOL weight','0',100,5,20,v=>v]],([n,...w])=>{const t=w[0]+w[1]+w[2],k=['BTC','ETH','SOL'];if(!t)return['','Give at least one asset a weight.'];return[sumDl(k.map((a,i)=>[`${a}, ${fmt(w[i]/t*100,0)}%`,`${fmt(n*w[i]/t/CONFIG.mids[a+'-USDC'],4)} ${a} = ${usd(n*w[i]/t,0)}`])),t===100?'Weights add up to 100.':`Weights add up to ${t} and are scaled to 100%.`]});
+
+/* ---------- Licences ---------- */
+(function(){
+  const box=$('#lic'),ok=CONFIG.licences.filter(l=>l.holder&&l.regulator&&l.type&&l.number&&/^https:\/\//.test(l.register||''));
+  const add=(p,tag,text)=>{const e=document.createElement(tag);e.textContent=text;p.append(e);return e};
+  if(!ok.length){const p=document.createElement('p');p.textContent='No licence or regulatory authorisation is claimed on this site.';box.replaceWith(p);return}
+  add(box,'h3','Regulatory status');
+  const ul=add(box,'ul','');ok.forEach(l=>{const li=add(ul,'li','');add(li,'b',`${l.holder}: ${l.type}`);add(li,'p',`${l.regulator}, licence ${l.number}.${l.services?' Authorised services: '+l.services+'.':''}`);const a=add(li,'a','Check it in the public register');a.href=l.register});
+  add(box,'p','A licence covers only the company, services and countries named in it. It does not mean that the regulator has approved the ETN token.');
+})();
+/* ---------- Home figures and ticker ---------- */
+$('#stats').innerHTML=CONFIG.stats.map(s=>`<div><dt>${s[1]}</dt><dd>${s[0]}</dd></div>`).join('');
+$('#stats-note').textContent=CONFIG.statsNote;
+$('#stats-band').hidden=!CONFIG.stats.length;
+const tickRow=h=>`<ul${h?' aria-hidden="true"':''}><li>Sample prices</li>${CONFIG.ticker.map(t=>`<li><b>${t[0]}</b>$${t[1]}<span>${t[2]<0?'▼':'▲'} ${fmt(Math.abs(t[2]),1)}%</span></li>`).join('')}</ul>`;
+$('#ticker').innerHTML=`<div>${tickRow(0)}${tickRow(1)}</div>`;
+
+/* ---------- Node modules (sample data) ---------- */
+const tbl=(h,rows)=>`<div class="scroll"><table><thead><tr>${h.map((x,i)=>`<th${i?' class="ar"':''}>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((x,i)=>`<td${i?' class="ar"':''}>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const MODS=[
+ ['Trading','Spot, forwards, options and baskets from one ticket. A basket is quoted as one price and filled in one click.',tbl(['Basket leg','Weight','Bid','Ask'],[['BTC','50%','60,668.46','60,731.54'],['ETH','30%','1,689.40','1,690.60'],['SOL','20%','72.96','73.04']])],
+ ['Operations','Net settlement instructions, confirmations and reconciliation files for every entity.',tbl(['Settlement','Asset','Amount','Status'],[['S-1043','USDC','1,518,288.44','<span class="pill half">Awaiting funds</span>'],['S-1042','BTC','25.00','<span class="pill done">Settled</span>'],['S-1041','ETH','400.00','<span class="pill done">Settled</span>']])],
+ ['Data','Review execution quality against mid at the time of each request and export the underlying records.',tbl(['Pair','Trades','Average size','Cost vs mid'],[['BTC-USDC','48','$1.5M','5.2 bps'],['ETH-USDC','61','$0.7M','4.5 bps'],['SOL-USDC','22','$0.2M','4.8 bps']])],
+ ['Financing','Apply for a credit line, post collateral and see margin change before you confirm a trade.',tbl(['Collateral','Value','Haircut','Counts as'],[['USDC','$2,000,000','0%','$2,000,000'],['BTC','$1,517,500','15%','$1,289,875'],['ETH','$676,000','20%','$540,800']])],
+ ['Onboarding','Add entities, invite colleagues and decide who may view, trade or approve withdrawals.',tbl(['Role','View','Trade','Approve'],[['Analyst','Yes','No','No'],['Trader','Yes','Yes','No'],['Treasurer','Yes','No','Yes']])],
+ ['Insights','Desk notes and research, filed next to the markets they discuss.','<div class="scroll"><table><tbody>'+ARTS.map(a=>`<tr><td><a href="#${a[0]}">${a[1]}</a></td><td class="ar">${a[2]}</td></tr>`).join('')+'</tbody></table></div>']];
+let mod=0;
+function drawMod(focus){
+  $('#mod-tabs').innerHTML=MODS.map((m,i)=>`<button role="tab" id="mod-${i}" aria-controls="mod-panel" aria-selected="${i===mod}" tabindex="${i===mod?0:-1}">${m[0]}</button>`).join('');
+  $('#mod-panel').setAttribute('aria-labelledby','mod-'+mod);
+  $('#mod-panel').innerHTML=`<p class="lede">${MODS[mod][1]}</p>${MODS[mod][2]}${mod<5?'<p class="note">Sample data.</p>':''}`;
+  if(focus)$('#mod-'+mod).focus();
+}
+$('#mod-tabs').onclick=e=>{const b=e.target.closest('button');if(b){mod=+b.id.slice(4);drawMod(true)}};
+$('#mod-tabs').onkeydown=e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();mod=(mod+d+MODS.length)%MODS.length;drawMod(true)}};
+drawMod();
+
+/* ---------- Governance vote model ---------- */
+function tally(turnout,support,quorum,threshold){return{q:turnout>=quorum,t:support>=threshold,pass:turnout>=quorum&&support>=threshold}}
+(function(){
+  const el=$('#vote'),F=[['v-t','Turnout',6,1,40],['v-s','Votes in favour',74,0,100],['v-q','Quorum',8,1,40],['v-h','Approval threshold',60,50,90]];
+  el.innerHTML=`<header><h3>Proposal model</h3><b id="v-res"></b></header><div class="g2">${F.map(f=>`<div class="f"><label for="${f[0]}">${f[1]}: <span class="num"></span></label><input id="${f[0]}" type="range" min="${f[3]}" max="${f[4]}" value="${f[2]}"></div>`).join('')}</div><div id="v-bars" class="vote"></div><p class="status" role="status"></p>`;
+  const inp=$$('input',el),lab=$$('label span',el);
+  const bar=(n,v,m,max,ok,lbl)=>`<div class="f"><div class="cap"><b>${n} ${v}%</b><span>${lbl} ${m}%: ${ok?'✓ met':'✕ missed'}</span></div><div class="bar${ok?' ok':''}"><i style="width:${v/max*100}%"></i><b style="left:calc(${m/max*100}% - 1px)"></b></div></div>`;
+  function draw(){const[t,s,q,h]=inp.map(i=>+i.value),r=tally(t,s,q,h);[t,s,q,h].forEach((v,i)=>lab[i].textContent=v+'%');
+    $('#v-bars').innerHTML=bar('Turnout',t,q,40,r.q,'Quorum')+bar('In favour',s,h,100,r.t,'Threshold');
+    $('#v-res').textContent=r.pass?'✓ Passes':'✕ Fails';
+    $('.status',el).textContent=r.pass?'Both conditions are met, so the proposal moves to execution.':!r.q&&!r.t?'It misses both quorum and the approval threshold.':!r.q?`Support is high enough, but turnout is ${q-t} points short of quorum.`:`Turnout is high enough, but support is ${h-s} points below the threshold.`}
+  inp.forEach(i=>i.oninput=draw);draw();
+})();
+
+/* ---------- Inventory skew ---------- */
+function lean(inv,vol){const half=1+vol*.06,shift=-inv/100*(1+vol*.05);return{bid:shift-half,ask:shift+half}}
+(function(){
+  const el=$('#skew');
+  el.innerHTML='<div class="g2"><div class="f"><label for="k-i">Inventory: <span class="num"></span></label><input id="k-i" type="range" min="-100" max="100" step="5" value="60"></div><div class="f"><label for="k-v">Annual volatility: <span class="num"></span></label><input id="k-v" type="range" min="20" max="120" step="5" value="60"></div></div><div class="chart"></div><p class="status" role="status"></p>';
+  const inp=$$('input',el),lab=$$('label span',el);
+  function draw(){const[i,v]=inp.map(x=>+x.value),q=lean(i,v),W=innerWidth<600?420:600,x=b=>W/2+b/16*(W/2-30),f=b=>(b<0?'−':'+')+fmt(Math.abs(b),1);
+    lab[0].textContent=(i>0?'long ':i<0?'short ':'flat ')+(i?Math.abs(i)+'% of limit':'');lab[1].textContent=v+'%';
+    $('.chart',el).innerHTML=`<svg viewBox="0 0 ${W} 190" role="img" aria-label="Bid and ask relative to fair value in basis points"><line x1="20" x2="${W-20}" y1="130" y2="130" stroke="#0b0505" stroke-width="2"/>${[-15,-10,-5,0,5,10,15].map(t=>`<line x1="${x(t)}" x2="${x(t)}" y1="125" y2="135" stroke="#0b0505"/><text x="${x(t)}" y="162" text-anchor="middle" font-size="17" fill="#6a5c5c">${t?(t>0?'+':'−')+Math.abs(t):'fair'}</text>`).join('')}<line x1="${x(0)}" x2="${x(0)}" y1="40" y2="130" stroke="#6a5c5c" stroke-dasharray="3 5"/><path d="M${x(q.bid)} 60A35 35 0 0 0 ${x(q.bid)} 130Z" fill="#0b0505"/><path d="M${x(q.ask)} 60A35 35 0 0 1 ${x(q.ask)} 130Z" fill="#ff0000"/><text x="${Math.max(x(q.bid),124)}" y="48" text-anchor="end" font-size="17" fill="#0b0505">Bid ${f(q.bid)} bps</text><text x="${Math.min(x(q.ask),W-128)}" y="26" text-anchor="start" font-size="17" fill="#0b0505">Ask ${f(q.ask)} bps</text></svg>`;
+    $('.status',el).textContent=i>0?'Long: both prices move down. Clients are offered a better price to buy from us.':i<0?'Short: both prices move up. Clients are offered a better price to sell to us.':'Flat: the two sides sit at equal distance from fair value.'}
+  inp.forEach(i=>i.oninput=draw);addEventListener('resize',draw);draw();
+})();
+
+/* ---------- Constant-product pool. A pool of value V holds V/2 on each side at price 1. ---------- */
+function swap(V,dx){const R=V/2,out=R*dx/(R+dx);return{avg:dx/out-1,end:((R+dx)/R)**2-1,out,arb:dx-out}}
+(function(){
+  const el=$('#amm');
+  el.innerHTML='<div class="g2"><div class="f"><label for="a-v">Pool value: <span class="num"></span></label><input id="a-v" type="range" min="500000" max="20000000" step="500000" value="4000000"></div><div class="f"><label for="a-d">Buy size: <span class="num"></span></label><input id="a-d" type="range" min="10000" max="1000000" step="10000" value="300000"></div></div><div class="chart"></div><p class="status" role="status"></p>';
+  const inp=$$('input',el),lab=$$('label span',el);
+  function draw(){const[V,d]=inp.map(x=>+x.value),r=swap(V,d),R=V/2,W=innerWidth<600?420:600,H=340,L=24,B=46,T=16;
+    lab[0].textContent=usd(V,0);lab[1].textContent=usd(d,0);
+    const m=Math.max(2.4,(R+d)/R*1.15),x=a=>L+a/m*(W-L-20),y=b=>H-B-b/2.4*(H-B-T);let p='';for(let k=0;k<=80;k++){const a=1/2.4+(m-1/2.4)*k/80;p+=(k?'L':'M')+x(a).toFixed(1)+' '+y(1/a).toFixed(1)}
+    const a1=(R+d)/R;
+    $('.chart',el).innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Pool reserves before and after the trade"><path d="M${L} ${T}V${H-B}H${W-20}" fill="none" stroke="#0b0505" stroke-width="2"/><path d="M${x(1)} ${y(1)}H${x(a1)}V${y(1/a1)}" fill="none" stroke="#ff0000" stroke-width="2" stroke-dasharray="3 5"/><path d="${p}" fill="none" stroke="#0b0505" stroke-width="2"/><circle cx="${x(1)}" cy="${y(1)}" r="8" fill="#0b0505" stroke="#fffafa" stroke-width="2"/><circle cx="${x(a1)}" cy="${y(1/a1)}" r="8" fill="#ff0000" stroke="#fffafa" stroke-width="2"/><text x="${x(1)-12}" y="${y(1)+22}" text-anchor="end" font-size="17" fill="#0b0505">Before</text><text x="${Math.min(x(a1)+14,W-60)}" y="${y(1/a1)-12}" font-size="17" fill="#0b0505">After</text><text x="${W-20}" y="${H-14}" text-anchor="end" font-size="17" fill="#6a5c5c">Dollars in pool</text><text x="${L+10}" y="${T+14}" font-size="17" fill="#6a5c5c">Tokens</text></svg>`;
+    $('.status',el).textContent=`Buyer pays ${fmt(r.avg*100,2)}% above market, ${usd(r.arb,0)} in total. The pool ends ${fmt(r.end*100,2)}% above market until someone trades it back.`}
+  inp.forEach(i=>i.oninput=draw);addEventListener('resize',draw);draw();
+})();
+
+/* ---------- Who we serve ---------- */
+const LINKS={OTC:'otc',Liquidity:'liquidity',DeFi:'defi',Node:'node',Algo:'algo',Ventures:'ventures',Insights:'insights'};
+const SERVE=[['Brokers','Spot and derivative prices for your clients, with flexible settlement and credit.',['OTC','Node']],['Asset managers','Hedges and exposure for active or passive funds, off the shelf or built to your mandate.',['OTC','Insights']],['Banks','Prices over the API with your own custodian and settlement cycle.',['OTC','Node']],['Hedge funds','Deep quotes, forwards and structures for strategies that trade often and in size.',['OTC','Node']],['Venture funds','Sell or hedge unlocked tokens without pushing the market, and earn on what you hold.',['OTC','Insights']],['Family offices','One contact for entry, hedging and reporting, with access to the algo portfolio where eligible.',['OTC','Algo']],['Crypto projects','Market making, launch planning, governance design and early capital.',['Liquidity','DeFi','Ventures']],['High-net-worth investors','Large private trades and, after verification, a share in algo results through ETN.',['OTC','Algo']],['Miners and validators','Lock in revenue ahead of time with forwards and options on future production.',['OTC']],['Exchanges and DeFi venues','Two-sided quotes across your listed pairs, from launch day onward.',['Liquidity','DeFi']]];
+let sf='All';
+function drawServe(){
+  const r=SERVE.filter(s=>sf==='All'||s[2].includes(sf));
+  $('#flt').innerHTML=['All','OTC','Liquidity','DeFi','Node','Algo','Ventures'].map(k=>`<button id="flt-${k}" aria-pressed="${k===sf}">${k==='Algo'?'Algo trading':k}</button>`).join('');
+  $('#serve').innerHTML=r.map(s=>`<li><h3>${s[0]}</h3><p>${s[1]}</p><div class="links">${s[2].map(k=>`<a href="#${LINKS[k]}">${k==='Algo'?'Algo trading':k}</a>`).join('')}</div></li>`).join('');
+  $('#serve-n').textContent=`${r.length} of ${SERVE.length} client types shown.`;
+}
+$('#flt').onclick=e=>{const b=e.target.closest('button');if(b){sf=b.id.slice(4);drawServe();$('#flt-'+sf).focus()}};
+drawServe();
+
+/* ---------- Forms in this preview ---------- */
+$('#cform').onsubmit=e=>{e.preventDefault();$('#c-st').textContent='Not sent. This preview has no mail server connected yet.'};
+$('#lform').onsubmit=e=>{e.preventDefault();$('#l-st').textContent='Opening the sample account.';setTimeout(()=>location.hash='portal',500)};
+
+/* ---------- ETN profit share model ---------- */
+const isAddr=a=>/^0x[0-9a-fA-F]{40}$/.test(a);
+/* Profit to share each week. With carry on, earlier losses must be recovered before anything is paid. */
+function poolsOf(pnls,share,carry){let debt=0;return pnls.map(p=>{let base=p;if(carry){base=p-debt;debt=Math.max(0,-base)}return Math.max(0,base)*share})}
+/* Loss still to be recovered after the given weeks. */
+const debtOf=p=>p.reduce((d,x)=>Math.max(0,d-x),0);
+/* Trailing yield, zero weeks included. Assumes nothing about the future. */
+function yieldOf(pools,price,supply,n){const l=pools.slice(-n),y=l.reduce((a,b)=>a+b,0)/l.length/(price*supply);return{week:y,apr:y*52,apy:(1+y)**52-1}}
+/* Tokens count only if they stayed in the wallet for the full holding period: the lowest balance in that period. */
+const eligible=w=>w.reduce((a,x)=>a+(x.min||0),0), total=w=>w.reduce((a,x)=>a+(x.bal||0),0);
+/* Live readers. They run only when CONFIG.etn and CONFIG.hl are filled in. Read-only: no keys, no signatures. */
+async function post(u,b){const r=await fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});if(!r.ok)throw Error('HTTP '+r.status);return r.json()}
+async function etnBalance(a){const j=await post(CONFIG.etn.rpc,{jsonrpc:'2.0',id:1,method:'eth_call',params:[{to:CONFIG.etn.contract,data:'0x70a08231'+a.slice(2).toLowerCase().padStart(64,'0')},'latest']});if(j.error||!/^0x[0-9a-f]+$/i.test(j.result||''))throw Error('bad balance');const d=CONFIG.etn.decimals,v=BigInt(j.result),k=10n**BigInt(d);return Number(v/k)+Number(v%k)/10**d}
+async function hlStats(a){const p=(await post('https://api.hyperliquid.xyz/info',{type:'portfolio',user:a})).find?.(x=>x[0]==='allTime')?.[1],l=p?.accountValueHistory?.at(-1),r=p?.pnlHistory?.at(-1),o={value:Number(l?.[1]),pnl:Number(r?.[1]),vlm:Number(p?.vlm),since:new Date(p?.accountValueHistory?.[0]?.[0]??NaN),hist:p?.accountValueHistory?.map((x,i)=>[x[0],+x[1],+p.pnlHistory[i]?.[1]])??[]};if(![o.value,o.pnl,o.vlm,+o.since].every(Number.isFinite))throw Error('bad account');return o}
+async function hlValue(a){return(await hlStats(a)).value}
+
+/* ---------- Panel data: results from the test account, ETN figures invented until the token exists. ---------- */
+/* Full weeks end on Monday 00:00 UTC. Each result is the change in cumulative profit between the last readings before two week ends. */
+function weeksOf(hist){const W=7*864e5,M=4*864e5,out=[];let prev=0,e=Math.floor((hist[0][0]-M)/W)*W+M+W;const end=hist[hist.length-1];for(;e<=end[0];e+=W){const c=hist.filter(x=>x[0]<e).pop()[2];out.push({d:new Date(e-864e5).toISOString().slice(0,10),pnl:c-prev});prev=c}return{weeks:out,now:end[2]-prev,ends:new Date(e-864e5).toISOString().slice(0,10)}}
+function drawdown(hist){let pk=0,dd=0;hist.forEach(x=>{pk=Math.max(pk,x[2]);dd=Math.max(dd,pk-x[2])});return dd}
+const TEST=CONFIG.hl.tests[0],MINWEEKS=4;
+function buildDemo(s,live){const w=weeksOf(s.hist),supply=100000,px=.02,held=1500,pnl=w.weeks.map(x=>x.pnl),pools=poolsOf(pnl,CONFIG.share,CONFIG.carryLosses);
+  return{weeks:w.weeks.map((x,i)=>({...x,pool:pools[i],px,usd:pools[i]*held/supply,etn:pools[i]*held/supply/px})),pools,pnl,now:w.now,ends:w.ends,supply,px,equity:s.value,total:s.pnl,vlm:s.vlm,hist:s.hist,live,at:live?'':s.at}}
+let DEMO=buildDemo(TEST.snap,false);
+const S={tab:'Overview',n:4,msg:'',alerts:{paid:true,loss:true,moved:true,docs:true},docs:{'Offering document':false,'Risk disclosure':false,'Terms of the account':false},csv:'',
+  wallets:[{a:'0x'+'1'.repeat(40),l:'Sample wallet A',bal:1000,min:1000,ok:1},{a:'0x'+'2'.repeat(40),l:'Sample wallet B',bal:500,min:500,ok:1},{a:'0x'+'3'.repeat(40),l:'Sample wallet C, bought 3 days ago',bal:200,min:0,ok:1}]};
+async function loadPortal(){try{const s=await hlStats(TEST.address);if(s.hist.length<2||!s.hist.every(x=>x.every(Number.isFinite)))return;DEMO=buildDemo(s,true);if(location.hash==='#portal'&&!['Wallets','Calculator'].includes(S.tab))drawPortal()}catch(_){}}
+const T=CONFIG.token, shortA=a=>a.slice(0,6)+'…'+a.slice(-4), p2=v=>fmt(v*100,2)+'%', sgn=v=>(v<0?'▼ ':'▲ ')+usd(v,0);
+const tog=(k,id,on,t,d)=>`<div class="sw"><div><b id="tg-${id}">${t}</b><p>${d}</p></div><button class="tog" role="switch" aria-checked="${on}" aria-labelledby="tg-${id}" data-${k}="${id}"></button></div>`;
+const TABS=['Overview','Wallets','Payouts','Trading accounts','Calculator','Documents','Account','Notifications'];
+function drawPortal(){
+  $('#tabs').innerHTML=TABS.map(t=>`<button role="tab" aria-selected="${t===S.tab}" data-tab="${t}">${t}</button>`).join('');
+  $('#pbody').innerHTML=({Overview:vOver,Wallets:vWal,Payouts:vPay,'Trading accounts':vTrade,Calculator:vCalc,Documents:vDocs,Account:vAcc,Notifications:vAlerts})[S.tab]();
+  if(S.tab==='Wallets'){$$('[data-wl]').forEach((e,i)=>e.textContent=S.wallets[i].l);bindWal()}
+  if(S.tab==='Calculator')bindCalc();
+  if(S.tab==='Overview')barChart();
+  if(S.tab==='Trading accounts'){barChart();loadHl()}
+  if($('#csv'))$('#csv').textContent=S.csv;
+}
+const srcTxt=()=>DEMO.live?'Live from Hyperliquid':'Hyperliquid, as of '+day(DEMO.at);
+const sg=v=>(v<0?'▼ ':'▲ ')+usd(v);
+function estimate(){const s=eligible(S.wallets)/DEMO.supply,debt=CONFIG.carryLosses?debtOf(DEMO.pnl):0,pool=Math.max(0,DEMO.now-debt)*CONFIG.share;return{s,debt,pool,usd:pool*s,etn:pool*s/DEMO.px}}
+function yieldBlock(){const have=DEMO.weeks.length;if(have<MINWEEKS)return`<section class="sec"><h2>APR and APY</h2><p><b>Not enough history: ${have} of ${MINWEEKS} full weeks.</b></p><p class="note">Yields appear after ${MINWEEKS} full weeks, because a yearly figure from one or two weeks means nothing. They describe past weeks only and are not a forecast.</p></section>`;
+  const opts=[4,8,12].filter(n=>n<=have),n=opts.includes(S.n)?S.n:opts[0],y=yieldOf(DEMO.pools,DEMO.px,DEMO.supply,n);return`<section class="sec"><header><h2>APR and APY</h2><div class="seg" role="group" aria-label="Period">${opts.map(k=>`<button data-n="${k}" aria-pressed="${k===n}">${k} weeks</button>`).join('')}</div></header>${sumDl([['APR, last '+n+' weeks',p2(y.apr)],['APY if every payout were kept',p2(y.apy)]])}<p class="note">Weeks without a payout are included. Changes in the ETN price are not. Not a forecast.</p></section>`}
+function vOver(){
+  const t=total(S.wallets),e=eligible(S.wallets),q=estimate();
+  return`<dl class="pos"><div><dt>${T} across your wallets, sample</dt><dd>${fmt(t,0)} ${T}<small>${usd(t*DEMO.px)} at a sample price of ${usd(DEMO.px,2)}</small></dd></div><div><dt>Counted for the next payout</dt><dd>${fmt(e,0)} ${T}<small>${p2(q.s)} of a sample supply of ${fmt(DEMO.supply,0)}</small></dd></div><div><dt>If the week ended now</dt><dd>${fmt(q.etn,2)} ${T}<small>about ${usd(q.usd)}${q.pool?'':', because the week is not in profit'}</small></dd></div><div><dt>Account value</dt><dd>${usd(DEMO.equity)}<small>${srcTxt()}</small></dd></div></dl>
+  <section class="sec"><h2>Result since opening: ${sg(DEMO.total)}</h2><div class="chart" id="bars"></div></section>
+  <section class="sec"><h2>This week</h2>${sumDl([['Algorithm result so far',sg(DEMO.now)],['Earlier loss to recover first',usd(q.debt)],[`Share for holders, ${CONFIG.share*100}%`,usd(q.pool)],['Week ends',day(DEMO.ends)+', 24:00 UTC'],['Source',srcTxt()]])}<div class="row"><button class="btn r" data-tab="Wallets">Add a wallet</button><button class="btn o" data-tab="Payouts">See weekly results</button></div></section>${yieldBlock()}`;
+}
+function vWal(){
+  return`<section class="sec"><h2>Wallets</h2><p>Paste a public address. No connection, signature or seed phrase is needed, and we can never move your tokens.</p><form id="wf" class="order"><div class="f"><label for="w-a">Wallet address</label><input id="w-a" autocomplete="off" spellcheck="false" placeholder="0x…" required></div><div class="f"><label for="w-l">Name, optional</label><input id="w-l" maxlength="40"></div><div class="row"><button class="btn r">Add wallet</button></div><p class="status" id="w-s" role="status">${S.msg}</p></form></section>
+  <section class="sec"><h2>${fmt(total(S.wallets),2)} ${T} in total</h2><div class="scroll"><table><thead><tr><th>Wallet</th><th>Address</th><th class="ar">${T}</th><th class="ar">Counted</th><th>Status</th><th></th></tr></thead><tbody>${S.wallets.map((w,i)=>`<tr><td data-wl></td><td>${shortA(w.a)}</td><td class="ar">${w.ok?fmt(w.bal,2):'Not loaded'}</td><td class="ar">${w.ok&&w.min!=null?fmt(w.min,2):'Pending'}</td><td>${!w.ok?'<span class="pill">Waiting for data</span>':w.min==null?'<span class="pill half">History needed</span>':w.min>=w.bal?'<span class="pill done">Eligible</span>':'<span class="pill half">Under 7 days</span>'}</td><td class="ar"><button class="btn s o" data-rm="${i}" aria-label="Remove wallet ${i+1}">Remove</button></td></tr>`).join('')}</tbody></table></div><p class="note">“Counted” is the lowest balance in the ${CONFIG.holdDays} days before a snapshot. Tokens you sell stop counting at once. Tokens you buy start counting after ${CONFIG.holdDays} days. Adding an address here does not change who receives payouts: they go to the address that holds the tokens.</p></section>`;
+}
+function bindWal(){$('#wf').onsubmit=async e=>{e.preventDefault();const a=$('#w-a').value.trim(),l=$('#w-l').value.trim()||'Wallet',s=$('#w-s');
+  if(!isAddr(a)){s.textContent='Enter 0x followed by 40 characters, 0 to 9 and a to f.';return}
+  if(S.wallets.some(w=>w.a.toLowerCase()===a.toLowerCase())){s.textContent='This address is already on your list.';return}
+  const w={a,l,bal:0,min:null,ok:0};S.wallets.push(w);S.msg='Wallet added. Its balance will load when the ETN contract is connected.';
+  if(CONFIG.etn.contract&&CONFIG.etn.rpc){try{w.bal=await etnBalance(a);w.ok=1;S.msg='Wallet added and balance loaded.'}catch(_){S.msg='Wallet added, but the network did not return a balance. Try again later.'}}
+  drawPortal();S.msg=''}}
+const vPay=()=>{const r=DEMO.weeks.slice().reverse();return`<section class="sec"><header><h2>Weekly results</h2><button class="btn s" data-csv>Copy as CSV</button></header><p>What the rule would have paid on the test account. Nothing was actually paid. Losses are recovered first, then ${CONFIG.share*100}% of the profit that remains goes to holders.</p>${tbl(['Week to','Algorithm result','Holder pool','Your share','In '+T],r.map(w=>[day(w.d),sg(w.pnl),usd(w.pool),usd(w.usd),fmt(w.etn,2)]).concat(r.length?[]:[['No full week yet','','','','']]))}<p class="note">The first week starts when the account was opened, not on a Monday. Weekly figures use the readings Hyperliquid publishes closest to the week end, so they are approximate.</p>${S.csv?'<pre id="csv" tabindex="0"></pre>':''}</section>`};
+function vTrade(){return`<section class="sec"><h2>Trading accounts</h2><p>A test account. It is not part of the programme. <a href="#transparency">See Transparency</a>.</p>${sumDl([['Account','<span id="hl-a"></span>'],['Account value',usd(DEMO.equity)],['Result since opening',sg(DEMO.total)],['Largest fall from a peak',usd(drawdown(DEMO.hist))],['Volume traded',usd(DEMO.vlm,0)],['Full weeks of history',DEMO.weeks.length],['Source',srcTxt()]])}</section><section class="sec"><h2>Cumulative result</h2><div class="chart" id="bars"></div></section>`}
+function barChart(){const el=$('#bars');if(!el)return;const d=DEMO.hist,W=Math.max(320,el.clientWidth),H=W<560?240:300,L=8,R=70,tp=14,B=34,ps=d.map(x=>x[2]).concat(0),hi0=Math.max(...ps),lo0=Math.min(...ps),pad=(hi0-lo0||1)*.08,hi=hi0+pad,lo=lo0-pad,t0=d[0][0],t1=d[d.length-1][0],x=t=>L+(t-t0)/(t1-t0||1)*(W-L-R),y=v=>tp+(hi-v)/(hi-lo)*(H-tp-B);
+  const raw=(hi-lo)/4,mag=10**Math.floor(Math.log10(raw)),st=[1,2,5,10].map(k=>k*mag).find(k=>k>=raw),tk=[];for(let v=Math.ceil(lo/st)*st;v<=hi;v+=st)tk.push(Math.abs(v)<1e-9?0:v);const e=d[d.length-1];
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Cumulative result of the test account">${tk.map(v=>`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="${v===0?'#0b0505':'#dacfcf'}"/><text x="${W-R+8}" y="${y(v)+5}" font-size="14" fill="#6a5c5c">${usd(v,0)}</text>`).join('')}${[0,.5].map(f=>`<text x="${x(t0+(t1-t0)*f)}" y="${H-8}" font-size="14" fill="#6a5c5c">${day(new Date(t0+(t1-t0)*f).toISOString().slice(0,10)).slice(0,-5)}</text>`).join('')}<path d="${d.map((p,i)=>(i?'L':'M')+x(p[0]).toFixed(1)+' '+y(p[2]).toFixed(1)).join('')}" fill="none" stroke="#0b0505" stroke-width="2" stroke-linejoin="round"/><circle cx="${x(e[0])}" cy="${y(e[2])}" r="6" fill="#ff0000" stroke="#f4f0f0" stroke-width="2"/><line class="ch" y1="${tp}" y2="${H-B}" stroke="#0b0505" visibility="hidden"/></svg><div class="tip" hidden></div>`;
+  const sv=$('svg',el),ch=$('.ch',el),tip=$('.tip',el);sv.onpointermove=ev=>{const b=sv.getBoundingClientRect(),t=t0+((ev.clientX-b.left)/b.width*W-L)/(W-L-R)*(t1-t0),p=d.reduce((a,q)=>Math.abs(q[0]-t)<Math.abs(a[0]-t)?q:a),X=x(p[0]);ch.setAttribute('x1',X);ch.setAttribute('x2',X);ch.setAttribute('visibility','visible');tip.hidden=false;tip.textContent=new Date(p[0]).toISOString().slice(0,16).replace('T',' ')+' UTC, '+sg(p[2]);const px=X/W*b.width;tip.style.left=(px>b.width/2?px-tip.offsetWidth-12:px+12)+'px'};sv.onpointerleave=()=>{tip.hidden=true;ch.setAttribute('visibility','hidden')};
+}
+function loadHl(){const l=document.createElement('a');l.href=TEST.track;l.textContent=TEST.label+', '+shortA(TEST.address);$('#hl-a').append(l)}
+const vCalc=()=>`<section class="sec"><h2>Calculator</h2><p>Try any result, including a losing week. Nothing here is a forecast.</p><form class="order" id="cf"><div class="g2"><div class="f"><label for="q-e">Your ${T}</label><input id="q-e" type="number" min="0" step="any" value="${Math.round(eligible(S.wallets))}"></div><div class="f"><label for="q-p">${T} price, USD</label><input id="q-p" type="number" min="0.0001" step="any" value="${DEMO.px}"></div><div class="f"><label for="q-r">Algorithm result for the week, USD</label><input id="q-r" type="number" step="any" value="50"></div><div class="f"><label for="q-d">Earlier loss to recover, USD</label><input id="q-d" type="number" min="0" step="any" value="${debtOf(DEMO.pnl).toFixed(2)}"></div><div class="f"><label for="q-s">Eligible supply</label><input id="q-s" type="number" min="1" step="any" value="${DEMO.supply}"></div></div><div id="q-o"></div></form></section>`;
+function bindCalc(){const go=()=>{const[e,p,r,s,d]=['e','p','r','s','d'].map(k=>+$('#q-'+k).value);if(!(e>=0&&p>0&&s>0&&e<=s&&d>=0&&Number.isFinite(r))){$('#q-o').innerHTML='<p class="status">Check the values: price and supply must be above zero, and your balance cannot exceed the supply.</p>';return}
+  const pool=Math.max(0,r-d)*CONFIG.share,y=pool/(p*s);$('#q-o').innerHTML=sumDl([['Holder pool',usd(pool)],['Your share',p2(e/s)],['Your payout',fmt(pool*e/s/p,2)+' '+T],['Value',usd(pool*e/s)],['APR if every week were the same',p2(y*52)],['APY if every payout were kept',p2((1+y)**52-1)],['If the '+T+' price fell 20%, your balance would lose',usd(e*p*.2)]])};
+  $('#cf').oninput=go;$('#cf').onsubmit=e=>e.preventDefault();go()}
+const vDocs=()=>`<section class="sec"><h2>Documents</h2><p>Files will be added here by Eitny.</p><div class="list">${Object.keys(S.docs).map(k=>tog('doc',k,S.docs[k],k,S.docs[k]?'Marked as read':'Not read yet')).join('')}</div></section>`;
+const vAcc=()=>`<section class="sec"><h2>Account</h2>${tbl(['Step','Status'],[['Application','<span class="pill done">Received</span>'],['Review by Eitny','<span class="pill done">Approved</span>'],['Account issued','<span class="pill done">Active</span>'],['Wallets added',S.wallets.length+' on your list']])}<p class="note">The account is for viewing only. It holds no money and no tokens. Eitny will never ask for a seed phrase or private key.</p></section>`;
+const vAlerts=()=>`<section class="sec"><h2>Notifications</h2><div class="list">${[['paid','Weekly payouts','When ETN has been sent to your wallets'],['loss','Losing weeks','When a week ends without a payout'],['moved','Balance changes','When tokens leave or enter a wallet on your list'],['docs','Document changes','When terms or risks are updated']].map(a=>tog('alert',a[0],S.alerts[a[0]],a[1],a[2])).join('')}</div></section>`;
+$('[data-view=portal]').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.tab){S.tab=d.tab;S.msg='';drawPortal()}
+  else if(d.n){S.n=+d.n;drawPortal()}
+  else if(d.rm){S.wallets.splice(+d.rm,1);drawPortal()}
+  else if(b.classList.contains('tog')){if(d.doc)S.docs[d.doc]=!S.docs[d.doc];else S.alerts[d.alert]=!S.alerts[d.alert];drawPortal();$$('.tog').find(x=>x.dataset.doc===d.doc&&x.dataset.alert===d.alert)?.focus()}
+  else if('csv'in d){S.csv='week_to,result_usd,pool_usd,price_usd,your_etn,value_usd\n'+DEMO.weeks.map(w=>[w.d,w.pnl,w.pool.toFixed(2),w.px,w.etn.toFixed(6),w.usd.toFixed(2)].join(',')).join('\n');drawPortal();try{navigator.clipboard.writeText(S.csv).catch(()=>{})}catch(_){}}
+});
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(location.hash==='#portal'&&$('#bars'))barChart()},150)});
+
+/* ---------- Transparency page ---------- */
+function audit(rows){let debt=0;return rows.map(r=>{const base=r.result-(CONFIG.carryLosses?debt:0),due=Math.max(0,base)*CONFIG.share;debt=Math.max(0,-base);return{...r,due,debt,ok:Math.abs(due-r.pool)<=.01}})}
+function drawTr(){
+  const row=a=>[a.label||'Account',a.note||'',shortA(a.address),'https://app.hyperliquid.xyz/explorer/address/'+a.address];
+  fillList($('#tr-a'),CONFIG.hl.accounts.filter(a=>isAddr(a.address)).map(row),['No accounts published yet','Addresses will appear here before the first trading week that counts.','','']);
+  fillList($('#tr-w'),CONFIG.tokenWallets.filter(a=>isAddr(a.address)).map(a=>[a.label||'Wallet',a.note||'',shortA(a.address),'']),['No wallets published yet','Treasury, team, liquidity, buyback and payout wallets will be listed here.','','']);
+  const box=$('#tr-r'),R=audit(CONFIG.reports).reverse();if(!R.length){box.innerHTML='<p class="note">No reports yet. The first one will follow the first full week.</p>';return}
+  box.innerHTML=tbl(['Week to','Result','Deposits less withdrawals','Loss carried','Due to holders','Reported','Check','Proof'],R.map(r=>[day(r.week),sgn(r.result),sgn(r.flows||0),usd(r.debt,0),usd(r.due),usd(r.pool),`<span class="pill ${r.ok?'done':'half'}">${r.ok?'Matches':'Does not match'}</span>`,'<span data-pf></span>']));
+  $$('[data-pf]',box).forEach((e,i)=>[['buyback','Buyback'],['payout','Payout'],['snapshot','Snapshot']].forEach(([k,t])=>{if(/^https:\/\//.test(R[i][k]||'')){const a=document.createElement('a');a.href=R[i][k];a.textContent=t;a.style.marginLeft='10px';e.append(a)}}));
+}
+drawTr();
+function drawTests(live={}){
+  $('#tr-t').innerHTML=tbl(['Account','Opened','Result since opening','Account value','Volume traded','Data'],CONFIG.hl.tests.map((t,i)=>{const s=live[i]||t.snap;return['<span data-tn></span>',day(s.since),(s.pnl<0?'▼ ':'▲ ')+usd(s.pnl),usd(s.value),usd(s.vlm,0),live[i]?'Live':'As of '+day(s.at)]}))+'<p class="note">Result includes open positions, fees and funding as Hyperliquid reports them. A few days of test trading say nothing about future results. Proof of ownership by signed message: not published yet.</p>';
+  $$('[data-tn]').forEach((e,i)=>{const t=CONFIG.hl.tests[i],a=document.createElement('a');a.href=t.track;a.textContent=t.label+', '+shortA(t.address);e.append(a)});
+}
+async function loadTests(){const live={};await Promise.all(CONFIG.hl.tests.map(async(t,i)=>{try{const s=await hlStats(t.address);live[i]={...s,since:s.since.toISOString().slice(0,10)}}catch(_){}}));drawTests(live)}
+drawTests();
+
+/* ---------- Application and log-in ---------- */
+function authTab(apply){$('#aform').hidden=!apply;$('#lform').hidden=apply;$('#au-a').setAttribute('aria-pressed',apply);$('#au-l').setAttribute('aria-pressed',!apply)}
+$('#au-a').onclick=()=>authTab(true);$('#au-l').onclick=()=>authTab(false);
+$('#aform').onsubmit=e=>{e.preventDefault();const bad=$('#f-w').value.split(/[\s,;]+/).filter(Boolean).find(a=>!isAddr(a)),s=$('#f-st');
+  s.textContent=bad?`This does not look like a wallet address: ${bad.slice(0,50)}`:'The form is complete. Nothing was sent, because this preview has no server yet.'};
+route();
+document.fonts?.ready.then(()=>{if(cv.offsetParent)startHero()});
+</script>

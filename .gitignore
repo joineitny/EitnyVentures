@@ -1,0 +1,7 @@
+.env
+.env.*
+.wrangler/
+node_modules/
+.claude/settings.local.json
+Thumbs.db
+.DS_Store
