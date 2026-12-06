@@ -1,4 +1,5 @@
-import { json, fail, readJson, requireUser, hashPassword, tempPassword } from '../../_lib/util.js';
+import { json, fail, readJson, requireUser } from '../../_lib/util.js';
+import { sendMail, issueLink, resetText } from '../../_lib/mail.js';
 
 // GET /api/admin/users — accounts, without password hashes.
 export async function onRequestGet(context) {
@@ -11,21 +12,26 @@ export async function onRequestGet(context) {
 }
 
 // POST /api/admin/users {id, action: 'reset' | 'disable' | 'enable'}
-// reset: new temporary password, returned once; the user must change it at the next log-in.
-// All three end the user's open sessions except 'enable'. An admin cannot disable or reset themselves here.
+// reset: emails a one-time link (1 hour) to choose a new password and ends open sessions.
+//        If the email cannot be sent, the link is returned instead.
+// disable: blocks log-in and ends open sessions. An admin cannot reset or disable themselves here.
 export async function onRequestPost(context) {
   const admin = await requireUser(context, { admin: true });
-  const db = context.env.DB, b = await readJson(context.request), id = Number(b.id);
+  const { env, request } = context, db = env.DB, b = await readJson(request), id = Number(b.id);
   const u = Number.isInteger(id) ? await db.prepare('SELECT id, email FROM users WHERE id = ?').bind(id).first() : null;
   if (!u) return fail(404, 'User not found.');
   if (u.id === admin.id) return fail(400, 'Change your own password in the Account tab.');
   const end = db.prepare('DELETE FROM sessions WHERE user_id = ?').bind(id);
   if (b.action === 'reset') {
-    const temp = tempPassword();
-    await db.batch([db.prepare('UPDATE users SET pw = ?, must_change = 1 WHERE id = ?').bind(await hashPassword(temp), id), end]);
-    return json({ ok: true, email: u.email, tempPassword: temp });
+    await end.run();
+    const link = await issueLink(db, env, request, id, 'reset');
+    const sent = await sendMail(env, { to: u.email, subject: 'Set a new password', text: resetText(link) });
+    return json(sent.ok ? { ok: true, email: u.email, emailed: true } : { ok: true, email: u.email, emailed: false, link });
   }
-  if (b.action === 'disable') { await db.batch([db.prepare('UPDATE users SET disabled = 1 WHERE id = ?').bind(id), end]); return json({ ok: true }); }
+  if (b.action === 'disable') {
+    await db.batch([db.prepare('UPDATE users SET disabled = 1 WHERE id = ?').bind(id), end, db.prepare('DELETE FROM tokens WHERE user_id = ?').bind(id)]);
+    return json({ ok: true });
+  }
   if (b.action === 'enable') { await db.prepare('UPDATE users SET disabled = 0 WHERE id = ?').bind(id).run(); return json({ ok: true }); }
   return fail(400, 'Choose reset, disable or enable.');
 }
