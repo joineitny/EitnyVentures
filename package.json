@@ -1,0 +1,8 @@
+{
+  "name": "eitny-ventures",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/api.test.js"
+  }
+}

@@ -1,73 +1,64 @@
 # Eitny Ventures
 
-Website prototype and investor panel preview. Static HTML, no server yet.
+Website, investor panel and admin area. Static site in `dist/`, API in `functions/` (Cloudflare Pages Functions), data in Cloudflare D1.
 
 ## Files
 
-- `eitny-ventures.html` — the source. Edit this file.
-- `build.ps1` — builds `dist/` from the source. Run it after every edit.
-- `build.py` — the same build for macOS and Linux. Both give the same `dist/`.
+- `eitny-ventures.html` — the site source. Edit this file, then build.
+- `build.ps1` / `build.py` — build `dist/` from the source (Windows / macOS and Linux). Same output.
 - `snapshot.py` — saves the latest Hyperliquid readings of the main account into the source.
-- `dist/` — what the host serves: `index.html`, the logo, `robots.txt` and `_headers`.
-- `eitny-mark.svg` — the logo.
+- `dist/` — what Cloudflare serves: `index.html`, the logo, `robots.txt` and `_headers`.
+- `functions/api/` — the API. `functions/_lib/util.js` holds shared code (passwords, sessions, rate limits).
+- `migrations/0001_init.sql` — database tables.
+- `wrangler.toml` — Cloudflare settings: build output folder and the D1 binding.
+- `tests/api.test.js` — API tests on a local SQLite database: `node tests/api.test.js` (Node 22.5+).
+- `tests/dev-server.js` — local preview of site and API: `node tests/dev-server.js`, then http://localhost:8788.
 
 ## Build
-
-Windows:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 ```
 
-macOS and Linux:
-
 ```sh
 python3 build.py
 ```
 
-## Cloudflare Pages
+Commit `dist/` together with the source: Cloudflare serves `dist/` as it is and runs no build.
 
-Live preview: https://eitnyventures.pages.dev (project `eitnyventures`, direct upload).
-To update it, run the build, then upload the contents of `dist` as a new deployment in the project.
+## Cloudflare
 
-If the project is later connected to this repository instead:
+- Pages project `eitnyventures`, connected to this repository. Every commit to `main` deploys.
+- Build command: none. Output directory: `dist` (set in `wrangler.toml`).
+- D1 database `eitny`, bound as `DB` in `wrangler.toml`.
+- Secret `SETUP_TOKEN` (Pages project → Settings → Variables and Secrets), 24+ random characters.
+  It opens `/#admin-setup` to create the first administrator. Remove it after that.
 
-- Framework preset: None
-- Build command: leave empty
-- Build output directory: `dist`
+## Accounts
 
-The preview is excluded from search engines (`noindex` and `robots.txt`). Remove both at launch.
+1. A visitor sends an application (`/#login`, Apply). It is stored in D1.
+2. An administrator opens `/#admin`, reviews it and presses Approve. The page shows a temporary password once.
+3. The administrator sends that password to the person from hello@eitnyventures.com.
+4. At the first log-in the person must choose their own password. They can change it later under Account.
+
+Security: passwords hashed with PBKDF2-SHA256 (100,000 iterations), sessions in an HttpOnly, Secure, SameSite=Strict
+cookie with only a hash stored, 5 failed log-ins lock an email for 15 minutes, forms rate-limited per connection,
+requests that change data must come from the site itself.
+
+Not yet: email sending (invitations, password reset, alerts about new applications). Planned with Cloudflare Email Sending.
 
 ## Content settings
 
-Everything the site shows as fact lives in the `CONFIG` block at the top of the script in `eitny-ventures.html`:
-headline figures, licences, legal details, accounts, token wallets, weekly reports, portfolio, jobs, events and contacts.
-Fill these only with information you can back with a source.
+Everything the site shows as fact lives in the `CONFIG` block at the top of the script in `eitny-ventures.html`.
+Fill it only with information you can back with a source.
 
 ## Trading account in the panel
 
-The investor panel reads the first account in `CONFIG.hl.accounts`: the main account,
-`0xecb63caa47c7c4e77f60f1ce858cf28dc2b82b00`. Its address is listed on the Transparency page.
-While that list is empty, the panel falls back to the first test account in `CONFIG.hl.tests`.
-
-- The page reads the account live from Hyperliquid's public API. No key is used.
-- Hyperliquid keeps detailed readings for about a month. Its older ones are up to two weeks apart.
-  So the panel lists week-by-week results only for weeks with detailed readings. The chart and the
-  result since opening cover the whole history.
-- `snap` in the account entry is a saved copy of the readings. The page shows it until live data loads,
-  and keeps its detailed readings after Hyperliquid has thinned them. To let the weekly table grow
-  beyond a month, refresh it at least once a month, then build:
-
-```sh
-python3 snapshot.py
-python3 build.py
-```
-
-- `CONFIG.sample` holds the sample ETN supply and price. They are sized so that supply × price is close
-  to the value of the main account. Replace them when the token terms are decided.
+The investor panel reads the first account in `CONFIG.hl.accounts`. While that list is empty, it falls back to the
+first test account in `CONFIG.hl.tests`. Data comes live from Hyperliquid's public API; `snap` is a saved copy,
+refreshed with `python3 snapshot.py`.
 
 ## Status
 
 - The ETN token has not been created. All ETN balances, supply and price in the panel are sample values.
-- Trading results in the panel come from the main Hyperliquid account. The test account stays on the Transparency page.
-- Forms do not send anything yet.
+- The preview is excluded from search engines (`noindex` and `robots.txt`). Remove both at launch.
