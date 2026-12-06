@@ -1,0 +1,12 @@
+# The mail Worker. Deployed separately from the website (Workers & Pages → eitny-mailer).
+name = "eitny-mailer"
+main = "src/index.js"
+compatibility_date = "2025-09-01"
+
+# No public address: only the website reaches it, through a service binding.
+workers_dev = false
+preview_urls = false
+
+[[send_email]]
+name = "EMAIL"
+allowed_sender_addresses = ["no-reply@eitnyventures.com"]
