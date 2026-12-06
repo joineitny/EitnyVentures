@@ -8,3 +8,11 @@ compatibility_date = "2025-09-01"
 binding = "DB"
 database_name = "eitny-accounts"
 database_id = "2ef7ed0f-14fb-47b2-b93a-926cd44e0135"
+
+# Email goes through the eitny-mailer Worker (folder mailer/), which holds the send_email binding.
+[[services]]
+binding = "MAILER"
+service = "eitny-mailer"
+
+[vars]
+ADMIN_EMAIL = "hello@eitnyventures.com"

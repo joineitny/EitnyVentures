@@ -469,6 +469,10 @@ footer .wrap{display:grid;gap:48px;padding-block:72px 40px}
   <p class="status" id="adm-st" role="status"></p>
   <div class="scroll" id="adm-list"></div>
 </div></div></section>
+<section data-view="set-password" hidden><div class="paper band"><div class="wrap two">
+  <div class="stack"><h1>Choose your password</h1><p>At least 12 characters. A phrase of several words is easy to remember and hard to guess.</p></div>
+  <form class="tool" id="spform"><input type="email" autocomplete="username" id="sp-user" hidden><div class="f"><label for="sp-pw">New password</label><input id="sp-pw" type="password" autocomplete="new-password" minlength="12" maxlength="128" required></div><div class="f"><label for="sp-pw2">Repeat password</label><input id="sp-pw2" type="password" autocomplete="new-password" required></div><div class="row"><button class="btn r">Save and log in</button></div><p class="status" id="sp-st" role="status"></p></form>
+</div></div></section>
 <section data-view="admin-setup" hidden><div class="paper band"><div class="wrap two">
   <div class="stack"><h1>First administrator</h1><p>Works once, while no administrator exists, and only with the setup token you saved as the SETUP_TOKEN secret in Cloudflare.</p></div>
   <form class="tool" id="sform"><div class="f"><label for="s-tok">Setup token</label><input id="s-tok" type="password" autocomplete="off" required></div><div class="f"><label for="s-name">Name</label><input id="s-name" autocomplete="name"></div><div class="f"><label for="s-mail">Email</label><input id="s-mail" type="email" autocomplete="username" required></div><div class="f"><label for="s-pw">Password, 12 characters or more</label><input id="s-pw" type="password" autocomplete="new-password" minlength="12" maxlength="128" required></div><div class="f"><label for="s-pw2">Repeat password</label><input id="s-pw2" type="password" autocomplete="new-password" required></div><div class="row"><button class="btn r">Create administrator</button></div><p class="status" id="s-st" role="status"></p></form>
@@ -487,7 +491,8 @@ footer .wrap{display:grid;gap:48px;padding-block:72px 40px}
   <div class="f"><label for="f-w">Wallet addresses you plan to use for ETN, optional</label><textarea id="f-w" rows="2" spellcheck="false" placeholder="One per line, 0x…"></textarea></div><div class="f"><label for="f-ms">Message, optional</label><textarea id="f-ms" rows="2"></textarea></div>
   <label class="chk" for="f-c1"><input type="checkbox" id="f-c1" required>I am applying for myself or for a company I may represent, and the details are correct.</label><label class="chk" for="f-c2"><input type="checkbox" id="f-c2" required>I understand that I can lose money and that payouts are not guaranteed.</label><label class="chk" for="f-c3"><input type="checkbox" id="f-c3" required>I have read the Privacy Policy and the Terms of Service.</label>
   <div class="row"><button class="btn r">Send application</button></div><p class="status" id="f-st" role="status"></p></form>
-  <form id="lform" class="auth" hidden><h2>Log in</h2><p>For approved accounts. The first time, use the temporary password Eitny sent you. You will be asked to choose your own.</p><div class="f"><label for="l-mail">Email</label><input id="l-mail" type="email" autocomplete="username" required></div><div class="f"><label for="l-pw">Password</label><input id="l-pw" type="password" autocomplete="current-password" required maxlength="128"></div><div class="row"><button class="btn">Log in</button></div><p class="status" id="l-st" role="status"></p><p class="note">Forgot your password? Write to hello@eitnyventures.com from the email on your account.</p></form>
+  <form id="lform" class="auth" hidden><h2>Log in</h2><p>For approved accounts. Use the password you chose from the invitation email.</p><div class="f"><label for="l-mail">Email</label><input id="l-mail" type="email" autocomplete="username" required></div><div class="f"><label for="l-pw">Password</label><input id="l-pw" type="password" autocomplete="current-password" required maxlength="128"></div><div class="row"><button class="btn">Log in</button></div><p class="status" id="l-st" role="status"></p><p class="note"><a href="#login" id="to-forgot">Forgot your password?</a></p></form>
+  <form id="fform" class="auth" hidden><h2>Reset your password</h2><p>Enter the email of your account. If it exists, we send a link to choose a new password. The link works for one hour.</p><div class="f"><label for="fg-mail">Email</label><input id="fg-mail" type="email" autocomplete="username" required></div><div class="row"><button class="btn">Send link</button><button class="btn o" type="button" id="fg-back">Back to log-in</button></div><p class="status" id="fg-st" role="status"></p></form>
   <p class="note">Accounts are issued by Eitny after an application is approved.</p></div></div></section>
 </main>
 
@@ -630,7 +635,7 @@ function route(){
   $$('#nav .grp').forEach(g=>g.firstElementChild.classList.toggle('in',!!$('[aria-current]',g)));
   if($('#nav').contains(document.activeElement))document.activeElement.blur();
   $('#nav').classList.remove('open'); $('#menu').setAttribute('aria-expanded','false');
-  scrollTo(0,0); if(p)gatePortal(); if(h==='admin')gateAdmin(); if(h==='transparency')loadTests(); if(h==='home')startHero();
+  scrollTo(0,0); if(p)gatePortal(); if(h==='admin')gateAdmin(); if(h==='set-password')gateSetPassword(); if(h==='transparency')loadTests(); if(h==='home')startHero();
 }
 addEventListener('hashchange',route);
 $('#menu').onclick=()=>{const o=$('#nav').classList.toggle('open');$('#menu').setAttribute('aria-expanded',o)};
@@ -952,6 +957,7 @@ async function api(path,body){
     const data=await res.json().catch(()=>({}));return{ok:res.ok,status:res.status,data,error:data.error||'Something went wrong. Please try again.'}}
   catch(_){return{ok:false,status:0,data:{},error:'Could not reach the server. Check your connection and try again.'}}
 }
+addEventListener('hashchange',()=>{if(location.hash!=='#set-password'&&location.search)history.replaceState(null,'',location.pathname+location.hash)});
 function headerAuth(u){const a=$('#hdr-auth');a.textContent=u?(u.role==='admin'?'Admin':'Account'):'Log-In';a.href=u?(u.role==='admin'?'#admin':'#portal'):'#login'}
 function toLogin(msg){headerAuth(null);location.hash='login';authTab(false);$('#l-st').textContent=msg}
 async function gatePortal(){
@@ -983,10 +989,11 @@ function cellsTable(head,rows){
 }
 function admBtn(label,fn,cls='btn s o'){const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=label;b.onclick=fn;return b}
 function admActions(...b){const d=document.createElement('div');d.className='row';d.append(...b);return d}
-function showTemp(email,pw){const o=$('#adm-out');o.hidden=false;o.replaceChildren();
-  const p=document.createElement('p');p.textContent=`Temporary password for ${email}. It is shown only now. Send it to the person from hello@eitnyventures.com. They must replace it at the first log-in.`;
-  const c=document.createElement('code');c.textContent=pw;
-  o.append(p,c,admActions(admBtn('Copy',async()=>{try{await navigator.clipboard.writeText(pw);$('#adm-st').textContent='Copied.'}catch(_){getSelection().selectAllChildren(c)}},'btn s r'),admBtn('Hide',()=>{o.hidden=true;o.replaceChildren()},'btn s o')))}
+function showResult(d,what){const o=$('#adm-out');o.hidden=false;o.replaceChildren();const p=document.createElement('p');
+  if(d.emailed){p.textContent=`${what} sent to ${d.email}.`;o.append(p,admActions(admBtn('Hide',()=>{o.hidden=true;o.replaceChildren()},'btn s o')));return}
+  p.textContent=`The email to ${d.email} could not be sent. Send this one-time link yourself from hello@eitnyventures.com. It is shown only now.`;
+  const c=document.createElement('code');c.textContent=d.link;
+  o.append(p,c,admActions(admBtn('Copy link',async()=>{try{await navigator.clipboard.writeText(d.link);$('#adm-st').textContent='Copied.'}catch(_){getSelection().selectAllChildren(c)}},'btn s r'),admBtn('Hide',()=>{o.hidden=true;o.replaceChildren()},'btn s o')))}
 const shortDate=s=>s?s.slice(0,16).replace('T',' '):'';
 async function admPost(path,body){const r=await api(path,body);if(!r.ok){$('#adm-st').textContent=r.error;return null}$('#adm-st').textContent='';return r.data}
 async function drawAdmin(){
@@ -995,12 +1002,12 @@ async function drawAdmin(){
   const r=await api('/api/admin/'+ADM.tab);if(!r.ok){st.textContent=r.error;list.replaceChildren();return}st.textContent='';
   if(ADM.tab==='applications')list.replaceChildren(cellsTable(['Received','Name','Email','Telegram','Country','Applying as','Interested in','Wallets','Message','Status',''],r.data.applications.map(a=>[
     shortDate(a.created_at),a.first_name+' '+a.last_name,a.email,a.telegram,a.country,a.applicant_type,a.interests,a.wallets,a.message,a.status,
-    a.status==='new'?admActions(admBtn('Approve',async()=>{const d=await admPost('/api/admin/applications',{id:a.id,action:'approve'});if(d){await drawAdmin();showTemp(d.email,d.tempPassword)}},'btn s r'),admBtn('Reject',async()=>{if(await admPost('/api/admin/applications',{id:a.id,action:'reject'}))drawAdmin()})):''])));
+    a.status==='new'?admActions(admBtn('Approve',async()=>{const d=await admPost('/api/admin/applications',{id:a.id,action:'approve'});if(d){await drawAdmin();showResult(d,'Invitation')}},'btn s r'),admBtn('Reject',async()=>{if(await admPost('/api/admin/applications',{id:a.id,action:'reject'}))drawAdmin()})):''])));
   if(ADM.tab==='messages')list.replaceChildren(cellsTable(['Received','Name','Email','Topic','Message','Status',''],r.data.messages.map(m=>[
     shortDate(m.created_at),m.name,m.email,m.topic,m.message,m.status,admBtn(m.status==='new'?'Mark done':'Reopen',async()=>{if(await admPost('/api/admin/messages',{id:m.id,status:m.status==='new'?'done':'new'}))drawAdmin()})])));
   if(ADM.tab==='users')list.replaceChildren(cellsTable(['Email','Name','Role','Status','Open sessions','Created','Password changed',''],r.data.users.map(u=>[
-    u.email,u.name,u.role,u.disabled?'Disabled':u.must_change?'Must set password':'Active',u.sessions,shortDate(u.created_at),shortDate(u.password_changed_at)||'Not yet',
-    u.email===AUTH.user?.email?'You':admActions(admBtn('New temporary password',async()=>{const d=await admPost('/api/admin/users',{id:u.id,action:'reset'});if(d){await drawAdmin();showTemp(d.email,d.tempPassword)}}),admBtn(u.disabled?'Enable':'Disable',async()=>{if(await admPost('/api/admin/users',{id:u.id,action:u.disabled?'enable':'disable'}))drawAdmin()}))])));
+    u.email,u.name,u.role,u.disabled?'Disabled':!u.password_changed_at?'Invited':'Active',u.sessions,shortDate(u.created_at),shortDate(u.password_changed_at)||'Not yet',
+    u.email===AUTH.user?.email?'You':admActions(admBtn('Send password link',async()=>{const d=await admPost('/api/admin/users',{id:u.id,action:'reset'});if(d){await drawAdmin();showResult(d,'Password link')}}),admBtn(u.disabled?'Enable':'Disable',async()=>{if(await admPost('/api/admin/users',{id:u.id,action:u.disabled?'enable':'disable'}))drawAdmin()}))])));
 }
 $$('[data-adm]').forEach(b=>b.onclick=()=>{ADM.tab=b.dataset.adm;$('#adm-out').hidden=true;drawAdmin()});
 async function gateAdmin(){
@@ -1011,6 +1018,19 @@ async function gateAdmin(){
   if(r.data.role!=='admin'){$('#adm-st').textContent='This page needs an administrator account.';$('#adm-list').replaceChildren();return}
   drawAdmin();
 }
+function showForgot(on){$('#lform').hidden=on;$('#fform').hidden=!on;$('#fg-st').textContent='';if(on)$('#fg-mail').value=$('#l-mail').value}
+$('#to-forgot').onclick=e=>{e.preventDefault();showForgot(true)};
+$('#fg-back').onclick=()=>showForgot(false);
+$('#fform').onsubmit=async e=>{e.preventDefault();const st=$('#fg-st'),btn=$('#fform button.btn');btn.disabled=true;st.textContent='Sending…';
+  const r=await api('/api/auth/forgot',{email:$('#fg-mail').value});btn.disabled=false;
+  st.textContent=r.ok?'If an account exists for this email, a link is on its way. Check your inbox and spam folder.':r.error};
+const linkToken=()=>new URLSearchParams(location.search).get('t')||'';
+function gateSetPassword(){if(!linkToken()){$('#sp-st').textContent='Open this page from the link in your email.';$('#spform button').disabled=true}}
+$('#spform').onsubmit=async e=>{e.preventDefault();const st=$('#sp-st');
+  if($('#sp-pw').value!==$('#sp-pw2').value){st.textContent='The two passwords are not the same.';return}
+  st.textContent='Saving…';const r=await api('/api/auth/set-password',{token:linkToken(),password:$('#sp-pw').value});
+  if(!r.ok){st.textContent=r.error;return}
+  $('#spform').reset();history.replaceState(null,'',location.pathname+'#portal');AUTH.user=null;route()};
 $('#sform').onsubmit=async e=>{e.preventDefault();const st=$('#s-st');
   if($('#s-pw').value!==$('#s-pw2').value){st.textContent='The two passwords are not the same.';return}
   st.textContent='Creating…';const r=await api('/api/admin/setup',{token:$('#s-tok').value,name:$('#s-name').value,email:$('#s-mail').value,password:$('#s-pw').value});

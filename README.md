@@ -36,16 +36,28 @@ Commit `dist/` together with the source: Cloudflare serves `dist/` as it is and 
 
 ## Accounts
 
-1. A visitor sends an application (`/#login`, Apply). It is stored in D1.
-2. An administrator opens `/#admin`, reviews it and presses Approve. The page shows a temporary password once.
-3. The administrator sends that password to the person from hello@eitnyventures.com.
-4. At the first log-in the person must choose their own password. They can change it later under Account.
+1. A visitor sends an application (`/#login`, Apply). It is stored in D1. The team gets an email at hello@eitnyventures.com
+   and the applicant gets a short confirmation.
+2. An administrator opens `/#admin`, reviews it and presses Approve. The person receives an invitation email with a
+   one-time link (7 days) to choose a password.
+3. Forgotten password: "Forgot your password?" on the log-in page emails a one-time link (1 hour).
+   An administrator can also send one from the Accounts tab.
+4. Contact form messages are stored and forwarded to hello@eitnyventures.com. Replying to that email answers the sender.
+
+If an email cannot be sent, the admin page shows the one-time link instead, so it can be sent by hand.
 
 Security: passwords hashed with PBKDF2-SHA256 (100,000 iterations), sessions in an HttpOnly, Secure, SameSite=Strict
-cookie with only a hash stored, 5 failed log-ins lock an email for 15 minutes, forms rate-limited per connection,
-requests that change data must come from the site itself.
+cookie with only a hash stored, one-time links stored only as hashes, 5 failed log-ins lock an email for 15 minutes,
+forms rate-limited per connection, requests that change data must come from the site itself.
 
-Not yet: email sending (invitations, password reset, alerts about new applications). Planned with Cloudflare Email Sending.
+## Email
+
+- Sent through Cloudflare Email Sending from no-reply@eitnyventures.com, with replies going to hello@eitnyventures.com.
+- Pages Functions cannot hold the email binding, so a small Worker in `mailer/` sends the mail. It has no public address;
+  the site reaches it through the `MAILER` service binding in `wrangler.toml`.
+- Worker `eitny-mailer` in Cloudflare is connected to this repository with root directory `mailer`, so commits redeploy it.
+- `ADMIN_EMAIL` in `wrangler.toml` sets where notifications go.
+- Delivery and bounces: Cloudflare → Email Service → Email Sending → eitnyventures.com → Activity log.
 
 ## Content settings
 
