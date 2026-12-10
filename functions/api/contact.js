@@ -1,7 +1,7 @@
 import { json, fail, readJson, clean, EMAIL, now, ipOf, sha256, count, note } from '../_lib/util.js';
 import { sendMail, later, ADMIN_EMAIL, siteUrl } from '../_lib/mail.js';
 
-const TOPICS = ['OTC trading', 'Liquidity for a token', 'Node access', 'Governance and delegation', 'Ventures', 'Investing in the algo portfolio', 'Careers'];
+const TOPICS = ['OTC trading', 'Liquidity for a token', 'Node access', 'Governance and delegation', 'Ventures', 'ETN and the algo programme', 'Careers'];
 
 // POST /api/contact — stores a message and forwards it to the team. Replying to the email answers the sender.
 export async function onRequestPost(context) {
