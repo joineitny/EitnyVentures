@@ -59,6 +59,16 @@ forms rate-limited per connection, requests that change data must come from the 
 - `ADMIN_EMAIL` in `wrangler.toml` sets where notifications go.
 - Delivery and bounces: Cloudflare → Email Service → Email Sending → eitnyventures.com → Activity log.
 
+## Cookies and analytics
+
+- First visit shows a cookie banner: Accept all, Reject non-essential, or Settings by category
+  (Functionality, Performance and analytics, Marketing). "Cookie settings" in the footer reopens it.
+- The choice is stored for 12 months in the `ev_consent` cookie. The sign-in cookie is essential and always on.
+- With Functionality allowed, the log-in email is remembered for 30 days (`ev_email`).
+- Analytics and marketing tags load only after consent, from `CONFIG.analytics` in `eitny-ventures.html`:
+  `cloudflare` (Web Analytics token), `ga4` (Google Analytics ID, `G-…`), `metaPixel` (Meta Pixel ID).
+  All empty: nothing third-party is loaded. When a visitor withdraws consent, their cookies are removed and the page reloads.
+
 ## Content settings
 
 Everything the site shows as fact lives in the `CONFIG` block at the top of the script in `eitny-ventures.html`.

@@ -247,6 +247,20 @@ footer .wrap{display:grid;gap:48px;padding-block:72px 40px}
 .legaltext ul,.legaltext ol{padding-left:1.4em;display:grid;gap:8px}
 .legaltext ul{list-style:disc}.legaltext ol{list-style:decimal}
 .legaltext a{text-decoration-thickness:1px;text-underline-offset:3px}
+/* Cookie banner */
+.cookie{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--ink);color:var(--white);border-top:6px solid var(--red);
+  padding:20px max(16px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));max-height:85vh;overflow-y:auto}
+.ck-in{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:end}
+.cookie h2{font-size:22px;letter-spacing:-.01em}
+.cookie p{font-size:15px;color:var(--mute-d);max-width:72ch;margin-top:6px}
+.cookie a{color:var(--white)}
+.ck-opts{display:grid;gap:12px;margin-top:14px;max-width:72ch}
+.ck-opts .chk{color:var(--white);font-size:15px}
+.ck-opts .chk span{display:block;color:var(--mute-d);font-size:14px}
+.cookie .btn.o{color:var(--white)}
+.ck-link{appearance:none;background:none;border:0;font:inherit;font-weight:600;color:inherit;cursor:pointer;padding:0}
+.ck-link:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+@media (max-width:760px){.ck-in{grid-template-columns:minmax(0,1fr)}}
 /* Application */
 .auth{display:grid;gap:20px;width:min(100%,640px);justify-items:stretch}
 .login .auth .f{width:100%}
@@ -518,7 +532,7 @@ footer .wrap{display:grid;gap:48px;padding-block:72px 40px}
   <ul><li><a href="#otc">OTC</a></li><li><a href="#liquidity">Liquidity</a></li><li><a href="#algo">Algo trading</a></li><li><a href="#defi">DeFi</a></li><li><a href="#governance">Governance</a></li><li><a href="#who-we-serve">Who we serve</a></li><li><a href="#node">Node</a></li><li><a href="#ventures">Ventures</a></li><li><a href="#insights">Insights</a></li><li><a href="#company">Company</a></li><li><a href="#transparency">Transparency</a></li><li><a href="#api">API</a></li><li><a href="#portfolio">Portfolio</a></li><li><a href="#careers">Careers</a></li><li><a href="#events">Events</a></li><li><a href="#contact">Contact</a></li><li><a href="#login">Log-In</a></li></ul></div>
   </div></footer>
 <section class="disc" id="disclosures" aria-labelledby="disc-h"><div class="wrap">
-  <div class="legal"><nav id="social" aria-label="Social media"></nav><span>© 2026 Eitny Ventures, LLC. All rights reserved</span><nav aria-label="Legal"><a href="#privacy">Privacy Policy</a><a href="#terms">Terms of Service</a><a href="#social-media">Social Media Disclosure</a></nav></div>
+  <div class="legal"><nav id="social" aria-label="Social media"></nav><span>© 2026 Eitny Ventures, LLC. All rights reserved</span><nav aria-label="Legal"><a href="#privacy">Privacy Policy</a><a href="#terms">Terms of Service</a><a href="#social-media">Social Media Disclosure</a><button type="button" class="ck-link" id="ck-open">Cookie settings</button></nav></div>
   <div class="dcols"><div class="dhead"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><h2 id="disc-h">STRICT LEGAL DISCLAIMER AND NOTICE OF EXTREME RISK</h2></div>
   <div class="dtext">
     <p>Eitny Ventures, LLC (“EV”), Eitny Investments, LLC (“EI”), and Eitny Capital, LLC (“EC”) (collectively, “Eitny”) expressly declare that they are NOT registered as broker-dealers, investment advisers, banks, or financial institutions under the laws of any jurisdiction. The ETN Token and any other digital assets, products, or services offered or managed by Eitny are NOT registered securities, NOT shares, NOT debt instruments, and DO NOT confer any ownership, equity, voting, dividend, or redemption rights whatsoever.</p>
@@ -535,11 +549,25 @@ footer .wrap{display:grid;gap:48px;padding-block:72px 40px}
   </div></div>
 </div></section>
 
+<div class="cookie" id="cookie" role="region" aria-labelledby="ck-h" hidden><div class="ck-in">
+  <div><h2 id="ck-h">Cookies on this site</h2>
+    <p>We use one essential cookie to keep you signed in. With your permission we also use cookies to remember your choices, measure traffic and support our marketing. You can change your choice at any time under Cookie settings at the bottom of every page. Read the <a href="#privacy">Privacy Policy</a>.</p>
+    <div class="ck-opts" id="ck-opts" hidden>
+      <label class="chk" for="ck-e"><input type="checkbox" id="ck-e" checked disabled><b>Essential<span>Keeps you signed in and protects accounts. Always on.</span></b></label>
+      <label class="chk" for="ck-f"><input type="checkbox" id="ck-f"><b>Functionality<span>Remembers your choices, such as the email you log in with.</span></b></label>
+      <label class="chk" for="ck-a"><input type="checkbox" id="ck-a"><b>Performance and analytics<span>Counts visits and shows how the site is used, through third-party tools.</span></b></label>
+      <label class="chk" for="ck-m"><input type="checkbox" id="ck-m"><b>Marketing<span>Measures and tests advertising, through third-party tools.</span></b></label>
+    </div></div>
+  <div class="row"><button type="button" class="btn s o" id="ck-rej">Reject non-essential</button><button type="button" class="btn s o" id="ck-acc">Accept all</button><button type="button" class="ck-link" id="ck-set">Settings</button><button type="button" class="btn s r" id="ck-save" hidden>Save choices</button></div>
+</div></div>
 <script>
 /* ===== Replace these with your real terms before launch ===== */
 const CONFIG={
   /* Real content goes here. Each row: [title, text, label, link]. For portfolio the label is the sector. */
   portfolio:[], jobs:[], events:[],
+  /* Third-party tags. Each loads only after the visitor allows its category in the cookie banner. Leave empty to load nothing.
+     cloudflare: Web Analytics token. ga4: Google Analytics ID (G-…). metaPixel: Meta Pixel ID. */
+  analytics:{cloudflare:'',ga4:'',metaPixel:''},
   contact:{email:'hello@eitnyventures.com',address:'',social:{X:'',LinkedIn:'',Telegram:''}},
   /* Add a licence only after checking it in the regulator's public register. An entry is shown only when
      holder, regulator, type, number and an https link to the register record are all filled in.
@@ -852,7 +880,7 @@ $('#cform').onsubmit=async e=>{e.preventDefault();const st=$('#c-st'),btn=$('#cf
   btn.disabled=false;st.textContent=r.ok?'Message received. We will answer from hello@eitnyventures.com.':r.error;if(r.ok)$('#cform').reset()};
 $('#lform').onsubmit=async e=>{e.preventDefault();const st=$('#l-st'),btn=$('#lform button');btn.disabled=true;st.textContent='Checking…';
   const r=await api('/api/auth/login',{email:$('#l-mail').value,password:$('#l-pw').value});btn.disabled=false;$('#l-pw').value='';
-  if(!r.ok){st.textContent=r.error;return}st.textContent='';AUTH.user=null;location.hash='portal'};
+  if(!r.ok){st.textContent=r.error;return}st.textContent='';rememberEmail($('#l-mail').value);AUTH.user=null;location.hash='portal'};
 
 /* ---------- ETN profit share model ---------- */
 const isAddr=a=>/^0x[0-9a-fA-F]{40}$/.test(a);
@@ -1068,6 +1096,36 @@ $('#sform').onsubmit=async e=>{e.preventDefault();const st=$('#s-st');
   $('#s-tok').value='';$('#s-pw').value='';$('#s-pw2').value='';
   st.textContent=r.ok?'Administrator created. You can log in now.':r.error};
 api('/api/auth/me').then(r=>{if(r.ok){AUTH.user=AUTH.user||r.data;headerAuth(r.data)}});
+/* ---------- Cookie consent ---------- */
+const CK='ev_consent',CK_DAY=86400;
+const readCk=n=>{const m=document.cookie.match(new RegExp('(?:^|; )'+n+'=([^;]*)'));return m?decodeURIComponent(m[1]):null};
+const writeCk=(n,v,age)=>{document.cookie=`${n}=${encodeURIComponent(v)}; Path=/; Max-Age=${age}; SameSite=Lax${location.protocol==='https:'?'; Secure':''}`};
+function consent(){try{const c=JSON.parse(readCk(CK)||'null');return c&&c.v===1?c:null}catch(_){return null}}
+function rememberEmail(e){if(consent()?.f&&e)writeCk('ev_email',e,30*CK_DAY)}
+const loaded={};
+function addScript(src,attrs={}){const s=document.createElement('script');s.async=true;s.src=src;Object.entries(attrs).forEach(([k,v])=>s.setAttribute(k,v));document.head.append(s)}
+function applyConsent(c){
+  const A=CONFIG.analytics;
+  if(c.f){const e=readCk('ev_email');if(e&&!$('#l-mail').value)$('#l-mail').value=e}else writeCk('ev_email','',0);
+  if(c.a&&A.cloudflare&&!loaded.cf){loaded.cf=1;addScript('https://static.cloudflareinsights.com/beacon.min.js',{'data-cf-beacon':JSON.stringify({token:A.cloudflare})})}
+  if(c.a&&/^G-[A-Z0-9]+$/.test(A.ga4)&&!loaded.ga){loaded.ga=1;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',A.ga4,{anonymize_ip:true});addScript('https://www.googletagmanager.com/gtag/js?id='+A.ga4)}
+  if(c.m&&/^\d{6,20}$/.test(A.metaPixel)&&!loaded.fb){loaded.fb=1;const f=window.fbq=function(){f.callMethod?f.callMethod.apply(f,arguments):f.queue.push(arguments)};f.push=f;f.loaded=true;f.version='2.0';f.queue=[];if(!window._fbq)window._fbq=f;addScript('https://connect.facebook.net/en_US/fbevents.js');fbq('init',A.metaPixel);fbq('track','PageView')}
+}
+function saveConsent(f,a,m){
+  const old=consent();writeCk(CK,JSON.stringify({v:1,f:f?1:0,a:a?1:0,m:m?1:0,t:new Date().toISOString().slice(0,10)}),365*CK_DAY);
+  $('#cookie').hidden=true;
+  // Tags already running cannot be unloaded: when a category is withdrawn, remove their cookies and reload once.
+  if(old&&((old.a&&!a)||(old.m&&!m))){document.cookie.split('; ').map(x=>x.split('=')[0]).filter(n=>/^(_ga|_gid|_gcl|_fbp|_fbc)/.test(n)).forEach(n=>{writeCk(n,'',0);document.cookie=n+'=; Path=/; Max-Age=0; Domain=.'+location.hostname.replace(/^www\./,'')});location.reload();return}
+  applyConsent(consent());
+}
+function openCookies(settings){const c=consent()||{f:0,a:0,m:0};$('#ck-f').checked=!!c.f;$('#ck-a').checked=!!c.a;$('#ck-m').checked=!!c.m;$('#ck-opts').hidden=!settings;$('#ck-save').hidden=!settings;$('#ck-set').hidden=settings;$('#cookie').hidden=false}
+$('#ck-acc').onclick=()=>saveConsent(1,1,1);
+$('#ck-rej').onclick=()=>saveConsent(0,0,0);
+$('#ck-set').onclick=()=>openCookies(true);
+$('#ck-save').onclick=()=>saveConsent($('#ck-f').checked,$('#ck-a').checked,$('#ck-m').checked);
+$('#ck-open').onclick=()=>openCookies(true);
+{const c=consent();if(c)applyConsent(c);else openCookies(false)}
+
 livePrices();
 route();
 document.fonts?.ready.then(()=>{if(cv.offsetParent)startHero()});
