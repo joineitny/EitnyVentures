@@ -342,7 +342,7 @@ footer .wrap{display:grid;gap:48px;padding-block:72px 40px}
   <div class="hero red"><div class="wrap">
     <div class="stack"><h1>The other side of your trade</h1>
       <p class="lede">Eitny Ventures quotes, makes markets in and invests in digital assets. One book stands behind every price we show.</p>
-      <div class="row"><a class="btn" href="#contact">Talk to the desk</a><a class="btn o" href="#algo">Join the algo portfolio</a></div></div>
+      <div class="row"><a class="btn" href="#contact">Talk to the desk</a><a class="btn o" href="#login">Join the ETN waiting list</a></div></div>
     <canvas id="hero" role="img" aria-label="The Eitny mark cut into horizontal price levels that shift as the pointer moves"></canvas>
   </div></div>
   <div class="ink strip"><div class="wrap"><ul><li><a href="#node">Eitny Node</a></li><li><a href="#governance">DeFi governance</a></li><li><a href="#insights-depth">Depth matters more than spread</a></li></ul></div></div>
@@ -395,7 +395,7 @@ footer .wrap{display:grid;gap:48px;padding-block:72px 40px}
 </section>
 
 <section data-view="node" hidden>
-  <div class="pagehead red"><div class="wrap"><div class="stack"><h1>Node</h1><p class="lede">The desk in a window. Price, trade, settle, borrow and report from a single account.</p><div class="row"><a class="btn" href="#login">Log in</a><a class="btn o" href="#contact">Request access</a></div></div><svg class="mark" aria-hidden="true"><use href="#g-node"/></svg></div></div>
+  <div class="pagehead red"><div class="wrap"><div class="stack"><h1>Node</h1><p class="lede">The desk in a window. Price, trade, settle, borrow and report from a single account.</p><p class="note">Node is in development. The tools on this page are simulations.</p><div class="row"><a class="btn" href="#contact">Request early access</a></div></div><svg class="mark" aria-hidden="true"><use href="#g-node"/></svg></div></div>
   <div class="ink band"><div class="wrap stack" style="justify-items:stretch;gap:48px"><h2>Before, during and after the trade</h2><div class="mods"><div role="tablist" id="mod-tabs" aria-label="Node modules" aria-orientation="vertical"></div><div role="tabpanel" id="mod-panel" aria-labelledby="mod-0" tabindex="0"></div></div></div></div>
   <div class="paper band"><div class="wrap stack" style="justify-items:stretch;gap:40px"><h2>Trade it here</h2><div class="cols"><div data-rfq="node"></div><div class="sec"><h3>Blotter</h3><div class="scroll"><table id="blotter"></table></div><p class="note">Trades you make in any quote window on this site appear here. Simulated.</p></div></div></div></div>
   <div class="ink band"><div class="wrap two"><div class="stack"><h2>The same prices over the API</h2><p>Request quotes over REST or stream them over WebSocket. Draft shape shown; final reference comes with your keys.</p></div><pre><code>POST /v1/quotes
@@ -456,11 +456,11 @@ footer .wrap{display:grid;gap:48px;padding-block:72px 40px}
 
 <section data-view="company" hidden>
   <div class="pagehead red"><div class="wrap"><div class="stack"><h1>Company</h1><p class="lede">A trading firm and an investor under one roof, with a wall between them.</p></div><svg class="mark" aria-hidden="true"><use href="#mark"/></svg></div></div>
-  <div class="paper band"><div class="wrap two"><div class="stack"><h2>Who we serve</h2><a class="btn" href="#who-we-serve">See all client types</a></div><dl class="defs"><div><dt><h3>Funds and family offices</h3></dt><dd>Execution in size, hedging and exposure through options and forwards.</dd></div><div><dt><h3>Token teams</h3></dt><dd>Market making, launch planning and treasury sales that do not disturb the book.</dd></div><div><dt><h3>Exchanges and brokers</h3></dt><dd>Streaming prices and a reliable counterparty for client flow.</dd></div><div><dt><h3>Investors</h3></dt><dd>Verified access to the algorithmic portfolio through the ETN token.</dd></div></dl></div></div>
+  <div class="paper band"><div class="wrap two"><div class="stack"><h2>Who we serve</h2><a class="btn" href="#who-we-serve">See all client types</a></div><dl class="defs"><div><dt><h3>Funds and family offices</h3></dt><dd>Execution in size, hedging and exposure through options and forwards.</dd></div><div><dt><h3>Token teams</h3></dt><dd>Market making, launch planning and treasury sales that do not disturb the book.</dd></div><div><dt><h3>Exchanges and brokers</h3></dt><dd>Streaming prices and a reliable counterparty for client flow.</dd></div><div><dt><h3>Investors</h3></dt><dd>Planned: a share in weekly algo profit through the ETN token, after an application is approved.</dd></div></dl></div></div>
   <div class="ink band"><div class="wrap two"><div class="stack"><h2>How we operate</h2><a class="btn r" href="#contact">Work with us</a></div><dl class="defs"><div><dt><h3>Principal, not agent</h3></dt><dd>When you trade with us, we are your counterparty. We say so on every confirmation.</dd></div><div><dt><h3>Separate desks</h3></dt><dd>Ventures cannot see client orders. Trading cannot see confidential deal material.</dd></div><div><dt><h3>Limits first</h3></dt><dd>Each strategy has a maximum loss before it starts, and stops when it gets there.</dd></div></dl></div></div>
 </section>
 
-<section data-view="privacy" hidden><div class="paper band"><div class="wrap"><article class="prose"><h1>Privacy Policy</h1><p class="note">Draft for legal review.</p><p>When you send an application or a message, we store what you typed in a database run by Cloudflare, our hosting provider, so the Eitny team can read and answer it. For accounts we store your email, name and a one-way hash of your password, never the password itself. Signing in sets one cookie that keeps you logged in for up to seven days. It is removed when you log out.</p><p>To limit abuse we keep a one-way hash of your IP address with each attempt to sign in or send a form, for one day. Fonts are loaded from Google, which receives your IP address when it delivers them. Contact: hello@eitnyventures.com.</p><p>Before launch this page must name the company responsible for your data and list what is collected for accounts, identity checks and wallet screening, the legal basis, how long records are kept, who receives them and how to ask for access or deletion.</p></article></div></div></section>
+<section data-view="privacy" hidden><div class="paper band"><div class="wrap"><article class="prose"><h1>Privacy Policy</h1><p class="note">Draft for legal review.</p><p>When you send an application or a message, we store what you typed in a database run by Cloudflare, our hosting provider, so the Eitny team can read and answer it. For accounts we store your email, name and a one-way hash of your password, never the password itself. Signing in sets one cookie that keeps you logged in for up to seven days. It is removed when you log out.</p><p>The site sends email through Cloudflare Email Service: a confirmation when you apply, invitations, password links, and your messages forwarded to our team.</p><p>To limit abuse we keep a one-way hash of your IP address with each attempt to sign in or send a form, for one day. Fonts are loaded from Google, which receives your IP address when it delivers them. Contact: hello@eitnyventures.com.</p><p>Before launch this page must name the company responsible for your data and list what is collected for accounts, identity checks and wallet screening, the legal basis, how long records are kept, who receives them and how to ask for access or deletion.</p></article></div></div></section>
 <section data-view="terms" hidden><div class="paper band"><div class="wrap"><article class="prose"><h1>Terms of Service</h1><p class="note">Draft for legal review.</p><p>You may read this site and use its tools for your own information. The tools show simulated prices and results. No order placed here is executed and no contract is formed.</p><p>Trading, Node access and ETN token subscriptions will be governed by separate signed agreements. If one of them conflicts with this site, the agreement applies.</p><p>Before launch this page must add the contracting company, governing law, excluded countries, liability terms and a complaints contact.</p></article></div></div></section>
 <section data-view="social-media" hidden><div class="paper band"><div class="wrap"><article class="prose"><h1>Social Media Disclosure</h1><p class="note">Draft for legal review.</p><p>Posts from Eitny accounts are for information. They are not advice, an offer or a recommendation. A like, repost or follow does not mean that we endorse the author or the content.</p><p>Eitny and its staff may hold or trade the assets mentioned. Paid partnerships will be labelled in the post.</p><p>We will never ask for a seed phrase, a password or a transfer in a direct message. Treat any account not listed on this site as an impersonator.</p></article></div></div></section>
 
@@ -482,7 +482,7 @@ footer .wrap{display:grid;gap:48px;padding-block:72px 40px}
 
 <section data-view="contact" hidden><div class="red band"><div class="wrap two">
   <div class="stack"><h1>Talk to the desk</h1><p class="lede">Tell us what you want to trade, launch or build.</p><div id="c-info"></div></div>
-  <form class="tool" id="cform"><div class="hp" aria-hidden="true"><label for="c-web">Website</label><input id="c-web" tabindex="-1" autocomplete="off"></div><div class="f"><label for="c-name">Name</label><input id="c-name" autocomplete="name" required></div><div class="f"><label for="c-mail">Work email</label><input id="c-mail" type="email" autocomplete="email" required></div><div class="f"><label for="c-topic">Topic</label><select id="c-topic"><option>OTC trading</option><option>Liquidity for a token</option><option>Node access</option><option>Governance and delegation</option><option>Ventures</option><option>Investing in the algo portfolio</option><option>Careers</option></select></div><div class="f"><label for="c-msg">Message</label><textarea id="c-msg" rows="4" required></textarea></div><div class="row"><button class="btn r">Send message</button></div><p class="status" id="c-st" role="status"></p></form>
+  <form class="tool" id="cform"><div class="hp" aria-hidden="true"><label for="c-web">Website</label><input id="c-web" tabindex="-1" autocomplete="off"></div><div class="f"><label for="c-name">Name</label><input id="c-name" autocomplete="name" required></div><div class="f"><label for="c-mail">Work email</label><input id="c-mail" type="email" autocomplete="email" required></div><div class="f"><label for="c-topic">Topic</label><select id="c-topic"><option>OTC trading</option><option>Liquidity for a token</option><option>Node access</option><option>Governance and delegation</option><option>Ventures</option><option>ETN and the algo programme</option><option>Careers</option></select></div><div class="f"><label for="c-msg">Message</label><textarea id="c-msg" rows="4" required></textarea></div><div class="row"><button class="btn r">Send message</button></div><p class="status" id="c-st" role="status"></p></form>
 </div></div></section>
 
 <section data-view="login" hidden><div class="login"><div class="l"><svg class="mark" viewBox="0 0 584 584" aria-hidden="true"><use href="#mark"/></svg></div>
@@ -587,7 +587,7 @@ const PAGES=[
   band('ink','Common structures',defs([['Protective put','Keeps the asset and limits the loss below the strike.'],['Covered call','Earns premium on an asset you hold and gives up gains above the strike.'],['Collar','Pays for a floor by selling a ceiling.'],['Spread','Lowers the premium by capping the result.']]))+
   band('paper','Before you trade',defs([['Sellers carry more risk','An uncovered option seller can lose far more than the premium received.'],['Value decays','An option can lose value even when the price moves your way.'],['Early exit','Closing before expiry depends on the price we can quote at that time.']]))],
  ['otc-forwards','Forwards','Agree a price today for delivery on a later date, deliverable or settled in cash.','otc',
-  band('paper','Build a forward price',toolBox('fwd'),'<p>A forward price is spot adjusted for the cost of holding the position until delivery.</p><p class="note">Sample spot price. Simple carry, actual/365.</p>')+
+  band('paper','Build a forward price',toolBox('fwd'),'<p>A forward price is spot adjusted for the cost of holding the position until delivery.</p><p class="note">Live Hyperliquid spot price when available, otherwise a sample. Simple carry, actual/365.</p>')+
   band('ink','Where it helps',defs([['Locked or vesting tokens','Fix a sale price for tokens you will receive later, where your agreement allows it.'],['Treasuries','Match future costs with a known conversion rate.'],['Miners and validators','Sell part of future production in advance.'],['Cash-settled forwards','Exchange only the difference at maturity when delivery is impractical.']]))+
   band('paper','Before you trade',defs([['Both sides are bound','You must settle at the agreed price even if the market has moved against you.'],['Collateral','Margin may be called during the life of the trade.'],['Counterparty risk','The result depends on both parties being able to perform.']]))],
  ['otc-cfds','CFDs','Exposure to a price without moving the underlying asset. Offered only where permitted and to eligible clients.','otc',
@@ -739,8 +739,26 @@ mkTool('bsk',[['Basket size','50000',2000000,50000,500000,d0],['BTC weight','0',
 $('#stats').innerHTML=CONFIG.stats.map(s=>`<div><dt>${s[1]}</dt><dd>${s[0]}</dd></div>`).join('');
 $('#stats-note').textContent=CONFIG.statsNote;
 $('#stats-band').hidden=!CONFIG.stats.length;
-const tickRow=h=>`<ul${h?' aria-hidden="true"':''}><li>Sample prices</li>${CONFIG.ticker.map(t=>`<li><b>${t[0]}</b>$${t[1]}<span>${t[2]<0?'▼':'▲'} ${fmt(Math.abs(t[2]),1)}%</span></li>`).join('')}</ul>`;
+let PRICE_LABEL='Sample prices';
+const tickRow=h=>`<ul${h?' aria-hidden="true"':''}><li>${PRICE_LABEL}</li>${CONFIG.ticker.map(t=>`<li><b>${t[0]}</b>$${t[1]}<span>${t[2]<0?'▼':'▲'} ${fmt(Math.abs(t[2]),1)}%</span></li>`).join('')}</ul>`;
 $('#ticker').innerHTML=`<div>${tickRow(0)}${tickRow(1)}</div>`;
+
+/* Live mid prices for the ticker, quote windows and OTC tools. Falls back to the sample prices in CONFIG. */
+async function livePrices(){
+  try{
+    const r=await fetch('https://api.hyperliquid.xyz/info',{method:'POST',headers:{'content-type':'application/json'},body:'{"type":"metaAndAssetCtxs"}'});
+    if(!r.ok)return;const [meta,ctxs]=await r.json(),px={};
+    meta.universe.forEach((u,i)=>{const c=ctxs[i],p=Number(c.midPx||c.markPx),prev=Number(c.prevDayPx);if(p>0)px[u.name]={p,ch:prev>0?(p/prev-1)*100:0}});
+    const f=p=>p>=1?fmt(p,2):p.toPrecision(3);let n=0;
+    CONFIG.ticker=CONFIG.ticker.map(t=>{const x=px[t[0]];if(!x)return t;n++;return[t[0],f(x.p),Math.round(x.ch*10)/10]});
+    for(const k of Object.keys(CONFIG.mids)){const x=px[k.split('-')[0]];if(x)CONFIG.mids[k]=x.p}
+    if(!n)return;
+    PRICE_LABEL='Hyperliquid prices';$('#ticker').innerHTML=`<div>${tickRow(0)}${tickRow(1)}</div>`;
+    $$('[data-rfq] .note').forEach(e=>e.textContent='Live mid prices from Hyperliquid, simulated fills');
+    $$('[data-rfq] select').forEach(s=>s.dispatchEvent(new Event('input')));
+    $$('[data-tool="fwd"] input,[data-tool="bsk"] input').slice(0,2).forEach(i=>i.dispatchEvent(new Event('input')));
+  }catch(_){}
+}
 
 /* ---------- Node modules (sample data) ---------- */
 const tbl=(h,rows)=>`<div class="scroll"><table><thead><tr>${h.map((x,i)=>`<th${i?' class="ar"':''}>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((x,i)=>`<td${i?' class="ar"':''}>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
@@ -806,7 +824,7 @@ function swap(V,dx){const R=V/2,out=R*dx/(R+dx);return{avg:dx/out-1,end:((R+dx)/
 
 /* ---------- Who we serve ---------- */
 const LINKS={OTC:'otc',Liquidity:'liquidity',DeFi:'defi',Node:'node',Algo:'algo',Ventures:'ventures',Insights:'insights'};
-const SERVE=[['Brokers','Spot and derivative prices for your clients, with flexible settlement and credit.',['OTC','Node']],['Asset managers','Hedges and exposure for active or passive funds, off the shelf or built to your mandate.',['OTC','Insights']],['Banks','Prices over the API with your own custodian and settlement cycle.',['OTC','Node']],['Hedge funds','Deep quotes, forwards and structures for strategies that trade often and in size.',['OTC','Node']],['Venture funds','Sell or hedge unlocked tokens without pushing the market, and earn on what you hold.',['OTC','Insights']],['Family offices','One contact for entry, hedging and reporting, with access to the algo portfolio where eligible.',['OTC','Algo']],['Crypto projects','Market making, launch planning, governance design and early capital.',['Liquidity','DeFi','Ventures']],['High-net-worth investors','Large private trades and, after verification, a share in algo results through ETN.',['OTC','Algo']],['Miners and validators','Lock in revenue ahead of time with forwards and options on future production.',['OTC']],['Exchanges and DeFi venues','Two-sided quotes across your listed pairs, from launch day onward.',['Liquidity','DeFi']]];
+const SERVE=[['Brokers','Spot and derivative prices for your clients, with flexible settlement and credit.',['OTC','Node']],['Asset managers','Hedges and exposure for active or passive funds, off the shelf or built to your mandate.',['OTC','Insights']],['Banks','Prices over the API with your own custodian and settlement cycle.',['OTC','Node']],['Hedge funds','Deep quotes, forwards and structures for strategies that trade often and in size.',['OTC','Node']],['Venture funds','Sell or hedge unlocked tokens without pushing the market, and earn on what you hold.',['OTC','Insights']],['Family offices','One contact for entry, hedging and reporting, and, once ETN launches, a share in algo results.',['OTC','Algo']],['Crypto projects','Market making, launch planning, governance design and early capital.',['Liquidity','DeFi','Ventures']],['High-net-worth investors','Large private trades and, after verification, a share in algo results through ETN.',['OTC','Algo']],['Miners and validators','Lock in revenue ahead of time with forwards and options on future production.',['OTC']],['Exchanges and DeFi venues','Two-sided quotes across your listed pairs, from launch day onward.',['Liquidity','DeFi']]];
 let sf='All';
 function drawServe(){
   const r=SERVE.filter(s=>sf==='All'||s[2].includes(sf));
@@ -1039,6 +1057,7 @@ $('#sform').onsubmit=async e=>{e.preventDefault();const st=$('#s-st');
   $('#s-tok').value='';$('#s-pw').value='';$('#s-pw2').value='';
   st.textContent=r.ok?'Administrator created. You can log in now.':r.error};
 api('/api/auth/me').then(r=>{if(r.ok){AUTH.user=AUTH.user||r.data;headerAuth(r.data)}});
+livePrices();
 route();
 document.fonts?.ready.then(()=>{if(cv.offsetParent)startHero()});
 </script>
