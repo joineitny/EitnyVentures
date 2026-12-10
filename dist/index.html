@@ -239,6 +239,8 @@ footer .wrap{display:grid;gap:48px;padding-block:72px 40px}
 .lic{border:2px solid var(--ink);border-radius:0 48px 48px 0;padding:20px 40px 20px 20px;display:grid;gap:10px;max-width:78ch}
 .lic ul{display:grid;gap:14px}
 @media (max-width:860px){.dcols{grid-template-columns:minmax(0,1fr)}}
+/* Long one-word headings in half-width columns */
+[data-view=admin-setup] h1,[data-view=set-password] h1{font-size:clamp(36px,4.2vw,64px);overflow-wrap:anywhere}
 /* Application */
 .auth{display:grid;gap:20px;width:min(100%,640px);justify-items:stretch}
 .login .auth .f{width:100%}
