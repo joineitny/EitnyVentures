@@ -262,6 +262,13 @@ footer .wrap{display:grid;gap:48px;padding-block:72px 40px}
 .ck-link{appearance:none;background:none;border:0;font:inherit;font-weight:600;color:inherit;cursor:pointer;padding:0}
 .ck-link:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 @media (max-width:760px){.ck-in{grid-template-columns:minmax(0,1fr)}}
+/* Languages */
+.lang{width:auto;min-width:0;border:2px solid var(--ink);background:transparent;color:var(--ink);font:600 14px/1 var(--text);padding:9px 6px;border-radius:0 18px 18px 0;cursor:pointer}
+:lang(ko){--display:"Funnel Display","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;--text:"Funnel Sans","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;word-break:keep-all}
+:lang(zh){--display:"Funnel Display","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;--text:"Funnel Sans","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+:lang(ko) h1,:lang(ko) h2,:lang(ko) h3,:lang(zh) h1,:lang(zh) h2,:lang(zh) h3{letter-spacing:-.01em;line-height:1.15}
+html.i18n-wait body{opacity:0}
+@media (max-width:420px){.brand-t{display:none}}
 /* Application */
 .auth{display:grid;gap:20px;width:min(100%,640px);justify-items:stretch}
 .login .auth .f{width:100%}
@@ -345,8 +352,9 @@ footer .wrap{display:grid;gap:48px;padding-block:72px 40px}
   <symbol id="g-insights" viewBox="0 0 100 100"><path fill-rule="evenodd" d="M2 50A56 56 0 0 1 98 50A56 56 0 0 1 2 50ZM50 24A26 26 0 0 0 50 76Z"/></symbol>
 </svg>
 
+<script>try{var l=localStorage.getItem('ev_lang');if(l&&l!=='en')document.documentElement.className+=' i18n-wait';}catch(e){}</script>
 <header class="top" id="top"><div class="wrap">
-  <a class="brand" href="#home" aria-label="Eitny Ventures, home"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg>Eitny Ventures</a>
+  <a class="brand" href="#home" aria-label="Eitny Ventures, home"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="brand-t">Eitny Ventures</span></a>
   <nav class="nav" id="nav" aria-label="Main">
     <div class="grp"><a href="#otc">OTC</a><div><a href="#otc">Overview</a><a href="#otc-spot">Spot</a><a href="#otc-options">Options</a><a href="#otc-forwards">Forwards</a><a href="#otc-cfds">CFDs</a><a href="#otc-tailored">Tailored products</a></div></div>
     <div class="grp"><a href="#liquidity">Liquidity</a><div><a href="#liquidity">Liquidity provision</a><a href="#defi">DeFi</a><a href="#governance">Governance</a><a href="#algo">Algo trading</a><a href="#transparency">Transparency</a></div></div>
@@ -354,6 +362,7 @@ footer .wrap{display:grid;gap:48px;padding-block:72px 40px}
     <div class="grp"><a href="#ventures">Ventures</a><div><a href="#ventures">About</a><a href="#portfolio">Portfolio</a></div></div><a href="#insights">Insights</a>
     <div class="grp"><a href="#company">Company</a><div><a href="#company">About</a><a href="#who-we-serve">Who we serve</a><a href="#careers">Careers</a><a href="#events">Events</a><a href="#contact">Contact</a></div></div>
   </nav>
+  <select id="lang" class="lang" aria-label="Language"><option value="en">EN</option><option value="ko">한국어</option><option value="zh">中文</option></select>
   <a class="btn s" href="#login" id="hdr-auth">Log-In</a>
   <button class="btn s o menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
 </div></header>
@@ -508,14 +517,14 @@ footer .wrap{display:grid;gap:48px;padding-block:72px 40px}
 
 <section data-view="contact" hidden><div class="red band"><div class="wrap two">
   <div class="stack"><h1>Talk to the desk</h1><p class="lede">Tell us what you want to trade, launch or build.</p><div id="c-info"></div></div>
-  <form class="tool" id="cform"><div class="hp" aria-hidden="true"><label for="c-web">Website</label><input id="c-web" tabindex="-1" autocomplete="off"></div><div class="f"><label for="c-name">Name</label><input id="c-name" autocomplete="name" required></div><div class="f"><label for="c-mail">Work email</label><input id="c-mail" type="email" autocomplete="email" required></div><div class="f"><label for="c-topic">Topic</label><select id="c-topic"><option>OTC trading</option><option>Liquidity for a token</option><option>Node access</option><option>Governance and delegation</option><option>Ventures</option><option>ETN and the algo programme</option><option>Careers</option></select></div><div class="f"><label for="c-msg">Message</label><textarea id="c-msg" rows="4" required></textarea></div><div class="row"><button class="btn r">Send message</button></div><p class="status" id="c-st" role="status"></p></form>
+  <form class="tool" id="cform"><div class="hp" aria-hidden="true"><label for="c-web">Website</label><input id="c-web" tabindex="-1" autocomplete="off"></div><div class="f"><label for="c-name">Name</label><input id="c-name" autocomplete="name" required></div><div class="f"><label for="c-mail">Work email</label><input id="c-mail" type="email" autocomplete="email" required></div><div class="f"><label for="c-topic">Topic</label><select id="c-topic"><option value="OTC trading">OTC trading</option><option value="Liquidity for a token">Liquidity for a token</option><option value="Node access">Node access</option><option value="Governance and delegation">Governance and delegation</option><option value="Ventures">Ventures</option><option value="ETN and the algo programme">ETN and the algo programme</option><option value="Careers">Careers</option></select></div><div class="f"><label for="c-msg">Message</label><textarea id="c-msg" rows="4" required></textarea></div><div class="row"><button class="btn r">Send message</button></div><p class="status" id="c-st" role="status"></p></form>
 </div></div></section>
 
 <section data-view="login" hidden><div class="login"><div class="l"><svg class="mark" viewBox="0 0 584 584" aria-hidden="true"><use href="#mark"/></svg></div>
   <div class="rr"><div class="seg" role="group" aria-label="Application or log-in"><button id="au-a" aria-pressed="true">Apply</button><button id="au-l" aria-pressed="false">Log in</button></div>
   <form id="aform" class="auth"><div class="hp" aria-hidden="true"><label for="f-web">Website</label><input id="f-web" tabindex="-1" autocomplete="off"></div><h2>Apply for an account</h2><p>ETN is planned and not available yet. Applications join the waiting list, and we review each one before sending an invitation.</p>
-  <div class="g2"><div class="f"><label for="f-fn">First name</label><input id="f-fn" autocomplete="given-name" required></div><div class="f"><label for="f-ln">Last name</label><input id="f-ln" autocomplete="family-name" required></div><div class="f"><label for="f-em">Email</label><input id="f-em" type="email" autocomplete="email" required></div><div class="f"><label for="f-tg">Telegram, optional</label><input id="f-tg" placeholder="@name"></div><div class="f"><label for="f-co">Country of residence</label><input id="f-co" autocomplete="country-name" required></div><div class="f"><label for="f-ty">Applying as</label><select id="f-ty" required><option value="">Choose</option><option>Individual</option><option>Company</option><option>Fund</option><option>Family office</option><option>Token project</option></select></div></div>
-  <fieldset class="ints"><legend>Interested in</legend><label class="chk" for="f-i0"><input type="checkbox" id="f-i0" checked>ETN account</label><label class="chk" for="f-i1"><input type="checkbox" id="f-i1">OTC</label><label class="chk" for="f-i2"><input type="checkbox" id="f-i2">Liquidity</label><label class="chk" for="f-i3"><input type="checkbox" id="f-i3">Node</label><label class="chk" for="f-i4"><input type="checkbox" id="f-i4">Ventures</label></fieldset>
+  <div class="g2"><div class="f"><label for="f-fn">First name</label><input id="f-fn" autocomplete="given-name" required></div><div class="f"><label for="f-ln">Last name</label><input id="f-ln" autocomplete="family-name" required></div><div class="f"><label for="f-em">Email</label><input id="f-em" type="email" autocomplete="email" required></div><div class="f"><label for="f-tg">Telegram, optional</label><input id="f-tg" placeholder="@name"></div><div class="f"><label for="f-co">Country of residence</label><input id="f-co" autocomplete="country-name" required></div><div class="f"><label for="f-ty">Applying as</label><select id="f-ty" required><option value="">Choose</option><option value="Individual">Individual</option><option value="Company">Company</option><option value="Fund">Fund</option><option value="Family office">Family office</option><option value="Token project">Token project</option></select></div></div>
+  <fieldset class="ints"><legend>Interested in</legend><label class="chk" for="f-i0"><input type="checkbox" id="f-i0" value="ETN account" checked>ETN account</label><label class="chk" for="f-i1"><input type="checkbox" id="f-i1" value="OTC">OTC</label><label class="chk" for="f-i2"><input type="checkbox" id="f-i2" value="Liquidity">Liquidity</label><label class="chk" for="f-i3"><input type="checkbox" id="f-i3" value="Node">Node</label><label class="chk" for="f-i4"><input type="checkbox" id="f-i4" value="Ventures">Ventures</label></fieldset>
   <div class="f"><label for="f-w">Wallet addresses you plan to use for ETN, optional</label><textarea id="f-w" rows="2" spellcheck="false" placeholder="One per line, 0x…"></textarea></div><div class="f"><label for="f-ms">Message, optional</label><textarea id="f-ms" rows="2"></textarea></div>
   <label class="chk" for="f-c1"><input type="checkbox" id="f-c1" required>I am applying for myself or for a company I may represent, and the details are correct.</label><label class="chk" for="f-c2"><input type="checkbox" id="f-c2" required>I understand that I can lose money and that payouts are not guaranteed.</label><label class="chk" for="f-c3"><input type="checkbox" id="f-c3" required>I have read the Privacy Policy and the Terms of Service.</label>
   <div class="row"><button class="btn r">Send application</button></div><p class="status" id="f-st" role="status"></p></form>
@@ -1007,7 +1016,7 @@ $('#aform').onsubmit=async e=>{e.preventDefault();const bad=$('#f-w').value.spli
   if(bad){s.textContent=`This does not look like a wallet address: ${bad.slice(0,50)}`;return}
   btn.disabled=true;s.textContent='Sending…';
   const r=await api('/api/apply',{firstName:$('#f-fn').value,lastName:$('#f-ln').value,email:$('#f-em').value,telegram:$('#f-tg').value,country:$('#f-co').value,type:$('#f-ty').value,
-    interests:[...$$('.ints input')].filter(x=>x.checked).map(x=>x.parentElement.textContent.trim()),wallets:$('#f-w').value,message:$('#f-ms').value,consent:['f-c1','f-c2','f-c3'].every(id=>$('#'+id).checked),website:$('#f-web').value});
+    interests:[...$$('.ints input')].filter(x=>x.checked).map(x=>x.value),wallets:$('#f-w').value,message:$('#f-ms').value,consent:['f-c1','f-c2','f-c3'].every(id=>$('#'+id).checked),website:$('#f-web').value});
   btn.disabled=false;s.textContent=r.ok?'Application received. We review each one and will write to you by email.':r.error;if(r.ok)$('#aform').reset()};
 
 /* ---------- Server API ---------- */
@@ -1097,6 +1106,44 @@ $('#sform').onsubmit=async e=>{e.preventDefault();const st=$('#s-st');
   $('#s-tok').value='';$('#s-pw').value='';$('#s-pw2').value='';
   st.textContent=r.ok?'Administrator created. You can log in now.':r.error};
 api('/api/auth/me').then(r=>{if(r.ok){AUTH.user=AUTH.user||r.data;headerAuth(r.data)}});
+/* ---------- Languages ----------
+   English is the source. i18n/en.json maps ids to English keys, i18n/<lang>.json maps the same ids to translations.
+   Keys are the HTML of the smallest text blocks with dates and numbers replaced by {A}, {B}, … so one entry covers every value. */
+const I18N={lang:'en',map:null};
+const I18N_DATE=/\b\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec) \d{4}\b/g,I18N_NUM=/[−+]?(?:US)?\$?\d[\d,]*(?:\.\d+)?/g;
+function i18nKey(s){const v=[];const put=m=>v.length<26?(v.push(m),'{'+String.fromCharCode(65+v.length-1)+'}'):m;s=s.replace(/\s+/g,' ').trim().replace(I18N_DATE,put).replace(I18N_NUM,put);return[s,v]}
+const I18N_INLINE=new Set(['A','B','STRONG','EM','I','SPAN','SMALL','BR','CODE','SUP','SUB','U','ABBR','TIME']);
+const I18N_SKIP='script,style,svg,canvas,pre,input,textarea,#lang,.brand,.notranslate,[data-view=admin],[data-view=admin-setup]';
+function i18nInline(el){if(el.children.length&&![...el.childNodes].some(c=>c.nodeType===3&&c.nodeValue.trim())&&[...el.children].every(c=>c.tagName==='A'))return false;for(const c of el.children){if(!I18N_INLINE.has(c.tagName)||c.id||[...c.attributes].some(a=>a.name.startsWith('data-'))||!i18nInline(c))return false}return true}
+function i18nFill(t,v){return t.replace(/\{([A-Z])\}/g,(m,c)=>v[c.charCodeAt(0)-65]??m)}
+function i18nWalk(n){
+  if(n.nodeType===3){const raw=n.nodeValue;if(!raw.trim())return;const[k,v]=i18nKey(raw),t=I18N.map[k];if(t==null)return;const out=raw.match(/^\s*/)[0]+i18nFill(t,v)+raw.match(/\s*$/)[0];if(out!==raw)n.nodeValue=out;return}
+  if(n.nodeType!==1||n.matches(I18N_SKIP))return;
+  for(const a of ['placeholder','aria-label','title']){const val=n.getAttribute(a);if(val){const[k,v]=i18nKey(val),t=I18N.map[k];if(t!=null)n.setAttribute(a,i18nFill(t,v))}}
+  if(!/^(BODY|MAIN|HTML)$/.test(n.tagName)&&n.textContent.trim()&&i18nInline(n)){const[k,v]=i18nKey(n.innerHTML),t=I18N.map[k];if(t!=null){const out=i18nFill(t,v);if(n.innerHTML!==out)n.innerHTML=out;return}}
+  for(const c of [...n.childNodes])i18nWalk(c);
+}
+const I18N_NOTE={ko:'이 번역은 편의를 위해 제공됩니다. 영어 원문과 다른 경우 영어 원문이 우선합니다.',zh:'本译文仅供参考。如与英文原文不一致，以英文原文为准。'};
+async function i18nStart(){
+  let l='en';try{l=localStorage.getItem('ev_lang')||''}catch(_){}
+  if(!l){const n=(navigator.language||'').toLowerCase();l=n.startsWith('ko')?'ko':n.startsWith('zh')?'zh':'en'}
+  if(!['en','ko','zh'].includes(l))l='en';
+  $('#lang').value=l;$('#lang').onchange=e=>{try{localStorage.setItem('ev_lang',e.target.value)}catch(_){}location.reload()};
+  const show=()=>document.documentElement.classList.remove('i18n-wait');
+  if(l==='en'){show();return}
+  setTimeout(show,2500);
+  try{
+    const[en,tr]=await Promise.all(['en',l].map(x=>fetch('i18n/'+x+'.json').then(r=>{if(!r.ok)throw 0;return r.json()})));
+    I18N.map={};for(const id in en)if(tr[id])I18N.map[en[id]]=tr[id];
+    I18N.lang=l;document.documentElement.lang=l==='zh'?'zh-Hans':'ko';
+    $$('.legaltext,#disclosures .dtext').forEach(e=>{const p=document.createElement('p');p.className='note notranslate';p.textContent=I18N_NOTE[l];e.prepend(p)});
+    i18nWalk(document.body);
+    const mo=new MutationObserver(ms=>{for(const m of ms)i18nWalk(m.type==='characterData'?m.target:m.target);mo.takeRecords()});
+    mo.observe(document.body,{subtree:true,childList:true,characterData:true});
+  }catch(_){}
+  show();
+}
+
 /* ---------- Cookie consent ---------- */
 const CK='ev_consent',CK_DAY=86400;
 const readCk=n=>{const m=document.cookie.match(new RegExp('(?:^|; )'+n+'=([^;]*)'));return m?decodeURIComponent(m[1]):null};
@@ -1127,6 +1174,7 @@ $('#ck-save').onclick=()=>saveConsent($('#ck-f').checked,$('#ck-a').checked,$('#
 $('#ck-open').onclick=()=>openCookies(true);
 {const c=consent();if(c)applyConsent(c);else openCookies(false)}
 
+i18nStart();
 livePrices();
 route();
 document.fonts?.ready.then(()=>{if(cv.offsetParent)startHero()});
