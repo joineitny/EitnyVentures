@@ -4,7 +4,7 @@
 // The setup token below works only here. In Cloudflare you set your own SETUP_TOKEN secret.
 import http from 'node:http';
 import { DatabaseSync } from 'node:sqlite';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, writeFileSync } from 'node:fs';
 import { join, extname } from 'node:path';
 import * as mw from '../functions/api/_middleware.js';
 import mailer from '../mailer/src/index.js';
@@ -30,10 +30,16 @@ const routes = {};
 for (const p of ['apply', 'contact', 'auth/login', 'auth/logout', 'auth/me', 'auth/password', 'auth/forgot', 'auth/set-password', 'admin/setup', 'admin/applications', 'admin/messages', 'admin/users'])
   routes['/api/' + p] = await import('../functions/api/' + p + '.js');
 
-const types = { '.html': 'text/html; charset=utf-8', '.svg': 'image/svg+xml', '.txt': 'text/plain' };
+const types = { '.html': 'text/html; charset=utf-8', '.svg': 'image/svg+xml', '.txt': 'text/plain', '.json': 'application/json; charset=utf-8' };
 http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost:8788');
   if (url.pathname === '/__dev/outbox') { res.writeHead(200, { 'content-type': 'application/json' }); return res.end(JSON.stringify(outbox)); }
+  // Text extraction for translations: the page posts the strings it found, saved to i18n/_extract.json.
+  if (url.pathname === '/__dev/save' && req.method === 'POST') {
+    const chunks = []; for await (const c of req) chunks.push(c);
+    writeFileSync(join(ROOT, 'i18n', '_extract.json'), Buffer.concat(chunks));
+    res.writeHead(200); return res.end('saved');
+  }
   if (url.pathname.startsWith('/api/')) {
     const chunks = []; for await (const c of req) chunks.push(c);
     const request = new Request(url, { method: req.method, headers: { ...req.headers, 'cf-connecting-ip': '127.0.0.1' }, body: ['GET', 'HEAD'].includes(req.method) ? undefined : Buffer.concat(chunks) });
