@@ -30,6 +30,11 @@ def main() -> None:
     DIST.mkdir(exist_ok=True)
     write(DIST / "index.html", HEAD + body + "</body></html>")
     shutil.copyfile(ROOT / "eitny-mark.svg", DIST / "eitny-mark.svg")
+    # Translations: i18n/en.json (ids to English keys) and one file per language. Files starting with _ are working files.
+    (DIST / "i18n").mkdir(exist_ok=True)
+    for f in sorted((ROOT / "i18n").glob("*.json")):
+        if not f.name.startswith("_"):
+            shutil.copyfile(f, DIST / "i18n" / f.name)
     write(DIST / "robots.txt", "User-agent: *\nDisallow: /\n")
     # Cloudflare Pages reads this file for response headers.
     write(

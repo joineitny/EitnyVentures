@@ -69,6 +69,15 @@ forms rate-limited per connection, requests that change data must come from the 
   `cloudflare` (Web Analytics token), `ga4` (Google Analytics ID, `G-…`), `metaPixel` (Meta Pixel ID).
   All empty: nothing third-party is loaded. When a visitor withdraws consent, their cookies are removed and the page reloads.
 
+## Languages
+
+English, Korean and Simplified Chinese, chosen in the header and remembered in the browser. A first visit follows the browser language.
+
+- `i18n/en.json` maps ids to the English text of each block, with numbers and dates replaced by `{A}`, `{B}`, …
+- `i18n/ko.json` and `i18n/zh.json` map the same ids to translations. Text without a translation stays in English.
+- When you change English text in `eitny-ventures.html`, its block gets a new key: add it to `en.json` under a new id and translate it in both files. The old entry can stay.
+- The admin area and emails stay in English. Legal pages show a note that the English version prevails.
+
 ## Content settings
 
 Everything the site shows as fact lives in the `CONFIG` block at the top of the script in `eitny-ventures.html`.

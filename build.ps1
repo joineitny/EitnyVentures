@@ -5,6 +5,9 @@ $head = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="
 New-Item -ItemType Directory -Force "$PSScriptRoot\dist" | Out-Null
 [IO.File]::WriteAllText("$PSScriptRoot\dist\index.html", $head + $body + '</body></html>')
 Copy-Item "$PSScriptRoot\eitny-mark.svg" "$PSScriptRoot\dist\" -Force
+# Translations: i18n/en.json (ids to English keys) and one file per language. Files starting with _ are working files.
+New-Item -ItemType Directory -Force "$PSScriptRoot\dist\i18n" | Out-Null
+Get-ChildItem "$PSScriptRoot\i18n\*.json" -ErrorAction SilentlyContinue | Where-Object { $_.Name -notlike '_*' } | Copy-Item -Destination "$PSScriptRoot\dist\i18n\" -Force
 [IO.File]::WriteAllText("$PSScriptRoot\dist\robots.txt", "User-agent: *`nDisallow: /`n")
 # Cloudflare Pages reads this file for response headers.
 [IO.File]::WriteAllText("$PSScriptRoot\dist\_headers", "/*`n  X-Robots-Tag: noindex, nofollow`n  X-Content-Type-Options: nosniff`n  Referrer-Policy: strict-origin-when-cross-origin`n  X-Frame-Options: DENY`n")
