@@ -11,7 +11,7 @@ import mailer from '../mailer/src/index.js';
 
 const ROOT = new URL('..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
 const db = new DatabaseSync(':memory:');
-for (const f of ['0001_init.sql', '0002_tokens.sql']) db.exec(readFileSync(join(ROOT, 'migrations', f), 'utf8'));
+for (const f of ['0001_init.sql', '0002_tokens.sql', '0003_two_factor.sql']) db.exec(readFileSync(join(ROOT, 'migrations', f), 'utf8'));
 const stmt = (sql, args = []) => ({
   bind: (...a) => stmt(sql, a),
   first: async () => db.prepare(sql).get(...args) ?? null,
@@ -27,7 +27,7 @@ const env = {
 };
 
 const routes = {};
-for (const p of ['apply', 'contact', 'auth/login', 'auth/logout', 'auth/me', 'auth/password', 'auth/forgot', 'auth/set-password', 'admin/setup', 'admin/applications', 'admin/messages', 'admin/users'])
+for (const p of ['apply', 'contact', 'auth/login', 'auth/logout', 'auth/me', 'auth/password', 'auth/forgot', 'auth/set-password', 'auth/2fa', 'admin/setup', 'admin/applications', 'admin/messages', 'admin/users'])
   routes['/api/' + p] = await import('../functions/api/' + p + '.js');
 
 const types = { '.html': 'text/html; charset=utf-8', '.svg': 'image/svg+xml', '.txt': 'text/plain', '.json': 'application/json; charset=utf-8' };

@@ -6,7 +6,9 @@ import assert from 'node:assert/strict';
 import * as mw from '../functions/api/_middleware.js';
 import mailer from '../mailer/src/index.js';
 
-const ROUTES = ['apply', 'contact', 'auth/login', 'auth/logout', 'auth/me', 'auth/password', 'auth/forgot', 'auth/set-password',
+import { codeAt } from '../functions/_lib/totp.js';
+
+const ROUTES = ['apply', 'contact', 'auth/login', 'auth/logout', 'auth/me', 'auth/password', 'auth/forgot', 'auth/set-password', 'auth/2fa',
   'admin/setup', 'admin/applications', 'admin/messages', 'admin/users'];
 const routes = {};
 for (const p of ROUTES) routes['/api/' + p] = await import('../functions/api/' + p + '.js');
@@ -14,7 +16,7 @@ for (const p of ROUTES) routes['/api/' + p] = await import('../functions/api/' +
 // Minimal D1 on top of node:sqlite: prepare/bind/first/all/run and batch.
 function d1() {
   const db = new DatabaseSync(':memory:');
-  for (const f of ['0001_init.sql', '0002_tokens.sql']) db.exec(readFileSync(new URL('../migrations/' + f, import.meta.url), 'utf8'));
+  for (const f of ['0001_init.sql', '0002_tokens.sql', '0003_two_factor.sql']) db.exec(readFileSync(new URL('../migrations/' + f, import.meta.url), 'utf8'));
   const stmt = (sql, args = []) => ({
     bind: (...a) => stmt(sql, a),
     first: async () => db.prepare(sql).get(...args) ?? null,
@@ -170,6 +172,53 @@ await t('login locks after 5 failures for that email', async () => {
   for (let i = 0; i < 5; i++) await call('POST', '/api/auth/login', { email: 'ann@example.com', password: 'bad-guess-' + i }, { ip: '192.0.2.' + (10 + i) });
   assert.equal((await call('POST', '/api/auth/login', { email: 'ann@example.com', password: 'Ann-reset-password-10' }, { ip: '192.0.2.99' })).status, 429);
   env.DB.raw.exec('DELETE FROM attempts');
+});
+
+await t('TOTP matches the RFC 6238 test vector', async () => {
+  // Key "12345678901234567890" in base32; at 59 s the 8-digit code is 94287082, so 6 digits are 287082.
+  assert.equal(await codeAt('GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ', 1), '287082');
+});
+
+await t('two-step verification: turn on, log in with a code once, recovery code, reset link, turn off', async () => {
+  const login = (extra = {}, ip = '192.0.2.50') => call('POST', '/api/auth/login', { email: 'ann@example.com', password: 'Ann-reset-password-10', ...extra }, { ip });
+  const cookie = (await login()).cookie;
+  const s = await call('POST', '/api/auth/2fa', { action: 'start' }, { cookie });
+  assert.equal(s.status, 200); assert.match(s.data.secret, /^[A-Z2-7]{32}$/); assert.match(s.data.uri, /^otpauth:\/\/totp\/Eitny%20Ventures%3Aann%40example\.com\?secret=/);
+  assert.equal((await call('POST', '/api/auth/2fa', { action: 'enable', code: '000000' }, { cookie })).status, 400);
+  const step = Math.floor(Date.now() / 30000);
+  const on = await call('POST', '/api/auth/2fa', { action: 'enable', code: await codeAt(s.data.secret, step) }, { cookie });
+  assert.equal(on.status, 200); assert.equal(on.data.codes.length, 10);
+  assert.equal((await call('GET', '/api/auth/me', undefined, { cookie })).data.twoFactor, true);
+  assert.ok(!env.DB.raw.prepare('SELECT hash FROM recovery_codes').get().hash.includes(on.data.codes[0].replace('-', '')), 'only hashes stored');
+
+  const noCode = await login();
+  assert.equal(noCode.status, 401); assert.equal(noCode.data.twoFactor, true); assert.equal(noCode.cookie, '');
+  assert.equal((await login({ code: await codeAt(s.data.secret, step) })).status, 401, 'the code used to turn on cannot log in');
+  const next = await codeAt(s.data.secret, step + 1);
+  assert.equal((await login({ code: next })).status, 200);
+  assert.equal((await login({ code: next })).status, 401, 'a code works once');
+  assert.equal((await login({ code: on.data.codes[0].toUpperCase() })).status, 200, 'recovery code works');
+  assert.equal((await login({ code: on.data.codes[0] })).status, 401, 'recovery code works once');
+  env.DB.raw.exec('DELETE FROM attempts');
+
+  await call('POST', '/api/auth/forgot', { email: 'ann@example.com' });
+  const tok = linkToken(outbox.at(-1).text); outbox.length = 0;
+  const reset = await call('POST', '/api/auth/set-password', { token: tok, password: 'Ann-reset-password-10' });
+  assert.equal(reset.status, 200); assert.equal(reset.data.login, true); assert.equal(reset.cookie, '', 'a reset link does not skip the code');
+
+  const c2 = (await login({ code: on.data.codes[1] })).cookie;
+  assert.equal((await call('POST', '/api/auth/2fa', { action: 'disable', password: 'wrong', code: on.data.codes[2] }, { cookie: c2 })).status, 400);
+  assert.equal((await call('POST', '/api/auth/2fa', { action: 'disable', password: 'Ann-reset-password-10', code: on.data.codes[2] }, { cookie: c2 })).status, 200);
+  assert.equal((await login()).status, 200, 'off again: password alone');
+  env.DB.raw.exec('DELETE FROM attempts');
+});
+
+await t('admin can turn off 2FA for someone who lost their phone', async () => {
+  const id = env.DB.raw.prepare("SELECT id FROM users WHERE role='investor'").get().id;
+  env.DB.raw.prepare('UPDATE users SET totp_on = 1, totp_secret = ? WHERE id = ?').run('GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ', id);
+  assert.equal((await call('GET', '/api/admin/users', undefined, { cookie: adminCookie })).data.users.find((u) => u.id === id).totp_on, 1);
+  assert.equal((await call('POST', '/api/admin/users', { id, action: 'reset2fa' }, { cookie: adminCookie })).status, 200);
+  assert.equal(env.DB.raw.prepare('SELECT totp_on, totp_secret FROM users WHERE id = ?').get(id).totp_secret, null);
 });
 
 await t('admin reset: emails a link, or returns it when email is down', async () => {
