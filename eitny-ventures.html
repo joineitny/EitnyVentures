@@ -272,6 +272,11 @@ footer .wrap{display:grid;gap:48px;padding-block:72px 40px}
 :lang(ko) h1,:lang(ko) h2,:lang(ko) h3,:lang(zh) h1,:lang(zh) h2,:lang(zh) h3{letter-spacing:-.01em;line-height:1.15}
 html.i18n-wait body{opacity:0}
 @media (max-width:420px){.brand-t{display:none}}
+/* Two-step verification */
+.tf-steps{margin:0;padding-left:22px;display:grid;gap:14px;max-width:60ch}
+.tf-key{font:600 17px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.06em;background:var(--white);color:var(--ink);border:2px solid var(--ink);padding:10px 14px;margin-top:8px;width:fit-content;max-width:100%}
+.tf-codes{font:600 16px/1.9 ui-monospace,SFMono-Regular,Consolas,monospace;background:var(--white);color:var(--ink);border:2px solid var(--ink);padding:14px 18px;columns:2;max-width:28ch;margin:0}
+#adm-2fa{border-top:2px solid currentColor;padding-top:28px}
 /* Application */
 .auth{display:grid;gap:20px;width:min(100%,640px);justify-items:stretch}
 .login .auth .f{width:100%}
@@ -508,6 +513,7 @@ html.i18n-wait body{opacity:0}
   <div id="adm-out" class="adm-out" hidden aria-live="polite"></div>
   <p class="status" id="adm-st" role="status"></p>
   <div class="scroll" id="adm-list"></div>
+  <div id="adm-2fa" class="stack" style="justify-items:start"></div>
 </div></div></section>
 <section data-view="set-password" hidden><div class="paper band"><div class="wrap two">
   <div class="stack"><h1>Choose your password</h1><p>At least 12 characters. A phrase of several words is easy to remember and hard to guess.</p></div>
@@ -531,7 +537,7 @@ html.i18n-wait body{opacity:0}
   <div class="f"><label for="f-w">Wallet addresses you plan to use for ETN, optional</label><textarea id="f-w" rows="2" spellcheck="false" placeholder="One per line, 0x…"></textarea></div><div class="f"><label for="f-ms">Message, optional</label><textarea id="f-ms" rows="2"></textarea></div>
   <label class="chk" for="f-c1"><input type="checkbox" id="f-c1" required>I am applying for myself or for a company I may represent, and the details are correct.</label><label class="chk" for="f-c2"><input type="checkbox" id="f-c2" required>I understand that I can lose money and that payouts are not guaranteed.</label><label class="chk" for="f-c3"><input type="checkbox" id="f-c3" required>I have read the Privacy Policy and the Terms of Service.</label>
   <div class="row"><button class="btn r">Send application</button></div><p class="status" id="f-st" role="status"></p></form>
-  <form id="lform" class="auth" hidden><h2>Log in</h2><p>For approved accounts. Use the password you chose from the invitation email.</p><div class="f"><label for="l-mail">Email</label><input id="l-mail" type="email" autocomplete="username" required></div><div class="f"><label for="l-pw">Password</label><input id="l-pw" type="password" autocomplete="current-password" required maxlength="128"></div><div class="row"><button class="btn">Log in</button></div><p class="status" id="l-st" role="status"></p><p class="note"><a href="#login" id="to-forgot">Forgot your password?</a></p></form>
+  <form id="lform" class="auth" hidden><h2>Log in</h2><p>For approved accounts. Use the password you chose from the invitation email.</p><div class="f"><label for="l-mail">Email</label><input id="l-mail" type="email" autocomplete="username" required></div><div class="f"><label for="l-pw">Password</label><input id="l-pw" type="password" autocomplete="current-password" required maxlength="128"></div><div class="f" id="l-code-f" hidden><label for="l-code">6-digit code from your authenticator app</label><input id="l-code" inputmode="numeric" autocomplete="one-time-code" maxlength="9" spellcheck="false"><p class="note">Lost your phone? Enter one of your recovery codes instead.</p></div><div class="row"><button class="btn">Log in</button></div><p class="status" id="l-st" role="status"></p><p class="note"><a href="#login" id="to-forgot">Forgot your password?</a></p></form>
   <form id="fform" class="auth" hidden><h2>Reset your password</h2><p>Enter the email of your account. If it exists, we send a link to choose a new password. The link works for one hour.</p><div class="f"><label for="fg-mail">Email</label><input id="fg-mail" type="email" autocomplete="username" required></div><div class="row"><button class="btn">Send link</button><button class="btn o" type="button" id="fg-back">Back to log-in</button></div><p class="status" id="fg-st" role="status"></p></form>
   <p class="note">Accounts are issued by Eitny after an application is approved.</p></div></div></section>
 </main>
@@ -891,9 +897,13 @@ drawServe();
 $('#cform').onsubmit=async e=>{e.preventDefault();const st=$('#c-st'),btn=$('#cform button');btn.disabled=true;st.textContent='Sending…';
   const r=await api('/api/contact',{name:$('#c-name').value,email:$('#c-mail').value,topic:$('#c-topic').value,message:$('#c-msg').value,website:$('#c-web').value});
   btn.disabled=false;st.textContent=r.ok?'Message received. We will answer from hello@eitnyventures.com.':r.error;if(r.ok)$('#cform').reset()};
-$('#lform').onsubmit=async e=>{e.preventDefault();const st=$('#l-st'),btn=$('#lform button');btn.disabled=true;st.textContent='Checking…';
-  const r=await api('/api/auth/login',{email:$('#l-mail').value,password:$('#l-pw').value});btn.disabled=false;$('#l-pw').value='';
+$('#lform').onsubmit=async e=>{e.preventDefault();const st=$('#l-st'),btn=$('#lform button'),cf=$('#l-code-f');btn.disabled=true;st.textContent='Checking…';
+  const body={email:$('#l-mail').value,password:$('#l-pw').value};if(!cf.hidden)body.code=$('#l-code').value.trim();
+  const r=await api('/api/auth/login',body);btn.disabled=false;$('#l-code').value='';
+  if(!r.ok&&r.data.twoFactor){cf.hidden=false;$('#l-code').focus();st.textContent=r.error;return}
+  $('#l-pw').value='';cf.hidden=true;
   if(!r.ok){st.textContent=r.error;return}st.textContent='';rememberEmail($('#l-mail').value);AUTH.user=null;location.hash='portal'};
+$('#l-mail').addEventListener('input',()=>{$('#l-code-f').hidden=true});
 
 /* ---------- ETN profit share model ---------- */
 const isAddr=a=>/^0x[0-9a-fA-F]{40}$/.test(a);
@@ -983,7 +993,7 @@ function bindCalc(){const go=()=>{const[e,p,r,s,d]=['e','p','r','s','d'].map(k=>
   const pool=Math.max(0,r-d)*CONFIG.share,y=pool/(p*s);$('#q-o').innerHTML=sumDl([['Holder pool',usdB(pool)],['Your share',pShare(e/s)],['Your payout',fmt(pool*e/s/p,2)+' '+T],['Value',usd(pool*e/s)],['APR if every week were the same',p2(y*52)],['APY if every payout were kept',p2((1+y)**52-1)],['If the '+T+' price fell 20%, your balance would lose',usd(e*p*.2)]])};
   $('#cf').oninput=go;$('#cf').onsubmit=e=>e.preventDefault();go()}
 const vDocs=()=>`<section class="sec"><h2>Documents</h2><p>Files will be added here by Eitny.</p><div class="list">${Object.keys(S.docs).map(k=>tog('doc',k,S.docs[k],k,S.docs[k]?'Marked as read':'Not read yet')).join('')}</div></section>`;
-const vAcc=()=>`${AUTH.user?.mustChange?'<section class="sec"><h2>Choose your own password</h2><p class="lede">You signed in with a temporary password. Set a new one to open the panel.</p></section>':''}<section class="sec"><h2>Change password</h2><form id="pwf" class="order"><input type="email" autocomplete="username" id="pw-user" hidden><div class="f"><label for="pw-cur">Current password</label><input id="pw-cur" type="password" autocomplete="current-password" required maxlength="128"></div><div class="f"><label for="pw-new">New password, 12 characters or more</label><input id="pw-new" type="password" autocomplete="new-password" required minlength="12" maxlength="128"></div><div class="f"><label for="pw-new2">Repeat new password</label><input id="pw-new2" type="password" autocomplete="new-password" required></div><div class="row"><button class="btn r">Change password</button></div><p class="status" id="pw-st" role="status"></p><p class="note">Changing the password signs you out on every other device.</p></form></section><section class="sec"><h2>Account</h2><dl class="sum"><div><dt>Email</dt><dd id="acc-mail"></dd></div><div><dt>Name</dt><dd id="acc-name"></dd></div></dl></section><section class="sec"><h2>Status</h2>${tbl(['Step','Status'],[['Application','<span class="pill done">Received</span>'],['Review by Eitny','<span class="pill done">Approved</span>'],['Account issued','<span class="pill done">Active</span>'],['Wallets added',S.wallets.length+' on your list']])}<p class="note">The account is for viewing only. It holds no money and no tokens. Eitny will never ask for a seed phrase or private key.</p></section>`;
+const vAcc=()=>`${AUTH.user?.mustChange?'<section class="sec"><h2>Choose your own password</h2><p class="lede">You signed in with a temporary password. Set a new one to open the panel.</p></section>':''}<section class="sec"><h2>Change password</h2><form id="pwf" class="order"><input type="email" autocomplete="username" id="pw-user" hidden><div class="f"><label for="pw-cur">Current password</label><input id="pw-cur" type="password" autocomplete="current-password" required maxlength="128"></div><div class="f"><label for="pw-new">New password, 12 characters or more</label><input id="pw-new" type="password" autocomplete="new-password" required minlength="12" maxlength="128"></div><div class="f"><label for="pw-new2">Repeat new password</label><input id="pw-new2" type="password" autocomplete="new-password" required></div><div class="row"><button class="btn r">Change password</button></div><p class="status" id="pw-st" role="status"></p><p class="note">Changing the password signs you out on every other device.</p></form></section><section class="sec" id="tf-acc"></section><section class="sec"><h2>Account</h2><dl class="sum"><div><dt>Email</dt><dd id="acc-mail"></dd></div><div><dt>Name</dt><dd id="acc-name"></dd></div></dl></section><section class="sec"><h2>Status</h2>${tbl(['Step','Status'],[['Application','<span class="pill done">Received</span>'],['Review by Eitny','<span class="pill done">Approved</span>'],['Account issued','<span class="pill done">Active</span>'],['Wallets added',S.wallets.length+' on your list']])}<p class="note">The account is for viewing only. It holds no money and no tokens. Eitny will never ask for a seed phrase or private key.</p></section>`;
 const vAlerts=()=>`<section class="sec"><h2>Notifications</h2><div class="list">${[['paid','Weekly payouts','When ETN has been sent to your wallets'],['loss','Losing weeks','When a week ends without a payout'],['moved','Balance changes','When tokens leave or enter a wallet on your list'],['docs','Document changes','When terms or risks are updated']].map(a=>tog('alert',a[0],S.alerts[a[0]],a[1],a[2])).join('')}</div></section>`;
 $('[data-view=portal]').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.tab){S.tab=d.tab;S.msg='';drawPortal()}
@@ -1041,12 +1051,40 @@ async function gatePortal(){
 }
 function bindPw(){
   const u=AUTH.user||{};$('#acc-mail').textContent=u.email||'';$('#acc-name').textContent=u.name||'';$('#pw-user').value=u.email||'';
+  if($('#tf-acc'))draw2fa($('#tf-acc'));
   $('#pwf').onsubmit=async e=>{e.preventDefault();const st=$('#pw-st'),n=$('#pw-new').value;
     if(n!==$('#pw-new2').value){st.textContent='The two new passwords are not the same.';return}
     st.textContent='Saving…';const r=await api('/api/auth/password',{current:$('#pw-cur').value,next:n});
     if(!r.ok){st.textContent=r.error;return}
     const was=AUTH.user.mustChange;AUTH.user.mustChange=false;if(was)S.tab='Overview';drawPortal();
     if(!was&&$('#pw-st'))$('#pw-st').textContent='Password changed. Other devices are signed out.'}
+}
+/* Two-step verification: one component for the Account tab and the Admin page. */
+function draw2fa(box){
+  $$('#tf-acc,#adm-2fa').forEach(b=>{if(b!==box)b.replaceChildren()});
+  const on=!!AUTH.user?.twoFactor;
+  if(on){
+    box.innerHTML='<h2>Two-step verification</h2><p class="lede"><span class="pill done">On</span> Log-in asks for a code from your authenticator app after the password.</p><form id="tf-off" class="order"><input type="email" autocomplete="username" hidden id="tf-user"><div class="f"><label for="tf-pw">Password</label><input id="tf-pw" type="password" autocomplete="current-password" required maxlength="128"></div><div class="f"><label for="tf-code2">Code from the app, or a recovery code</label><input id="tf-code2" autocomplete="one-time-code" maxlength="9" required spellcheck="false"></div><div class="row"><button class="btn s o">Turn off</button></div><p class="status" id="tf-st" role="status"></p></form>';
+    $('#tf-user',box).value=AUTH.user.email||'';
+    $('#tf-off',box).onsubmit=async e=>{e.preventDefault();const st=$('#tf-st',box);st.textContent='Saving…';
+      const r=await api('/api/auth/2fa',{action:'disable',password:$('#tf-pw',box).value,code:$('#tf-code2',box).value.trim()});
+      if(!r.ok){st.textContent=r.error;return}AUTH.user.twoFactor=false;draw2fa(box);$('#tf-st',box).textContent='Two-step verification is off.'};
+    return;
+  }
+  box.innerHTML='<h2>Two-step verification</h2><p class="lede">Optional. After your password, log-in also asks for a 6-digit code from an authenticator app on your phone, such as Google Authenticator, Microsoft Authenticator or 1Password.</p><div class="row"><button class="btn r" id="tf-start" type="button">Turn on</button></div><p class="status" id="tf-st" role="status"></p>';
+  $('#tf-start',box).onclick=async()=>{const st=$('#tf-st',box);st.textContent='Preparing…';
+    const r=await api('/api/auth/2fa',{action:'start'});if(!r.ok){st.textContent=r.error;return}
+    box.innerHTML='<h2>Turn on two-step verification</h2><ol class="tf-steps"><li>Open your authenticator app and add an account. Choose to enter a setup key, name the account Eitny Ventures and type this key. The type is time-based.<div class="tf-key notranslate" id="tf-key"></div><div class="row" style="margin-top:10px"><button class="btn s o" type="button" id="tf-copykey">Copy key</button></div></li><li>Reading this on the phone with the app? Use this link instead: <a id="tf-uri" href="#">Open in authenticator app</a></li><li>Enter the 6-digit code the app shows.</li></ol><form id="tf-on" class="order"><div class="f"><label for="tf-code">Code from the app</label><input id="tf-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required spellcheck="false"></div><div class="row"><button class="btn r">Confirm and turn on</button><button class="btn s o" type="button" id="tf-cancel">Cancel</button></div><p class="status" id="tf-st" role="status"></p></form>';
+    $('#tf-key',box).textContent=r.data.secret.match(/.{1,4}/g).join(' ');$('#tf-uri',box).href=r.data.uri;
+    $('#tf-copykey',box).onclick=async()=>{try{await navigator.clipboard.writeText(r.data.secret);$('#tf-st',box).textContent='Key copied.'}catch(_){getSelection().selectAllChildren($('#tf-key',box))}};
+    $('#tf-cancel',box).onclick=()=>draw2fa(box);
+    $('#tf-on',box).onsubmit=async e=>{e.preventDefault();const st=$('#tf-st',box);st.textContent='Checking…';
+      const q=await api('/api/auth/2fa',{action:'enable',code:$('#tf-code',box).value.trim()});if(!q.ok){st.textContent=q.error;return}
+      AUTH.user.twoFactor=true;
+      box.innerHTML='<h2>Save your recovery codes</h2><p class="lede">Two-step verification is on. If you lose your phone, each of these codes lets you log in once instead of the 6-digit code. They are shown only now. Keep them somewhere safe, away from your password.</p><pre class="tf-codes" id="tf-codes"></pre><div class="row"><button class="btn r" type="button" id="tf-copy">Copy codes</button><button class="btn s o" type="button" id="tf-done">I have saved them</button></div><p class="status" id="tf-st" role="status"></p>';
+      $('#tf-codes',box).textContent=q.data.codes.join('\n');
+      $('#tf-copy',box).onclick=async()=>{try{await navigator.clipboard.writeText(q.data.codes.join('\n'));$('#tf-st',box).textContent='Codes copied.'}catch(_){getSelection().selectAllChildren($('#tf-codes',box))}};
+      $('#tf-done',box).onclick=()=>draw2fa(box)}};
 }
 $('#logout').onclick=async()=>{await api('/api/auth/logout',{});AUTH.user=null;headerAuth(null);location.hash='login';authTab(false);$('#l-st').textContent='You are logged out.'};
 
@@ -1077,9 +1115,9 @@ async function drawAdmin(){
     a.status==='new'?admActions(admBtn('Approve',async()=>{const d=await admPost('/api/admin/applications',{id:a.id,action:'approve'});if(d){await drawAdmin();showResult(d,'Invitation')}},'btn s r'),admBtn('Reject',async()=>{if(await admPost('/api/admin/applications',{id:a.id,action:'reject'}))drawAdmin()})):''])));
   if(ADM.tab==='messages')list.replaceChildren(cellsTable(['Received','Name','Email','Topic','Message','Status',''],r.data.messages.map(m=>[
     shortDate(m.created_at),m.name,m.email,m.topic,m.message,m.status,admBtn(m.status==='new'?'Mark done':'Reopen',async()=>{if(await admPost('/api/admin/messages',{id:m.id,status:m.status==='new'?'done':'new'}))drawAdmin()})])));
-  if(ADM.tab==='users')list.replaceChildren(cellsTable(['Email','Name','Role','Status','Open sessions','Created','Password changed',''],r.data.users.map(u=>[
-    u.email,u.name,u.role,u.disabled?'Disabled':!u.password_changed_at?'Invited':'Active',u.sessions,shortDate(u.created_at),shortDate(u.password_changed_at)||'Not yet',
-    u.email===AUTH.user?.email?'You':admActions(admBtn('Send password link',async()=>{const d=await admPost('/api/admin/users',{id:u.id,action:'reset'});if(d){await drawAdmin();showResult(d,'Password link')}}),admBtn(u.disabled?'Enable':'Disable',async()=>{if(await admPost('/api/admin/users',{id:u.id,action:u.disabled?'enable':'disable'}))drawAdmin()}))])));
+  if(ADM.tab==='users')list.replaceChildren(cellsTable(['Email','Name','Role','Status','2FA','Open sessions','Created','Password changed',''],r.data.users.map(u=>[
+    u.email,u.name,u.role,u.disabled?'Disabled':!u.password_changed_at?'Invited':'Active',u.totp_on?'On':'Off',u.sessions,shortDate(u.created_at),shortDate(u.password_changed_at)||'Not yet',
+    u.email===AUTH.user?.email?'You':admActions(admBtn('Send password link',async()=>{const d=await admPost('/api/admin/users',{id:u.id,action:'reset'});if(d){await drawAdmin();showResult(d,'Password link')}}),admBtn(u.disabled?'Enable':'Disable',async()=>{if(await admPost('/api/admin/users',{id:u.id,action:u.disabled?'enable':'disable'}))drawAdmin()}),...(u.totp_on?[admBtn('Turn off 2FA',async()=>{if(confirm('Turn off two-step verification for '+u.email+'? Do this only after confirming who is asking, for example when they lost their phone.')&&await admPost('/api/admin/users',{id:u.id,action:'reset2fa'}))drawAdmin()})]:[]))])));
 }
 $$('[data-adm]').forEach(b=>b.onclick=()=>{ADM.tab=b.dataset.adm;$('#adm-out').hidden=true;drawAdmin()});
 async function gateAdmin(){
@@ -1087,8 +1125,8 @@ async function gateAdmin(){
   if(!r.ok){toLogin(r.status===401?'Log in with an administrator account.':r.error);return}
   if(r.data.mustChange){location.hash='portal';return}
   AUTH.user=r.data;headerAuth(r.data);$('#adm-who').textContent='Signed in as '+r.data.email;
-  if(r.data.role!=='admin'){$('#adm-st').textContent='This page needs an administrator account.';$('#adm-list').replaceChildren();return}
-  drawAdmin();
+  if(r.data.role!=='admin'){$('#adm-st').textContent='This page needs an administrator account.';$('#adm-list').replaceChildren();$('#adm-2fa').replaceChildren();return}
+  drawAdmin();draw2fa($('#adm-2fa'));
 }
 function showForgot(on){$('#lform').hidden=on;$('#fform').hidden=!on;$('#fg-st').textContent='';if(on)$('#fg-mail').value=$('#l-mail').value}
 $('#to-forgot').onclick=e=>{e.preventDefault();showForgot(true)};
@@ -1102,7 +1140,9 @@ $('#spform').onsubmit=async e=>{e.preventDefault();const st=$('#sp-st');
   if($('#sp-pw').value!==$('#sp-pw2').value){st.textContent='The two passwords are not the same.';return}
   st.textContent='Saving…';const r=await api('/api/auth/set-password',{token:linkToken(),password:$('#sp-pw').value});
   if(!r.ok){st.textContent=r.error;return}
-  $('#spform').reset();history.replaceState(null,'',location.pathname+'#portal');AUTH.user=null;route()};
+  $('#spform').reset();
+  if(r.data.login){history.replaceState(null,'',location.pathname+'#login');AUTH.user=null;route();authTab(false);$('#l-st').textContent='Password saved. Log in with the new password and the code from your authenticator app.';return}
+  history.replaceState(null,'',location.pathname+'#portal');AUTH.user=null;route()};
 $('#sform').onsubmit=async e=>{e.preventDefault();const st=$('#s-st');
   if($('#s-pw').value!==$('#s-pw2').value){st.textContent='The two passwords are not the same.';return}
   st.textContent='Creating…';const r=await api('/api/admin/setup',{token:$('#s-tok').value,name:$('#s-name').value,email:$('#s-mail').value,password:$('#s-pw').value});

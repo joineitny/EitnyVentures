@@ -69,6 +69,16 @@ forms rate-limited per connection, requests that change data must come from the 
   `cloudflare` (Web Analytics token), `ga4` (Google Analytics ID, `G-…`), `metaPixel` (Meta Pixel ID).
   All empty: nothing third-party is loaded. When a visitor withdraws consent, their cookies are removed and the page reloads.
 
+## Two-step verification
+
+Optional for every account: Account tab in the investor panel, or the bottom of the Admin page. It uses an authenticator app (TOTP, 6 digits, 30 seconds) and gives 10 one-time recovery codes.
+
+- Log-in asks for the code after a correct password. A password reset link does not skip it.
+- An admin can turn it off for another account (Admin → Accounts → Turn off 2FA), for example after a lost phone. Confirm who is asking first.
+- If the only admin loses both the phone and the recovery codes, run in the D1 console:
+  `UPDATE users SET totp_on = 0, totp_secret = NULL WHERE email = 'you@example.com'; DELETE FROM recovery_codes WHERE user_id = (SELECT id FROM users WHERE email = 'you@example.com');`
+- Schema: `migrations/0003_two_factor.sql`. Run it in the D1 console before deploying code that uses it.
+
 ## Languages
 
 English, Korean and Simplified Chinese, chosen in the header and remembered in the browser. A first visit follows the browser language.
