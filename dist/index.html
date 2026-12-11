@@ -797,25 +797,26 @@ mkTool('bsk',[['Basket size','50000',2000000,50000,500000,d0],['BTC weight','0',
 $('#stats').innerHTML=CONFIG.stats.map(s=>`<div><dt>${s[1]}</dt><dd>${s[0]}</dd></div>`).join('');
 $('#stats-note').textContent=CONFIG.statsNote;
 $('#stats-band').hidden=!CONFIG.stats.length;
-let PRICE_LABEL='Sample prices';
-const tickRow=h=>`<ul${h?' aria-hidden="true"':''}><li>${PRICE_LABEL}</li>${CONFIG.ticker.map(t=>`<li><b>${t[0]}</b>$${t[1]}<span>${t[2]<0?'▼':'▲'} ${fmt(Math.abs(t[2]),1)}%</span></li>`).join('')}</ul>`;
+let PRICE_LABEL='';
+const tickRow=h=>`<ul${h?' aria-hidden="true"':''}>${PRICE_LABEL?`<li>${PRICE_LABEL}</li>`:''}${CONFIG.ticker.map(t=>`<li><b>${t[0]}</b>$${t[1]}<span>${t[2]<0?'▼':'▲'} ${fmt(Math.abs(t[2]),1)}%</span></li>`).join('')}</ul>`;
 $('#ticker').innerHTML=`<div>${tickRow(0)}${tickRow(1)}</div>`;
 
 /* Live mid prices for the ticker, quote windows and OTC tools. Falls back to the sample prices in CONFIG. */
 async function livePrices(){
+  const sample=()=>{PRICE_LABEL='Sample prices';$('#ticker').innerHTML=`<div>${tickRow(0)}${tickRow(1)}</div>`};
   try{
     const r=await fetch('https://api.hyperliquid.xyz/info',{method:'POST',headers:{'content-type':'application/json'},body:'{"type":"metaAndAssetCtxs"}'});
-    if(!r.ok)return;const [meta,ctxs]=await r.json(),px={};
+    if(!r.ok)return sample();const [meta,ctxs]=await r.json(),px={};
     meta.universe.forEach((u,i)=>{const c=ctxs[i],p=Number(c.midPx||c.markPx),prev=Number(c.prevDayPx);if(p>0)px[u.name]={p,ch:prev>0?(p/prev-1)*100:0}});
     const f=p=>p>=1?fmt(p,2):p.toPrecision(3);let n=0;
     CONFIG.ticker=CONFIG.ticker.map(t=>{const x=px[t[0]];if(!x)return t;n++;return[t[0],f(x.p),Math.round(x.ch*10)/10]});
     for(const k of Object.keys(CONFIG.mids)){const x=px[k.split('-')[0]];if(x)CONFIG.mids[k]=x.p}
-    if(!n)return;
-    PRICE_LABEL='Hyperliquid prices';$('#ticker').innerHTML=`<div>${tickRow(0)}${tickRow(1)}</div>`;
+    if(!n)return sample();
+    $('#ticker').setAttribute('aria-label','Hyperliquid prices');$('#ticker').innerHTML=`<div>${tickRow(0)}${tickRow(1)}</div>`;
     $$('[data-rfq] .note').forEach(e=>e.textContent='Live mid prices from Hyperliquid, simulated fills');
     $$('[data-rfq] select').forEach(s=>s.dispatchEvent(new Event('input')));
     $$('[data-tool="fwd"] input,[data-tool="bsk"] input').slice(0,2).forEach(i=>i.dispatchEvent(new Event('input')));
-  }catch(_){}
+  }catch(_){sample()}
 }
 
 /* ---------- Node modules (sample data) ---------- */
