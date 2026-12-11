@@ -108,7 +108,7 @@ export async function currentUser(context) {
   if (!token) return null;
   const idHash = await sha256(token);
   const u = await context.env.DB.prepare(
-    `SELECT u.id, u.email, u.name, u.role, u.must_change, u.disabled, s.id_hash FROM sessions s JOIN users u ON u.id = s.user_id
+    `SELECT u.id, u.email, u.name, u.role, u.must_change, u.disabled, u.totp_on, s.id_hash FROM sessions s JOIN users u ON u.id = s.user_id
      WHERE s.id_hash = ? AND s.expires_at > ?`).bind(idHash, Date.now()).first();
   if (!u || u.disabled) return null;
   return u;
